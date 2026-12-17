@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Neden 30 Gün ve Değişim (Δ)? — İstanbul Baraj Tahmini</title>
+  <link rel="stylesheet" href="stil.css" />
+  <script src="sunum.js" defer></script>
+
+  <!-- Yalnızca bu sayfaya özel yerleşim (ortak stil.css bozulmaz) -->
+  <style>
+    body.s05-page #s05Inner {
+      padding: clamp(12px, 1.5vh, 18px) clamp(20px, 3vw, 48px) 60px;
+    }
+
+    body.s05-page #s05Head {
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+    }
+
+    body.s05-page #s05Title {
+      font-size: clamp(1.42rem, 1.9vw, 2.02rem);
+      margin-bottom: 3px;
+    }
+
+    body.s05-page #s05Lead {
+      font-size: clamp(0.86rem, 0.94vw, 0.98rem);
+      margin-bottom: 9px;
+      color: #334155;
+      line-height: 1.38;
+    }
+
+    body.s05-page #s05Body {
+      justify-content: space-between;
+      gap: clamp(8px, 1.15vh, 13px);
+      padding-block: 0;
+    }
+
+    /* Matematiksel şapka (^) işareti — Windows fontlarında kaymasın diye */
+    .s05-hat {
+      position: relative;
+      display: inline-block;
+      line-height: 1;
+      padding-top: 0.22em;
+    }
+
+    .s05-hat::before {
+      content: "ˆ";
+      position: absolute;
+      top: -0.22em;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.95em;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .s05-math {
+      font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .s05-math sub {
+      font-size: 0.7em;
+      vertical-align: -0.22em;
+    }
+
+    /* 1. KATMAN: Sembol Sözlüğü (4'lü Rehber) */
+    .s05-legend {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(8px, 1vw, 13px);
+    }
+
+    .s05-sym-card {
+      background: #ffffff;
+      border: 1px solid #d5e1ee;
+      border-left: 4px solid var(--c, #0f2940);
+      border-radius: 10px;
+      padding: clamp(7px, 0.9vh, 10px) 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: 0 5px 14px -12px rgba(15, 41, 64, 0.22);
+    }
+
+    .s05-sym-badge {
+      min-width: 52px;
+      height: 40px;
+      padding: 0 8px;
+      border-radius: 9px;
+      background: var(--c-soft, #eef4fb);
+      border: 1px solid var(--c-border, #cbd9e8);
+      color: var(--c, #0f2940);
+      font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .s05-sym-badge sub {
+      font-size: 0.65em;
+      vertical-align: -0.24em;
+    }
+
+    .s05-sym-text strong {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #0f2940;
+      line-height: 1.2;
+      margin-bottom: 1px;
+    }
+
+    .s05-sym-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: #475569;
+      line-height: 1.28;
+    }
+
+    /* 2. KATMAN: Yanıltıcı Yol vs. Doğru Yol + Gerçek Örnek */
+    .s05-compare {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: clamp(12px, 1.4vw, 18px);
+      align-items: stretch;
+    }
+
+    .s05-box {
+      border-radius: 12px;
+      padding: clamp(11px, 1.4vh, 16px) clamp(14px, 1.5vw, 20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      box-shadow: 0 8px 20px -16px rgba(15, 41, 64, 0.22);
+    }
+
+    .s05-box.bad {
+      background: linear-gradient(180deg, #fff6f6 0%, #fef0f0 100%);
+      border: 1px solid #fecaca;
+      border-top: 4px solid #b91c1c;
+    }
+
+    .s05-box.good {
+      background: linear-gradient(180deg, #f3fcf8 0%, #e9faf2 100%);
+      border: 1px solid #a7f3d0;
+      border-top: 4px solid #047857;
+    }
+
+    .s05-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .s05-box-title {
+      font-size: clamp(0.92rem, 1.02vw, 1.04rem);
+      font-weight: 800;
+      line-height: 1.22;
+    }
+
+    .s05-box.bad .s05-box-title { color: #991b1b; }
+    .s05-box.good .s05-box-title { color: #065f46; }
+
+    .s05-tag {
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .s05-box.bad .s05-tag { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .s05-box.good .s05-tag { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+
+    .s05-box-list {
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: clamp(0.77rem, 0.83vw, 0.85rem);
+      line-height: 1.38;
+      color: #334155;
+    }
+
+    .s05-box.bad .s05-box-list li::marker { color: #dc2626; }
+    .s05-box.good .s05-box-list li::marker { color: #059669; }
+
+    /* Sahte R² uyarı kutusu */
+    .s05-trap-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #fecaca;
+      border-radius: 9px;
+      padding: 8px 11px;
+    }
+
+    .s05-trap-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .s05-trap-item span {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .s05-trap-item strong {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #b91c1c;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s05-trap-item em {
+      font-style: normal;
+      font-size: 0.68rem;
+      color: #7f1d1d;
+    }
+
+    /* Doğru Yol: 2 Formül Kartı */
+    .s05-formulas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .s05-fcard {
+      background: #ffffff;
+      border: 1px solid #a7f3d0;
+      border-radius: 9px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .s05-fcard-step {
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #047857;
+    }
+
+    .s05-fcard-eq {
+      font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      font-size: clamp(0.88rem, 1vw, 1.02rem);
+      font-weight: 700;
+      color: #0f2940;
+      margin: 1px 0;
+    }
+
+    .s05-fcard-eq sub {
+      font-size: 0.68em;
+      vertical-align: -0.22em;
+    }
+
+    .s05-fcard-txt {
+      font-size: 0.72rem;
+      color: #475569;
+      line-height: 1.3;
+    }
+
+    /* Gerçek Gün Örneği Şeridi (01.07.2023 -> 31.07.2023) */
+    .s05-example {
+      background: #0f2940;
+      color: #f1f5f9;
+      border-radius: 9px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .s05-ex-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+
+    .s05-ex-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s05-ex-step {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      padding: 3px 8px;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .s05-ex-step b {
+      color: #ffffff;
+    }
+
+    .s05-ex-step.win {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(110, 231, 183, 0.55);
+      color: #d1fae5;
+    }
+
+    .s05-ex-arrow {
+      color: #7dd3fc;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    /* 3. KATMAN: Ufuk Tablosu (Sol) + Beceri Skoru Paneli (Sağ) */
+    .s05-bottom {
+      display: grid;
+      grid-template-columns: 1.48fr 1fr;
+      gap: clamp(12px, 1.4vw, 18px);
+      align-items: stretch;
+    }
+
+    .s05-table-wrap {
+      background: #ffffff;
+      border: 1px solid #c3d3e4;
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 8px 20px -16px rgba(15, 41, 64, 0.24);
+      display: flex;
+      flex-direction: column;
+    }
+
+    table.s05-table {
+      width: 100%;
+      height: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: clamp(0.75rem, 0.81vw, 0.84rem);
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.s05-table thead th {
+      background: linear-gradient(180deg, #0f2940 0%, #163a59 100%);
+      color: #f8fafc;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 10px;
+      border-bottom: 2px solid #0284c7;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.s05-table tbody td {
+      padding: clamp(6px, 0.82vh, 9px) 10px;
+      border-bottom: 1px solid #e4ecf4;
+      vertical-align: middle;
+      color: #1e293b;
+      line-height: 1.3;
+    }
+
+    table.s05-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.s05-table tbody tr:nth-child(even) td {
+      background: #f9fbfd;
+    }
+
+    table.s05-table tbody tr.s05-chosen td {
+      background: #eaf3ff;
+      color: #0f2940;
+      border-top: 1.5px solid #93c5fd;
+      border-bottom: 1.5px solid #93c5fd;
+    }
+
+    table.s05-table tbody tr.s05-chosen td:first-child {
+      box-shadow: inset 4px 0 0 #1d4ed8;
+    }
+
+    .s05-hbar-bg {
+      width: 100%;
+      min-width: 72px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .s05-hbar {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    /* Sağ Panel: Beceri Skoru */
+    .s05-skill {
+      background: linear-gradient(180deg, #f3f8ff 0%, #ebf3ff 100%);
+      border: 1px solid #bfd7f8;
+      border-top: 4px solid #1d4ed8;
+      border-radius: 12px;
+      padding: clamp(10px, 1.3vh, 14px) 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      box-shadow: 0 8px 20px -16px rgba(29, 78, 216, 0.28);
+    }
+
+    .s05-skill-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      line-height: 1.24;
+    }
+
+    .s05-skill-eq {
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      font-size: clamp(0.76rem, 0.84vw, 0.86rem);
+      font-weight: 700;
+      color: #0f2940;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .s05-skill-desc {
+      font-size: 0.76rem;
+      line-height: 1.36;
+      color: #334155;
+    }
+
+    /* Beceri Skoru Cetveli (0 -> 0,42 -> 1,00) */
+    .s05-scale {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 2px;
+    }
+
+    .s05-scale-track {
+      position: relative;
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #94a3b8 0%, #3b82f6 42%, #059669 100%);
+    }
+
+    .s05-pin {
+      position: absolute;
+      top: -4px;
+      left: 42.2%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 18px;
+      border-radius: 3px;
+      background: #0f2940;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 41, 64, 0.4);
+    }
+
+    .s05-scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: #475569;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .s05-scale-labels .mid {
+      color: #047857;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    body.s05-page #s05Foot {
+      margin-top: 4px;
+      padding-top: 5px;
+      font-size: 0.71rem;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 1020px) {
+      .s05-legend { grid-template-columns: 1fr 1fr; }
+      .s05-compare, .s05-bottom, .s05-formulas { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="s05-page" data-prev="sayfa-04.html" data-next="sayfa-06.html">
+  <div class="deck">
+    <main class="slide">
+      <div class="progress-track">
+        <div class="progress-fill" style="--progress: 46.2%"></div>
+      </div>
+
+      <div id="s05Inner" class="slide-inner">
+        <div id="s05Head" class="slide-head">
+          <span class="eyebrow">Bölüm 2 · Hedef Değişken</span>
+          <span class="page-badge">05 / 12</span>
+        </div>
+
+        <h1 id="s05Title" class="slide-title">Neden 30 Gün ve “Değişim (Δ)” Tahmini?</h1>
+        <p id="s05Lead" class="slide-lead">
+          Barajın bir ay sonraki doluluğunu doğrudan sormak modeli <strong>“bugünü kopyalama”</strong>
+          kolaycılığına iter; bunun yerine <strong>30 günde kaç puan değişeceğini</strong> sorduğumuzda
+          model gerçekten öğrenmek zorunda kalır.
+        </p>
+
+        <div id="s05Body" class="slide-body">
+          <!-- 1. KATMAN: Sembol Sözlüğü -->
+          <section class="s05-legend" aria-label="Matematiksel işaretlerin Türkçe anlamı">
+            <div class="s05-sym-card" style="--c:#0f2940; --c-soft:#eef3f8; --c-border:#cbd9e8;">
+              <span class="s05-sym-badge">y<sub>t</sub></span>
+              <div class="s05-sym-text">
+                <strong>Bugünkü Doluluk</strong>
+                <span><code>t</code> günündeki Büyük Dört toplam oranı (ör. %51,7).</span>
+              </div>
+            </div>
+
+            <div class="s05-sym-card" style="--c:#1d4ed8; --c-soft:#eff6ff; --c-border:#bfdbfe;">
+              <span class="s05-sym-badge">y<sub>t+30</sub></span>
+              <div class="s05-sym-text">
+                <strong>30 Gün Sonrası</strong>
+                <span>Bugünden tam bir ay sonra ölçülen gerçek doluluk oranı.</span>
+              </div>
+            </div>
+
+            <div class="s05-sym-card" style="--c:#0284c7; --c-soft:#e6f6fd; --c-border:#bae6fd;">
+              <span class="s05-sym-badge">Δ<sub>t</sub></span>
+              <div class="s05-sym-text">
+                <strong>Değişim Miktarı (Delta)</strong>
+                <span>“30 günde kaç puan arttı ya da azaldı?” farkını gösterir.</span>
+              </div>
+            </div>
+
+            <div class="s05-sym-card" style="--c:#047857; --c-soft:#ecfdf5; --c-border:#a7f3d0;">
+              <span class="s05-sym-badge"><span class="s05-hat">Δ</span><sub>t</sub> · ŷ</span>
+              <div class="s05-sym-text">
+                <strong>Üstteki Şapka (ˆ)</strong>
+                <span>Gerçek ölçüm değil, <strong>modelin tahmini</strong> olduğunu belirtir.</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. KATMAN: Yanıltıcı Yol vs. Doğru Yol -->
+          <section class="s05-compare" aria-label="Doğrudan doluluk ve değişim tahmini karşılaştırması">
+            <article class="s05-box bad">
+              <div>
+                <div class="s05-box-head">
+                  <span class="s05-box-title">Yanıltıcı Yol: Doğrudan Doluluk (<span class="s05-math">y<sub>t+30</sub></span>)</span>
+                  <span class="s05-tag">Sahte Başarı</span>
+                </div>
+                <ul class="s05-box-list" style="margin-top:7px;">
+                  <li>Baraj suyu çok yavaş değişir; yarınki seviye neredeyse bugünküyle aynıdır.</li>
+                  <li>Model yağışı ya da mevsimi anlamak yerine <strong>“bugünkü değeri aynen yaz”</strong> kuralına sığınır.</li>
+                  <li>Sınav puanı (R²) yüksek görünse de model aslında <strong>hiçbir yeni bilgi öğrenmemiştir</strong>.</li>
+                </ul>
+              </div>
+
+              <div class="s05-trap-strip" aria-label="Bugünü kopyalamanın sahte R2 skorları">
+                <div class="s05-trap-item">
+                  <span>1 Gün Kopya Tahmini</span>
+                  <strong>R² = 0,9994</strong>
+                  <em>Öğrenme yok, kopyalama var</em>
+                </div>
+                <div class="s05-trap-item">
+                  <span>7 Gün Kopya Tahmini</span>
+                  <strong>R² = 0,9836</strong>
+                  <em>Hâlâ çok yanıltıcı skor</em>
+                </div>
+              </div>
+            </article>
+
+            <article class="s05-box good">
+              <div>
+                <div class="s05-box-head">
+                  <span class="s05-box-title">Doğru Yol: 30 Günlük Değişim Tahmini</span>
+                  <span class="s05-tag">Gerçek Öğrenme</span>
+                </div>
+                <div class="s05-formulas" style="margin-top:8px;">
+                  <div class="s05-fcard">
+                    <span class="s05-fcard-step">1. Adım · Öğrenilen Hedef</span>
+                    <div class="s05-fcard-eq">Δ<sub>t</sub> = y<sub>t+30</sub> − y<sub>t</sub></div>
+                    <div class="s05-fcard-txt">
+                      Farkı sorunca “aynı kalır” (Δ = 0) demek işe yaramaz; model artışı ve düşüşü öğrenir.
+                    </div>
+                  </div>
+                  <div class="s05-fcard">
+                    <span class="s05-fcard-step">2. Adım · Doluluğu Bulma</span>
+                    <div class="s05-fcard-eq">ŷ<sub>t+30</sub> = y<sub>t</sub> + <span class="s05-hat">Δ</span><sub>t</sub></div>
+                    <div class="s05-fcard-txt">
+                      Modelin tahmin ettiği değişim bugünkü orana eklenir ve bir ay sonrası bulunur.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="s05-example" aria-label="1 Temmuz 2023 gerçek örnek hesaplama">
+                <div class="s05-ex-head">
+                  <span>Gerçek Bir Gün Örneği · 01.07.2023 → 31.07.2023</span>
+                  <span>Test ort. hata: 4,74 puan</span>
+                </div>
+                <div class="s05-ex-flow">
+                  <span class="s05-ex-step">Bugün (<b>y<sub>t</sub></b>): %51,7</span>
+                  <span class="s05-ex-arrow">+</span>
+                  <span class="s05-ex-step">Model (<b><span class="s05-hat">Δ</span><sub>t</sub></b>): −6,0 p</span>
+                  <span class="s05-ex-arrow">=</span>
+                  <span class="s05-ex-step win">Tahmin (<b>ŷ<sub>t+30</sub></b>): %45,7</span>
+                  <span class="s05-ex-step">Gerçek: <b>%44,2</b> (Δ = −7,5 p · fark 1,5 p)</span>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- 3. KATMAN: Sol (Ufuk Tablosu) + Sağ (Beceri Skoru) -->
+          <section class="s05-bottom" aria-label="Tahmin ufku ve beceri skoru">
+            <div class="s05-table-wrap">
+              <table class="s05-table">
+                <thead>
+                  <tr>
+                    <th style="width:14%;">Kaç Gün Sonra?</th>
+                    <th style="width:17%;">“Değişmez” Hatası</th>
+                    <th style="width:20%;">Hata Büyüklüğü</th>
+                    <th style="width:49%;">Neden Seçildi / Neden Elendi?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1 gün</strong></td>
+                    <td>0,29 puan</td>
+                    <td><div class="s05-hbar-bg"><span class="s05-hbar" style="width:1.5%; background:#94a3b8;"></span></div></td>
+                    <td>Doluluk bir günde neredeyse hiç oynamaz; “aynı kalır” demek bile tutar.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>7 gün</strong></td>
+                    <td>1,90 puan</td>
+                    <td><div class="s05-hbar-bg"><span class="s05-hbar" style="width:9.8%; background:#cbd5e1;"></span></div></td>
+                    <td>Bir haftada değişim çok azdır; hata payı 30 günün dörtte biri kadardır.</td>
+                  </tr>
+                  <tr class="s05-chosen">
+                    <td><strong>30 gün ✓</strong></td>
+                    <td><strong>7,41 puan*</strong></td>
+                    <td><div class="s05-hbar-bg"><span class="s05-hbar" style="width:38.4%; background:linear-gradient(90deg,#1d4ed8,#0284c7);"></span></div></td>
+                    <td><strong>En dengeli süre:</strong> Hem aşılabilir bir hata payı var hem “1 ay sonra ne olur?” sorusuna yanıt verir.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>90 gün</strong></td>
+                    <td>19,31 puan</td>
+                    <td><div class="s05-hbar-bg"><span class="s05-hbar" style="width:100%; background:#ef4444;"></span></div></td>
+                    <td>Henüz yağmamış gelecek mevsim yağışı baskın olur; geçmişten bilmek zorlaşır.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <aside class="s05-skill" aria-label="Beceri skoru açıklaması">
+              <div class="s05-skill-title">Neden Sadece R² Değil, “Beceri Skoru”?</div>
+              <div class="s05-skill-eq">
+                Beceri = 1 − (Model Hatası ÷ Değişmez Hatası)
+              </div>
+              <p class="s05-skill-desc">
+                Değişim tahmini doğası gereği dalgalıdır; bu yüzden tek başına R² yanıltabilir.
+                Beceri skoru bize doğrudan şunu söyler: <strong>“Hiçbir şey değişmez diyen basit tahmini yüzde kaç geliştirdik?”</strong>
+              </p>
+
+              <div class="s05-scale" aria-label="Beceri skoru 0 ile 1 arası ölçeği">
+                <div class="s05-scale-track">
+                  <span class="s05-pin" title="Test dönemi modelimiz: 0,42"></span>
+                </div>
+                <div class="s05-scale-labels">
+                  <span><strong>0,00</strong><br>Değişmez (8,20 p)</span>
+                  <span class="mid">▲ 0,42 (%42,2)<br>Modelimiz (4,74 p)</span>
+                  <span style="text-align:right;"><strong>1,00</strong><br>Sıfır hata</span>
+                </div>
+              </div>
+            </aside>
+          </section>
+        </div>
+
+        <div id="s05Foot" class="footnote">
+          <strong>*Veri notu:</strong> Ufuk tablosu tüm seri (<code>model_veri.csv</code>) üzerinden hesaplanmıştır;
+          modelde kullanılan 4.677 günlük sette “Değişmez” (İng. <em>persistence</em>) ortalama hatası <strong>7,49 puan</strong>,
+          2022–2024 test döneminde ise <strong>8,20 puandır</strong>. MAE = ortalama mutlak hata (yüzde puan).
+        </div>
+      </div>
+    </main>
+
+    <nav class="deck-nav" aria-label="Sunum gezinmesi">
+      <div class="nav-group">
+        <a class="nav-btn" href="sayfa-04.html">← Önceki</a>
+      </div>
+      <div class="nav-group">
+        <select id="slideSelect" class="slide-select" aria-label="Slayt seç"></select>
+        <button id="noteToggle" class="nav-btn" type="button">Konuşmacı Notu (N)</button>
+      </div>
+      <div class="nav-group">
+        <a class="nav-btn primary" href="sayfa-06.html">Sonraki →</a>
+      </div>
+    </nav>
+
+    <section id="notePanel" class="note-panel">
+      <div class="note-title">Konuşmacı Notu</div>
+      Üstteki dört küçük kart bu sayfadaki bütün işaretleri özetliyor: yₜ bugünkü doluluk, yₜ₊₃₀ tam
+      bir ay sonraki doluluk, Delta (Δₜ) aradaki fark ve üstteki şapka işareti de modelin kendi
+      tahmini. Neden doğrudan doluluğu değil de değişimi tahmin ettiğimizi soldaki kırmızı kutu çok
+      net gösteriyor: baraj suyu yavaş değiştiği için “yarın da bugün gibi” demek bile 1 günde 0,9994,
+      7 günde 0,9836 gibi çok yüksek ama tamamen sahte bir R² skoru veriyor. Değişimi sorduğumuzda
+      ise model artık kopya çekemiyor; 1 Temmuz 2023 örneğinde gördüğünüz gibi bugünkü %51,7’nin
+      üzerine modelin −6,0 puanlık değişim tahminini ekleyip %45,7’ye ulaşıyoruz (gerçek değer
+      %44,2). Süre olarak da 30 günü seçtik: 1 ve 7 günde değişim çok küçük, 90 günde ise henüz
+      yağmamış yağış belirleyici oluyor. Başarımızı ölçerken de “hiçbir şey değişmez” tahminine
+      göre hatayı yüzde 42,2 düşüren Beceri Skoru’nu kullanıyoruz.
+    </section>
+  </div>
+</body>
+</html>

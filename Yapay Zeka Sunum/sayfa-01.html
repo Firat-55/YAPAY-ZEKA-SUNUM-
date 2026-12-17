@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. Problem ve Yol Haritası — İstanbul Baraj Tahmini</title>
+  <link rel="stylesheet" href="stil.css" />
+  <script src="sunum.js" defer></script>
+
+  <!-- Yalnızca bu sayfaya özel yerleşim (ortak stil.css bozulmaz) -->
+  <style>
+    body.s01-page #s01Inner {
+      padding: clamp(18px, 2.2vh, 28px) clamp(24px, 3.6vw, 56px) 66px;
+    }
+
+    body.s01-page #s01Head {
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+    }
+
+    body.s01-page #s01Lead {
+      margin-bottom: 14px;
+      font-size: clamp(0.95rem, 1.05vw, 1.08rem);
+      color: #334155;
+    }
+
+    body.s01-page #s01Body {
+      justify-content: space-between;
+      gap: clamp(14px, 2vh, 22px);
+      padding-block: 4px;
+    }
+
+    /* Bölüm küçük başlık etiketi */
+    .s01-section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 9px;
+    }
+
+    .s01-section-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #163a59;
+    }
+
+    .s01-section-hint {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    /* 1. KATMAN: Birbirine bağlı 5 adımlı süreç */
+    .s01-flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      align-items: stretch;
+      position: relative;
+    }
+
+    .s01-step {
+      position: relative;
+      text-decoration: none;
+      color: inherit;
+      background: #ffffff;
+      border: 1px solid #d7e2ee;
+      border-top: 4px solid var(--c, #0f2940);
+      border-radius: 13px;
+      padding: 14px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 6px 18px -14px rgba(15, 41, 64, 0.25);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .s01-step:hover {
+      transform: translateY(-3px);
+      border-color: var(--c, #1d4ed8);
+      box-shadow: 0 14px 26px -15px rgba(15, 41, 64, 0.34);
+    }
+
+    /* Adımları birbirine bağlayan ok rozetleri */
+    .s01-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -22px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid #bfd0e2;
+      color: #1d4ed8;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      box-shadow: 0 3px 8px -3px rgba(15, 41, 64, 0.22);
+    }
+
+    .s01-step-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .s01-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--c, #0f2940);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .s01-step-kicker {
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--c, #0f2940);
+    }
+
+    .s01-step-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0f2940;
+      line-height: 1.24;
+    }
+
+    .s01-step-desc {
+      font-size: 0.84rem;
+      line-height: 1.46;
+      color: #43556b;
+      flex: 1;
+    }
+
+    .s01-step-out {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed #d7e2ee;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #163a59;
+    }
+
+    .s01-out-pill {
+      background: var(--c-soft, #eef4fb);
+      color: var(--c, #0f2940);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .s01-go {
+      color: #94a3b8;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, color 0.14s ease;
+    }
+
+    .s01-step:hover .s01-go {
+      color: var(--c, #1d4ed8);
+      transform: translate(2px, -1px);
+    }
+
+    /* 2. KATMAN: Sol (Proje Mantığı) + Sağ (Görsel Özet Karne) */
+    .s01-lower {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 18px;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    .s01-panel {
+      background: #ffffff;
+      border: 1px solid #d7e2ee;
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 8px 22px -16px rgba(15, 41, 64, 0.24);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .s01-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid #e2eaf3;
+    }
+
+    .s01-panel-head h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f2940;
+    }
+
+    .s01-panel-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #0284c7;
+      background: #e6f6fd;
+      border: 1px solid #bae6fd;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Mini Girdi -> Model -> Çıktı bağlantılı şema */
+    .s01-io {
+      display: grid;
+      grid-template-columns: 1.2fr auto 0.95fr auto 1.05fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .s01-io-box {
+      border-radius: 11px;
+      padding: 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #d7e2ee;
+      background: #f8fbff;
+    }
+
+    .s01-io-box.model {
+      background: linear-gradient(180deg, #eff6ff 0%, #e5f0ff 100%);
+      border-color: #bfdbfe;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .s01-io-box.output {
+      background: linear-gradient(180deg, #f0fdf7 0%, #e6faf0 100%);
+      border-color: #a7f3d0;
+      justify-content: center;
+    }
+
+    .s01-io-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .s01-io-box.model .s01-io-label { color: #1d4ed8; }
+    .s01-io-box.output .s01-io-label { color: #047857; }
+
+    .s01-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .s01-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #163a59;
+      background: #ffffff;
+      border: 1px solid #cbd9e8;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .s01-io-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0f2940;
+      line-height: 1.25;
+    }
+
+    .s01-io-sub {
+      font-size: 0.76rem;
+      color: #475569;
+      line-height: 1.38;
+    }
+
+    .s01-io-arrow {
+      align-self: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0284c7;
+    }
+
+    /* Temel soru kutusu (sol panelin tabanına bütünleşik) */
+    .s01-question {
+      background: linear-gradient(90deg, #0f2940 0%, #163a59 100%);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .s01-question strong {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+
+    .s01-question span {
+      font-size: 0.87rem;
+      line-height: 1.44;
+      color: #f1f5f9;
+    }
+
+    /* Sağ panel: 3 görsel çubuklu özet satırı (tablo görünümü) */
+    .s01-metrics {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .s01-metric-row {
+      background: #f8fbff;
+      border: 1px solid #e1e9f2;
+      border-radius: 10px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .s01-metric-row.win {
+      background: #f2fcf8;
+      border-color: #b7eed4;
+    }
+
+    .s01-metric-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .s01-metric-name {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .s01-metric-val {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: #0f2940;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .s01-metric-row.win .s01-metric-val {
+      color: #047857;
+    }
+
+    .s01-bar {
+      width: 100%;
+      height: 9px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .s01-bar span {
+      display: block;
+      height: 100%;
+    }
+
+    .s01-compare {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .s01-cmp-line {
+      display: grid;
+      grid-template-columns: 78px 1fr 48px;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #475569;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s01-cmp-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .s01-cmp-track i {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+    }
+
+    .s01-metric-note {
+      font-size: 0.75rem;
+      color: #64748b;
+      line-height: 1.35;
+    }
+
+    body.s01-page #s01Foot {
+      margin-top: 8px;
+      padding-top: 8px;
+    }
+
+    @media (max-width: 1020px) {
+      .s01-flow { grid-template-columns: 1fr; gap: 10px; }
+      .s01-step:not(:last-child)::after { display: none; }
+      .s01-lower { grid-template-columns: 1fr; }
+      .s01-io { grid-template-columns: 1fr; }
+      .s01-io-arrow { transform: rotate(90deg); justify-self: center; }
+    }
+  </style>
+</head>
+<body class="s01-page" data-prev="index.html" data-next="sayfa-02.html">
+  <div class="deck">
+    <main class="slide">
+      <div class="progress-track">
+        <div class="progress-fill" style="--progress: 15.4%"></div>
+      </div>
+
+      <div id="s01Inner" class="slide-inner">
+        <div id="s01Head" class="slide-head">
+          <span class="eyebrow">Bölüm 1 · Çerçeve</span>
+          <span class="page-badge">01 / 12</span>
+        </div>
+
+        <h1 class="slide-title">Problem ve Projenin Yol Haritası</h1>
+        <p id="s01Lead" class="slide-lead">
+          Bugünkü doluluk, yağış, su tüketimi ve mevsime bakarak İstanbul’un en büyük dört barajının
+          <strong>30 gün sonra yüzde kaç değişeceğini</strong> herkesin anlayabileceği sade bir modelle tahmin ediyoruz.
+        </p>
+
+        <div id="s01Body" class="slide-body">
+          <!-- 1. KATMAN: Bağlı 5 Adımlı Akış -->
+          <section aria-label="Proje adımları">
+            <div class="s01-section-label">
+              <span class="s01-section-title">Nasıl İlerledik? — 5 Adımlı Akış</span>
+              <span class="s01-section-hint">Herhangi bir adıma tıklayarak ilgili slayta geçebilirsiniz</span>
+            </div>
+
+            <div class="s01-flow">
+              <a class="s01-step" href="sayfa-02.html" style="--c:#0f2940; --c-soft:#eef3f8;" title="İlgili kod: 01_indir.py · Detaya git">
+                <div class="s01-step-top">
+                  <span class="s01-num">1</span>
+                  <span class="s01-step-kicker">Başlangıç</span>
+                </div>
+                <div class="s01-step-title">Veriyi Topladık</div>
+                <div class="s01-step-desc">
+                  İBB’den günlük doluluk, yağış ve tüketim verilerini aldık; başka kaynaklarla karşılaştırıp doğruladık.
+                </div>
+                <div class="s01-step-out">
+                  <span class="s01-out-pill">Çıktı: Doğrulanmış veri</span>
+                  <span class="s01-go">↗</span>
+                </div>
+              </a>
+
+              <a class="s01-step" href="sayfa-03.html" style="--c:#163a59; --c-soft:#edf4fb;" title="İlgili kod: 02–05_*.py · Detaya git">
+                <div class="s01-step-top">
+                  <span class="s01-num">2</span>
+                  <span class="s01-step-kicker">Kalite Kontrol</span>
+                </div>
+                <div class="s01-step-title">Veriyi Temizledik</div>
+                <div class="s01-step-desc">
+                  23 otomatik kontrolle yanlış yazılmış yüzdeleri, kopya satırları ve hatalı birimleri ayıkladık.
+                </div>
+                <div class="s01-step-out">
+                  <span class="s01-out-pill">Çıktı: Güvenilir tablo</span>
+                  <span class="s01-go">↗</span>
+                </div>
+              </a>
+
+              <a class="s01-step" href="sayfa-06.html" style="--c:#1d4ed8; --c-soft:#eff6ff;" title="İlgili kod: 06_ozellik.py · Detaya git">
+                <div class="s01-step-top">
+                  <span class="s01-num">3</span>
+                  <span class="s01-step-kicker">Hazırlık</span>
+                </div>
+                <div class="s01-step-title">İpuçlarını Çıkardık</div>
+                <div class="s01-step-desc">
+                  Son 7, 30 ve 90 günün yağışını, su tüketimini ve mevsim bilgisini modelin okuyacağı sayılara çevirdik.
+                </div>
+                <div class="s01-step-out">
+                  <span class="s01-out-pill">Çıktı: 8 temel girdi</span>
+                  <span class="s01-go">↗</span>
+                </div>
+              </a>
+
+              <a class="s01-step" href="sayfa-08.html" style="--c:#0284c7; --c-soft:#e6f6fd;" title="İlgili kod: 07–08_*.py · Detaya git">
+                <div class="s01-step-top">
+                  <span class="s01-num">4</span>
+                  <span class="s01-step-kicker">Öğrenme</span>
+                </div>
+                <div class="s01-step-title">Modeli Eğittik</div>
+                <div class="s01-step-desc">
+                  Basit kıyas yöntemlerinin üzerine sade bir tahmin modeli kurduk; karmaşık bir alternatifle de denedik.
+                </div>
+                <div class="s01-step-out">
+                  <span class="s01-out-pill">Çıktı: Karşılaştırma</span>
+                  <span class="s01-go">↗</span>
+                </div>
+              </a>
+
+              <a class="s01-step" href="sayfa-09.html" style="--c:#047857; --c-soft:#ecfdf5;" title="İlgili kod: 09_degerlendirme.py · Detaya git">
+                <div class="s01-step-top">
+                  <span class="s01-num">5</span>
+                  <span class="s01-step-kicker">Sonuç</span>
+                </div>
+                <div class="s01-step-title">Gerçek Sınava Soktuk</div>
+                <div class="s01-step-desc">
+                  Hiç görmediği 2022–2024 döneminde ve kuraklıkta test edip sonuçları canlı web arayüzüne bağladık.
+                </div>
+                <div class="s01-step-out">
+                  <span class="s01-out-pill">Çıktı: Test + Demo</span>
+                  <span class="s01-go">↗</span>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <!-- 2. KATMAN: Sol (Girdi -> Model -> Çıktı) + Sağ (Görsel Özet Karne) -->
+          <div class="s01-lower">
+            <section class="s01-panel" aria-label="Proje mantığı">
+              <div class="s01-panel-head">
+                <h3>Tek Bakışta Proje Mantığı</h3>
+                <span class="s01-panel-tag">Nasıl Çalışır?</span>
+              </div>
+
+              <div class="s01-io">
+                <div class="s01-io-box">
+                  <div class="s01-io-label">Bugün Bilinenler</div>
+                  <div class="s01-chip-list">
+                    <span class="s01-chip">Mevcut doluluk</span>
+                    <span class="s01-chip">Son 30g değişim</span>
+                    <span class="s01-chip">Geçmiş yağış</span>
+                    <span class="s01-chip">Su tüketimi</span>
+                    <span class="s01-chip">Mevsim döngüsü</span>
+                  </div>
+                </div>
+
+                <div class="s01-io-arrow" aria-hidden="true">→</div>
+
+                <div class="s01-io-box model">
+                  <div class="s01-io-label">Yöntem</div>
+                  <div class="s01-io-title">Doğrusal Regresyon</div>
+                  <div class="s01-io-sub">Her girdinin etkisini açıkça gösteren yorumlanabilir model.</div>
+                </div>
+
+                <div class="s01-io-arrow" aria-hidden="true">→</div>
+
+                <div class="s01-io-box output">
+                  <div class="s01-io-label">Tahmin</div>
+                  <div class="s01-io-title">30 Gün Sonrası</div>
+                  <div class="s01-io-sub">Dört büyük barajın toplam doluluk oranındaki değişim (puan).</div>
+                </div>
+              </div>
+
+              <div class="s01-question">
+                <strong>Projenin Temel Sorusu</strong>
+                <span>
+                  Amacımız sadece yüksek skor göstermek değil; <em>“Önümüzdeki bir ayın yağışını bilmeden,
+                  yalnızca geçmiş veriden ne kadar güvenilir öğrenilebilir?”</em> sorusuna dürüst bir yanıt vermek.
+                </span>
+              </div>
+            </section>
+
+            <section class="s01-panel" aria-label="Özet sayılar">
+              <div class="s01-panel-head">
+                <h3>Özet Karne (Temel Sayılar)</h3>
+                <span class="s01-panel-tag">2011–2024</span>
+              </div>
+
+              <div class="s01-metrics">
+                <div class="s01-metric-row">
+                  <div class="s01-metric-head">
+                    <span class="s01-metric-name">Baraj Kapsamı (Büyük Dört)</span>
+                    <span class="s01-metric-val">%75,3</span>
+                  </div>
+                  <div class="s01-bar" aria-label="Kapasite payı %75,3">
+                    <span style="width:75.3%; background:linear-gradient(90deg,#0f2940,#1d4ed8);"></span>
+                    <span style="width:24.7%; background:#dbe4ee;"></span>
+                  </div>
+                  <div class="s01-metric-note">
+                    Ömerli, Terkos, Büyükçekmece ve Darlık — toplam <strong>868,68 milyon m³</strong> hacmin dörtte üçü.
+                  </div>
+                </div>
+
+                <div class="s01-metric-row">
+                  <div class="s01-metric-head">
+                    <span class="s01-metric-name">Modelde Kullanılan Gün</span>
+                    <span class="s01-metric-val">4.677 gün</span>
+                  </div>
+                  <div class="s01-bar" aria-label="Eğitim, doğrulama ve test bölmesi">
+                    <span style="width:76.2%; background:#1d4ed8;" title="Eğitim: 2011–2020 (%76,2)"></span>
+                    <span style="width:7.8%; background:#d97706;" title="Doğrulama: 2021 (%7,8)"></span>
+                    <span style="width:16.0%; background:#047857;" title="Test: 2022–2024 (%16,0)"></span>
+                  </div>
+                  <div class="s01-metric-note">
+                    <strong style="color:#1d4ed8;">Mavi:</strong> Eğitim (2011–20) ·
+                    <strong style="color:#b45309;">Turuncu:</strong> Doğr. (2021) ·
+                    <strong style="color:#047857;">Yeşil:</strong> Test (2022–24)
+                  </div>
+                </div>
+
+                <div class="s01-metric-row win">
+                  <div class="s01-metric-head">
+                    <span class="s01-metric-name">Test Hatasında İyileşme</span>
+                    <span class="s01-metric-val">−%42,2</span>
+                  </div>
+                  <div class="s01-compare">
+                    <div class="s01-cmp-line">
+                      <span>Değişmez</span>
+                      <div class="s01-cmp-track"><i style="width:100%; background:#94a3b8;"></i></div>
+                      <span style="text-align:right;">8,20 p</span>
+                    </div>
+                    <div class="s01-cmp-line">
+                      <span style="color:#047857;">Modelimiz</span>
+                      <div class="s01-cmp-track"><i style="width:57.8%; background:#047857;"></i></div>
+                      <span style="text-align:right; color:#047857;">4,74 p</span>
+                    </div>
+                  </div>
+                  <div class="s01-metric-note">
+                    “Doluluk değişmez” diyen basit tahmine göre ortalama hatayı <strong>3,46 puan</strong> düşürdük.
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div id="s01Foot" class="footnote">
+          Teknik akış: <strong>01_indir.py → 02–05_*.py → 06_ozellik.py → 07–08_*.py → 09_degerlendirme.py</strong> ·
+          Veri kapsamı: 4.797 ortak günden ilk 90 gün (ısınma) ve son 30 gün (hedef boşluğu) çıkarılmıştır.
+        </div>
+      </div>
+    </main>
+
+    <nav class="deck-nav" aria-label="Sunum gezinmesi">
+      <div class="nav-group">
+        <a class="nav-btn" href="index.html">← Önceki</a>
+      </div>
+      <div class="nav-group">
+        <select id="slideSelect" class="slide-select" aria-label="Slayt seç"></select>
+        <button id="noteToggle" class="nav-btn" type="button">Konuşmacı Notu (N)</button>
+      </div>
+      <div class="nav-group">
+        <a class="nav-btn primary" href="sayfa-02.html">Sonraki →</a>
+      </div>
+    </nav>
+
+    <section id="notePanel" class="note-panel">
+      <div class="note-title">Konuşmacı Notu</div>
+      Projemizi tek cümleyle özetleyelim: bugünkü doluluk, yağış, tüketim ve mevsim bilgisine bakıp
+      İstanbul’un en büyük dört barajındaki doluluğun 30 gün sonra ne kadar değişeceğini tahmin ediyoruz.
+      Üstteki akışta gördüğünüz gibi işi beş temiz adımda yaptık: önce veriyi toplayıp dış kaynaklarla
+      doğruladık, ardından 23 kontrolle temizledik, sonra geçmişten anlamlı ipuçları çıkardık, basit
+      ve anlaşılır bir model kurduk ve en sonunda hiç görmediği 2022–2024 yıllarında test ettik.
+      Sağdaki özet karnede en kritik sonuç duruyor: “hiçbir şey değişmez” diyen basit tahmin ortalama
+      8,20 puan şaşırırken modelimiz bu hatayı 4,74 puana, yani yüzde 42,2 daha aşağıya indirdi.
+      Şimdi gelin ilk adım olan veri kaynaklarına ne kadar güvenebildiğimize bakalım.
+    </section>
+  </div>
+</body>
+</html>

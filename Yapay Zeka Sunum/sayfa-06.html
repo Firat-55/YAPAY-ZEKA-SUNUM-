@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. Doğayı Sayıya Çevirmek: Modelin 8 Girdisi — İstanbul Baraj Tahmini</title>
+  <link rel="stylesheet" href="stil.css" />
+  <script src="sunum.js" defer></script>
+
+  <!-- Yalnızca bu sayfaya özel yerleşim (ortak stil.css bozulmaz) -->
+  <style>
+    body.s06-page #s06Inner {
+      padding: clamp(12px, 1.5vh, 18px) clamp(20px, 3vw, 48px) 60px;
+    }
+
+    body.s06-page #s06Head {
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+    }
+
+    body.s06-page #s06Title {
+      font-size: clamp(1.42rem, 1.9vw, 2.02rem);
+      margin-bottom: 4px;
+    }
+
+    .s06-lead-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+
+    body.s06-page #s06Lead {
+      font-size: clamp(0.85rem, 0.93vw, 0.97rem);
+      margin-bottom: 0;
+      color: #334155;
+      line-height: 1.36;
+      flex: 1 1 420px;
+    }
+
+    .s06-rule-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    body.s06-page #s06Body {
+      justify-content: space-between;
+      gap: clamp(10px, 1.3vh, 14px);
+      padding-block: 0;
+    }
+
+    .s06-math {
+      font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      font-size: 0.86em;
+      font-weight: 700;
+      color: #0f2940;
+      white-space: nowrap;
+    }
+
+    .s06-math sub {
+      font-size: 0.72em;
+      vertical-align: -0.22em;
+    }
+
+    /* 1. KATMAN: 8 Girdi Özelliği Tablosu */
+    .s06-table-wrap {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #c3d3e4;
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 8px 20px -16px rgba(15, 41, 64, 0.25);
+    }
+
+    table.s06-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: clamp(0.75rem, 0.82vw, 0.85rem);
+      line-height: 1.3;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.s06-table thead th {
+      background: linear-gradient(180deg, #0f2940 0%, #163a59 100%);
+      color: #f8fafc;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: clamp(6px, 0.85vh, 9px) 12px;
+      border-bottom: 2px solid #0284c7;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.s06-table tbody td {
+      padding: clamp(5.5px, 0.82vh, 9px) 12px;
+      border-bottom: 1px solid #e4ecf4;
+      vertical-align: middle;
+      color: #1e293b;
+      background: #ffffff;
+    }
+
+    table.s06-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.s06-table tbody tr:nth-child(even) td {
+      background: #f8fbff;
+    }
+
+    table.s06-table tbody td:first-child {
+      box-shadow: inset 4px 0 0 var(--c, #0f2940);
+      white-space: nowrap;
+    }
+
+    .s06-grp {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .s06-grp strong {
+      font-weight: 800;
+      color: #0f2940;
+      font-size: clamp(0.78rem, 0.85vw, 0.88rem);
+    }
+
+    .s06-cnt {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--c-soft, #eef4fb);
+      color: var(--c, #0f2940);
+      border: 1px solid var(--c-border, #cbd9e8);
+      white-space: nowrap;
+    }
+
+    .s06-calc-main {
+      display: block;
+      font-weight: 700;
+      color: #0f2940;
+      line-height: 1.24;
+    }
+
+    .s06-calc-sub {
+      display: block;
+      font-size: 0.71rem;
+      color: #64748b;
+      margin-top: 1px;
+      line-height: 1.22;
+    }
+
+    /* 2. KATMAN: Sol (Aylık Mevsim Ritmi) + Sağ (Sade Sinüs-Kosinüs Mantığı) */
+    .s06-bottom {
+      display: grid;
+      grid-template-columns: 1.42fr 1.04fr;
+      gap: clamp(12px, 1.4vw, 18px);
+      align-items: stretch;
+    }
+
+    .s06-panel {
+      background: #ffffff;
+      border: 1px solid #c3d3e4;
+      border-top: 4px solid #0284c7;
+      border-radius: 12px;
+      padding: clamp(9px, 1.2vh, 13px) clamp(12px, 1.3vw, 16px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      box-shadow: 0 8px 20px -16px rgba(15, 41, 64, 0.24);
+    }
+
+    .s06-panel.cycle {
+      background: linear-gradient(180deg, #f8f7ff 0%, #eff4ff 100%);
+      border-color: #c7d2fe;
+      border-top-color: #6d28d9;
+      gap: 8px;
+    }
+
+    .s06-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .s06-panel-title {
+      font-size: clamp(0.81rem, 0.89vw, 0.92rem);
+      font-weight: 800;
+      color: #0f2940;
+      line-height: 1.22;
+    }
+
+    .s06-panel.cycle .s06-panel-title {
+      color: #4c1d95;
+    }
+
+    .s06-badges {
+      display: flex;
+      gap: 6px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .s06-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .s06-badge.up { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .s06-badge.dn { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    /* Sol SVG: Aylık Mevsim Ritmi */
+    .s06-chart-svg {
+      width: 100%;
+      height: auto;
+      max-height: clamp(144px, 21vh, 178px);
+      display: block;
+    }
+
+    .s06-chart-svg text,
+    .s06-circle-svg text {
+      font-family: inherit;
+    }
+
+    .s06-val-lbl {
+      font-size: 9.8px;
+      font-weight: 800;
+      text-anchor: middle;
+    }
+
+    .s06-month-lbl {
+      font-size: 10.2px;
+      font-weight: 700;
+      fill: #334155;
+      text-anchor: middle;
+    }
+
+    .s06-axis-lbl {
+      font-size: 8.6px;
+      font-weight: 700;
+      fill: #64748b;
+      text-anchor: end;
+    }
+
+    /* Sağ Panel: Sade İki Adımlı Görsel (Düz Sayı vs Çember) */
+    .s06-mini-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 8px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .s06-mini-box.bad {
+      background: #fff7f7;
+      border-color: #fecaca;
+      border-left: 3.5px solid #dc2626;
+    }
+
+    .s06-mini-box.good {
+      background: #ffffff;
+      border-color: #c7d2fe;
+      border-left: 3.5px solid #059669;
+      flex-direction: row;
+      align-items: center;
+      gap: 11px;
+      padding: 6px 11px;
+      flex: 1;
+    }
+
+    .s06-mini-kicker {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .s06-mini-box.bad .s06-mini-kicker { color: #b91c1c; }
+    .s06-mini-box.good .s06-mini-kicker { color: #047857; }
+
+    /* Düz Sayı Doğrusu */
+    .s06-line-dots {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 2px 0;
+    }
+
+    .s06-line-dots::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 50%;
+      height: 2px;
+      background: #fca5a5;
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+
+    .s06-dot-pill {
+      position: relative;
+      z-index: 1;
+      background: #ffffff;
+      border: 1.5px solid #ef4444;
+      color: #991b1b;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .s06-dot-pill.mid {
+      border-color: #cbd5e1;
+      color: #475569;
+      font-weight: 700;
+    }
+
+    .s06-mini-text {
+      font-size: clamp(0.72rem, 0.77vw, 0.79rem);
+      color: #334155;
+      line-height: 1.34;
+      margin: 0;
+    }
+
+    .s06-mini-text strong {
+      color: #0f2940;
+    }
+
+    .s06-circle-svg {
+      width: clamp(92px, 8.2vw, 110px);
+      height: auto;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .s06-good-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    body.s06-page #s06Foot {
+      margin-top: 4px;
+      padding-top: 5px;
+      font-size: 0.71rem;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 1020px) {
+      .s06-bottom { grid-template-columns: 1fr; }
+      .s06-mini-box.good { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body class="s06-page" data-prev="sayfa-05.html" data-next="sayfa-07.html">
+  <div class="deck">
+    <main class="slide">
+      <div class="progress-track">
+        <div class="progress-fill" style="--progress: 53.8%"></div>
+      </div>
+
+      <div id="s06Inner" class="slide-inner">
+        <div id="s06Head" class="slide-head">
+          <span class="eyebrow">Bölüm 2 · Girdi Özellikleri</span>
+          <span class="page-badge">06 / 12</span>
+        </div>
+
+        <h1 id="s06Title" class="slide-title">Doğayı Sayıya Çevirmek: Modelin 8 Girdisi</h1>
+        <div class="s06-lead-row">
+          <p id="s06Lead" class="slide-lead">
+            Barajların bir ay sonraki değişimini tahmin etmek için yağışı, tüketimi ve mevsim
+            döngüsünü <strong>8 anlaşılır sayıya</strong> dönüştürdük.
+          </p>
+          <span class="s06-rule-pill">✓ Tek Kural: Yalnızca t gününe kadar bilinen geçmiş veri (sızıntı yok)</span>
+        </div>
+
+        <div id="s06Body" class="slide-body">
+          <!-- 1. KATMAN: 8 Girdi Özelliği Tablosu -->
+          <section class="s06-table-wrap" aria-label="Ana modelin 8 girdi özelliği">
+            <table class="s06-table">
+              <thead>
+                <tr>
+                  <th style="width:23%;">Girdi Grubu (Adet)</th>
+                  <th style="width:26%;">Matematiksel Yazım &amp; Hesap</th>
+                  <th style="width:51%;">Günlük Dilde Ne Ölçer? / Neden Ekledik?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="--c:#0f2940; --c-soft:#eef3f8; --c-border:#cbd9e8;">
+                  <td>
+                    <div class="s06-grp">
+                      <strong>Bugünkü Doluluk</strong>
+                      <span class="s06-cnt">1 girdi</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="s06-calc-main"><span class="s06-math">y<sub>t</sub></span> (0–1 arası oran)</span>
+                    <span class="s06-calc-sub">Ör. 0,52 → Büyük Dört %52 dolu</span>
+                  </td>
+                  <td>
+                    Dolu baraj taşma ve savak yüzünden aynı yağışla daha az artar; boş baraj çok daha hızlı yükselir.
+                  </td>
+                </tr>
+
+                <tr style="--c:#1d4ed8; --c-soft:#eff6ff; --c-border:#bfdbfe;">
+                  <td>
+                    <div class="s06-grp">
+                      <strong>Son 30 Günlük Eğilim</strong>
+                      <span class="s06-cnt">1 girdi</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="s06-calc-main"><span class="s06-math">y<sub>t</sub> − y<sub>t−30</sub></span></span>
+                    <span class="s06-calc-sub">Bugünkü oran eksi 30 gün önceki oran</span>
+                  </td>
+                  <td>
+                    Barajın son bir ayda doluşa mı geçtiğini yoksa düşüşte mi olduğunu ve değişimin hızını yakalar.
+                  </td>
+                </tr>
+
+                <tr style="--c:#0284c7; --c-soft:#e6f6fd; --c-border:#bae6fd;">
+                  <td>
+                    <div class="s06-grp">
+                      <strong>Geçmiş Yağış Toplamı</strong>
+                      <span class="s06-cnt">3 girdi</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="s06-calc-main">Son 7, 30 ve 90 gün toplamı</span>
+                    <span class="s06-calc-sub">Dört barajın kapasite ağırlıklı yağışı (mm)</span>
+                  </td>
+                  <td>
+                    Yağış barajı aynı gün doldurmaz; önce toprak ıslanır, sonra dereler akar. Üç pencere bu gecikmeyi ölçer.
+                  </td>
+                </tr>
+
+                <tr style="--c:#b45309; --c-soft:#fff8eb; --c-border:#fcd990;">
+                  <td>
+                    <div class="s06-grp">
+                      <strong>Su Tüketimi</strong>
+                      <span class="s06-cnt">1 girdi</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="s06-calc-main">Son 30 günün ortalaması</span>
+                    <span class="s06-calc-sub">milyon m³/gün · en az 25 dolu gün şartı</span>
+                  </td>
+                  <td>
+                    Şehrin çektiği su 2011–2023 arasında <strong>%35,5 arttı</strong> (2,26 → 3,06 M m³/gün). En az 25 gün şartı, 2011 başındaki 4 boş günün seriyi kesmesini önler.
+                  </td>
+                </tr>
+
+                <tr style="--c:#6d28d9; --c-soft:#f5f3ff; --c-border:#ddd6fe;">
+                  <td>
+                    <div class="s06-grp">
+                      <strong>Mevsim Döngüsü</strong>
+                      <span class="s06-cnt">2 girdi</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="s06-calc-main"><span class="s06-math">sin(2πg / 365)</span> · <span class="s06-math">cos(2πg / 365)</span></span>
+                    <span class="s06-calc-sub"><code>g</code> = yılın kaçıncı günü (1–365)</span>
+                  </td>
+                  <td>
+                    Takvimi bir çembere sarar; yılbaşı geçişinde kopma olmadan kışın doluş, yazın düşüş ritmini taşır.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 2. KATMAN: Ay Etiketli Mevsim Grafiği + Sade Sinüs-Kosinüs Açıklaması -->
+          <section class="s06-bottom" aria-label="Mevsim ritmi grafiği ve sade sinüs-kosinüs açıklaması">
+            <article class="s06-panel">
+              <div class="s06-panel-head">
+                <span class="s06-panel-title">İstanbul’un Mevsim Ritmi: Aylık Ortalama 30 Günlük Değişim (2011–2020)</span>
+                <div class="s06-badges">
+                  <span class="s06-badge up">Kış (Ara–Şub): +10,1 p</span>
+                  <span class="s06-badge dn">Yaz (Haz–Ağu): −7,9 p</span>
+                </div>
+              </div>
+
+              <svg class="s06-chart-svg" viewBox="0 0 600 148" role="img" aria-label="2011-2020 eğitim yılları aylık ortalama 30 günlük baraj değişimi">
+                <!-- Kılavuz çizgileri (+10, +5, 0, -5, -10) -->
+                <line x1="28" y1="38.5" x2="594" y2="38.5" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+                <line x1="28" y1="57.2" x2="594" y2="57.2" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+                <line x1="28" y1="94.8" x2="594" y2="94.8" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+                <line x1="28" y1="113.5" x2="594" y2="113.5" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+
+                <text class="s06-axis-lbl" x="23" y="41.5">+10</text>
+                <text class="s06-axis-lbl" x="23" y="60.2">+5</text>
+                <text class="s06-axis-lbl" x="23" y="79">0</text>
+                <text class="s06-axis-lbl" x="23" y="97.8">−5</text>
+                <text class="s06-axis-lbl" x="23" y="116.5">−10</text>
+
+                <!-- 12 Ay Çubukları -->
+                <rect x="37.4" y="35.3" width="32" height="40.7" rx="2.5" fill="#1d4ed8" />
+                <text class="s06-val-lbl" x="53.4" y="30.8" fill="#0f3d7a">+10,8</text>
+
+                <rect x="84.2" y="56.2" width="32" height="19.8" rx="2.5" fill="#0284c7" />
+                <text class="s06-val-lbl" x="100.2" y="51.7" fill="#0f3d7a">+5,3</text>
+
+                <rect x="131.0" y="72.3" width="32" height="3.7" rx="2" fill="#0284c7" />
+                <text class="s06-val-lbl" x="147.0" y="67.8" fill="#0f3d7a">+1,0</text>
+
+                <rect x="177.8" y="76.0" width="32" height="8.9" rx="2.5" fill="#ef4444" />
+                <text class="s06-val-lbl" x="193.8" y="95.4" fill="#991b1b">−2,4</text>
+
+                <rect x="224.6" y="76.0" width="32" height="18.3" rx="2.5" fill="#ef4444" />
+                <text class="s06-val-lbl" x="240.6" y="104.8" fill="#991b1b">−4,9</text>
+
+                <rect x="271.4" y="76.0" width="32" height="26.4" rx="2.5" fill="#dc2626" />
+                <text class="s06-val-lbl" x="287.4" y="112.9" fill="#991b1b">−7,0</text>
+
+                <rect x="318.2" y="76.0" width="32" height="31.9" rx="2.5" fill="#dc2626" />
+                <text class="s06-val-lbl" x="334.2" y="118.4" fill="#991b1b">−8,5</text>
+
+                <rect x="365.0" y="76.0" width="32" height="31.1" rx="2.5" fill="#dc2626" />
+                <text class="s06-val-lbl" x="381.0" y="117.6" fill="#991b1b">−8,3</text>
+
+                <rect x="411.8" y="76.0" width="32" height="17.9" rx="2.5" fill="#ef4444" />
+                <text class="s06-val-lbl" x="427.8" y="104.4" fill="#991b1b">−4,8</text>
+
+                <rect x="458.6" y="76.0" width="32" height="10.3" rx="2.5" fill="#ef4444" />
+                <text class="s06-val-lbl" x="474.6" y="96.8" fill="#991b1b">−2,7</text>
+
+                <rect x="505.4" y="66.3" width="32" height="9.7" rx="2.5" fill="#0284c7" />
+                <text class="s06-val-lbl" x="521.4" y="61.8" fill="#0f3d7a">+2,6</text>
+
+                <rect x="552.2" y="22.5" width="32" height="53.5" rx="2.5" fill="#1d4ed8" />
+                <text class="s06-val-lbl" x="568.2" y="18.0" fill="#0f3d7a">+14,3</text>
+
+                <!-- Sıfır ekseni ve ay isimleri -->
+                <line x1="28" y1="76" x2="594" y2="76" stroke="#334155" stroke-width="1.3" />
+                <line x1="28" y1="126.5" x2="594" y2="126.5" stroke="#cbd5e1" stroke-width="1" />
+
+                <text class="s06-month-lbl" x="53.4" y="140">Oca</text>
+                <text class="s06-month-lbl" x="100.2" y="140">Şub</text>
+                <text class="s06-month-lbl" x="147.0" y="140">Mar</text>
+                <text class="s06-month-lbl" x="193.8" y="140">Nis</text>
+                <text class="s06-month-lbl" x="240.6" y="140">May</text>
+                <text class="s06-month-lbl" x="287.4" y="140">Haz</text>
+                <text class="s06-month-lbl" x="334.2" y="140">Tem</text>
+                <text class="s06-month-lbl" x="381.0" y="140">Ağu</text>
+                <text class="s06-month-lbl" x="427.8" y="140">Eyl</text>
+                <text class="s06-month-lbl" x="474.6" y="140">Eki</text>
+                <text class="s06-month-lbl" x="521.4" y="140">Kas</text>
+                <text class="s06-month-lbl" x="568.2" y="140">Ara</text>
+              </svg>
+            </article>
+
+            <!-- SAĞ: Sade ve Anlaşılır Sinüs-Kosinüs Mantığı -->
+            <aside class="s06-panel cycle" aria-label="Neden 1–12 yerine sinüs ve kosinüs kullanıyoruz?">
+              <div class="s06-panel-title">Neden 1–12 Değil, Sinüs–Kosinüs?</div>
+
+              <div class="s06-mini-box bad">
+                <span class="s06-mini-kicker">Düz sayı verirsek</span>
+                <div class="s06-line-dots" aria-hidden="true">
+                  <span class="s06-dot-pill">1 · Oca</span>
+                  <span class="s06-dot-pill mid">7 · Tem</span>
+                  <span class="s06-dot-pill">12 · Ara</span>
+                </div>
+                <p class="s06-mini-text">
+                  Sistem <strong>12</strong> yazdığınızda bunun Aralık ayı olduğunu anlamaz; düz bir sayı
+                  gibi işleme alır ve peş peşe gelmelerine rağmen <strong>Ocak (1)</strong> ile en uzak iki uç sanır.
+                </p>
+              </div>
+
+              <div class="s06-mini-box good">
+                <svg class="s06-circle-svg" viewBox="0 0 116 112" role="img" aria-label="Yıl çemberinde 31 Aralık ve 1 Ocak yan yana">
+                  <line x1="20" y1="57" x2="96" y2="57" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,2" />
+                  <line x1="58" y1="19" x2="58" y2="95" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="2,2" />
+                  <circle cx="58" cy="57" r="32" fill="#faf5ff" stroke="#7c3aed" stroke-width="2" />
+                  <circle cx="90" cy="57" r="3.2" fill="#0284c7" />
+                  <circle cx="58" cy="89" r="3.2" fill="#dc2626" />
+                  <circle cx="26" cy="57" r="3.2" fill="#d97706" />
+                  <circle cx="58.6" cy="25" r="7.5" fill="#10b981" fill-opacity="0.2" stroke="#059669" stroke-width="1" />
+                  <circle cx="57.6" cy="25" r="3.1" fill="#1d4ed8" />
+                  <circle cx="60.1" cy="25.2" r="2.9" fill="#059669" />
+                  <text x="58" y="11" text-anchor="middle" font-size="8.6" font-weight="800" fill="#065f46">31 Ara · 1 Oca</text>
+                  <text x="96" y="60" text-anchor="start" font-size="8.6" font-weight="700" fill="#0369a1">Nis</text>
+                  <text x="58" y="105" text-anchor="middle" font-size="8.6" font-weight="700" fill="#991b1b">Tem</text>
+                  <text x="20" y="60" text-anchor="end" font-size="8.6" font-weight="700" fill="#b45309">Eki</text>
+                  <text x="58" y="55" text-anchor="middle" font-size="7.2" font-weight="700" fill="#64748b">yıl</text>
+                  <text x="58" y="63" text-anchor="middle" font-size="7.2" font-weight="700" fill="#64748b">çemberi</text>
+                </svg>
+
+                <div class="s06-good-copy">
+                  <span class="s06-mini-kicker">Sinüs–kosinüs ile</span>
+                  <p class="s06-mini-text">
+                    Takvimi bir çembere sarar; böylece <strong>31 Aralık</strong> ile <strong>1 Ocak</strong>
+                    yan yana gelir. Model ikisinin de art arda iki kış ayı olduğunu doğal olarak anlar.
+                  </p>
+                </div>
+              </div>
+            </aside>
+          </section>
+        </div>
+
+        <div id="s06Foot" class="footnote">
+          <strong>Veri aralığı notu:</strong> 90 günlük yağış penceresi dolsun diye ilk 90 gün, 30 gün sonrası olmadığı için de son 30 gün çıkarılır;
+          model <strong>01.04.2011 – 19.01.2024</strong> arası <strong>4.677 gün</strong> üzerinde çalışır.
+          Tüketim artışı 2011’deki 4 kopya gün (04–07.01.2011) hariç hesaplanmıştır.
+        </div>
+      </div>
+    </main>
+
+    <nav class="deck-nav" aria-label="Sunum gezinmesi">
+      <div class="nav-group">
+        <a class="nav-btn" href="sayfa-05.html">← Önceki</a>
+      </div>
+      <div class="nav-group">
+        <select id="slideSelect" class="slide-select" aria-label="Slayt seç"></select>
+        <button id="noteToggle" class="nav-btn" type="button">Konuşmacı Notu (N)</button>
+      </div>
+      <div class="nav-group">
+        <a class="nav-btn primary" href="sayfa-07.html">Sonraki →</a>
+      </div>
+    </nav>
+
+    <section id="notePanel" class="note-panel">
+      <div class="note-title">Konuşmacı Notu</div>
+      Bu sayfada modele verdiğimiz 8 girdiyi görüyorsunuz. En önemli kuralımız şu: tahmin yaptığımız
+      güne kadar yalnızca geçmiş bilgiyi kullanıyoruz, geleceğe dair hiçbir veri içeri sızmıyor.
+      Bugünkü doluluğun yanında son 30 gündeki yönü, gecikmeli etkiyi yakalamak için 7, 30 ve 90
+      günlük yağış toplamlarını ve 2011’den 2023’e yüzde 35,5 artan su tüketimini modele veriyoruz.
+      Alttaki grafikte İstanbul’un mevsim ritmi çok net: Aralık’ta ortalama +14,3 puan doluş
+      yaşanırken Temmuz’da −8,5 puanlık düşüş oluyor. Mevsimi 1’den 12’ye düz sayı olarak verseydik
+      sistem bunun bir ay olduğunu anlamaz, sıradan bir sayı gibi işleme alırdı; Aralık (12) ile
+      Ocak (1) peş peşe olmasına rağmen en uzak iki uç gibi davranırdı. Sinüs ve kosinüs ise takvimi
+      bir çembere sarıp yılın sonuyla başını yan yana getiriyor.
+    </section>
+  </div>
+</body>
+</html>

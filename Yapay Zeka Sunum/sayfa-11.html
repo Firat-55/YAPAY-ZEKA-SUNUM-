@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11. Neden Diğer Modelleri Seçmedik? — İstanbul Baraj Tahmini</title>
+  <link rel="stylesheet" href="stil.css" />
+  <script src="sunum.js" defer></script>
+</head>
+<body data-prev="sayfa-10.html" data-next="sayfa-12.html">
+  <div class="deck">
+    <main class="slide">
+      <div class="progress-track">
+        <div class="progress-fill" style="--progress: 92.3%"></div>
+      </div>
+
+      <div class="slide-inner">
+        <div class="slide-head">
+          <span class="eyebrow">Bölüm 4 · Model Seçimi</span>
+          <span class="page-badge">11 / 12</span>
+        </div>
+
+        <h1 class="slide-title">Neden Diğer Modelleri Seçmedik?</h1>
+        <p class="slide-lead">
+          Karmaşık modeller eğitim verisinde göz alıcı görünür; ancak kararımızı
+          <strong>görmediği yılda savrulmaması</strong> ve <strong>açıklanabilir olması</strong> belirledi.
+        </p>
+
+        <div class="slide-body">
+          <div class="grid-2">
+            <!-- Sol: Eğitim -> Doğrulama -> Test MAE çubuk grafiği -->
+            <div class="card white" style="padding:15px 18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+                <h3 style="margin:0;font-size:0.92rem;">Aşırı Öğrenme Testi: MAE (puan, düşük = daha iyi)</h3>
+                <div style="display:flex;gap:10px;font-size:0.74rem;font-weight:600;color:#475569;">
+                  <span><span style="display:inline-block;width:9px;height:9px;background:#1d4ed8;border-radius:2px;margin-right:3px;"></span>LinReg (Ana)</span>
+                  <span><span style="display:inline-block;width:9px;height:9px;background:#d97706;border-radius:2px;margin-right:3px;"></span>Random Forest</span>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:14px;border-bottom:1.5px solid #cbd5e1;align-items:end;height:132px;text-align:center;">
+                <!-- Eğitim -->
+                <div style="display:flex;justify-content:center;align-items:flex-end;gap:8px;height:110px;">
+                  <div style="display:flex;flex-direction:column;align-items:center;width:36px;">
+                    <span style="font-size:0.73rem;font-weight:700;color:#1d4ed8;margin-bottom:2px;">4,01</span>
+                    <div style="width:100%;height:80px;background:#1d4ed8;border-radius:4px 4px 0 0;"></div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;align-items:center;width:36px;">
+                    <span style="font-size:0.73rem;font-weight:700;color:#b45309;margin-bottom:2px;">2,68</span>
+                    <div style="width:100%;height:54px;background:#d97706;border-radius:4px 4px 0 0;"></div>
+                  </div>
+                </div>
+
+                <!-- Doğrulama 2021 -->
+                <div style="display:flex;justify-content:center;align-items:flex-end;gap:8px;height:110px;">
+                  <div style="display:flex;flex-direction:column;align-items:center;width:36px;">
+                    <span style="font-size:0.73rem;font-weight:700;color:#1d4ed8;margin-bottom:2px;">3,99</span>
+                    <div style="width:100%;height:80px;background:#1d4ed8;border-radius:4px 4px 0 0;"></div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;align-items:center;width:36px;">
+                    <span style="font-size:0.73rem;font-weight:700;color:#b91c1c;margin-bottom:2px;">4,71</span>
+                    <div style="width:100%;height:94px;background:#d97706;border-radius:4px 4px 0 0;"></div>
+                  </div>
+                </div>
+
+                <!-- Test 2022-24 -->
+                <div style="display:flex;justify-content:center;align-items:flex-end;gap:8px;height:110px;">
+                  <div style="display:flex;flex-direction:column;align-items:center;width:36px;">
+                    <span style="font-size:0.73rem;font-weight:700;color:#1d4ed8;margin-bottom:2px;">4,74</span>
+                    <div style="width:100%;height:95px;background:#1d4ed8;border-radius:4px 4px 0 0;"></div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;align-items:center;width:36px;">
+                    <span style="font-size:0.73rem;font-weight:700;color:#b45309;margin-bottom:2px;">4,58</span>
+                    <div style="width:100%;height:92px;background:#d97706;border-radius:4px 4px 0 0;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;margin-top:6px;font-size:0.78rem;color:#475569;">
+                <div><strong>Eğitim</strong><br /><span style="color:#b45309;">RF önde (−1,32p)</span></div>
+                <div><strong>Doğrulama 2021</strong><br /><span style="color:#b91c1c;font-weight:700;">RF +%75,6 sıçradı!</span></div>
+                <div><strong>Test 2022–24</strong><br /><span>Neredeyse başa baş</span></div>
+              </div>
+            </div>
+
+            <!-- Sağ: Tüm 3 kümenin tam karşılaştırma tablosu -->
+            <div class="card white" style="padding:15px 16px;">
+              <h3 style="margin:0 0 8px 0;font-size:0.92rem;">Üç Kümede Tüm Modeller (MAE / RMSE puan)</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="padding:6px 8px;font-size:0.79rem;">Model</th>
+                      <th style="padding:6px 8px;font-size:0.79rem;text-align:right;">Eğitim</th>
+                      <th style="padding:6px 8px;font-size:0.79rem;text-align:right;">2021 Doğr.</th>
+                      <th style="padding:6px 8px;font-size:0.79rem;text-align:right;">Test</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="padding:6px 8px;font-size:0.79rem;">Persistence</td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">7,26 / 9,46</td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">8,28 / 10,57</td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">8,20 / 10,18</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:6px 8px;font-size:0.79rem;">Mevsimsel Ort.</td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">4,01 / 6,20</td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">6,02 / 7,82</td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">5,17 / 7,71</td>
+                    </tr>
+                    <tr class="highlight">
+                      <td style="padding:6px 8px;font-size:0.79rem;"><strong>LinReg (Ana) ✓</strong></td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">4,01 / 6,03</td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;"><strong>3,99 / 5,16</strong></td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">4,74 / <strong>6,34</strong></td>
+                    </tr>
+                    <tr>
+                      <td style="padding:6px 8px;font-size:0.79rem;">Random Forest</td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;"><strong>2,68 / 4,04</strong></td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">4,71 / 7,06</td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;"><strong>4,58</strong> / 6,89</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:6px 8px;font-size:0.79rem;">LinReg (Senaryo)*</td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">3,10 / 4,54</td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">3,33 / 4,01</td>
+                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">3,03 / 4,07</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:0.76rem;color:#64748b;margin-top:8px;">
+                RF seçilen ayar: <code>max_depth=4, min_samples_leaf=5</code>.
+                Beceri (2021 Doğr.): LinReg <strong>0,518</strong> · RF <strong>0,431</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card amber" style="padding:14px 16px;">
+              <h3>Random Forest (Denendi)</h3>
+              <p>Sığ ağaç seçilmesine rağmen eğitim→doğrulama arasında MAE <strong>2,68 → 4,71</strong> (+%75,6), RMSE <strong>4,04 → 7,06</strong> (+%74,9) fırladı. Büyük hatalarda da daha dengesiz.</p>
+            </div>
+
+            <div class="card red" style="padding:14px 16px;">
+              <h3>Derin Öğrenme / LSTM (Kurulmadı)</h3>
+              <p>Elimizde tek bir zaman serisinden <strong>4.677 gün</strong> (~10 eğitim yılı) var. Karmaşık ağlar bu veri boyutunda kolayca ezberler ve katsayı yorumunu kaybettirir.</p>
+            </div>
+
+            <div class="card green" style="padding:14px 16px;">
+              <h3>Neden Doğrusal Regresyon?</h3>
+              <ul>
+                <li>2021 ve testte en düşük <strong>RMSE</strong> (5,16 / 6,34).</li>
+                <li>Eğitim→2021 geçişinde sabit (4,01 → 3,99).</li>
+                <li>Her tahmin sade formülle <strong>index.html</strong>’de açıklanabilir.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>Kısa yanıt:</strong> Random Forest testte yalnızca <strong>0,17 puan</strong> ortalama avantaj sağlarken,
+            hem büyük hatalarda (RMSE <strong>6,89</strong> vs <strong>6,34</strong>) hem 2021 genellemesinde geride kaldı.
+            Bu fark için yorumlanabilirlikten vazgeçmeye değmedi.
+          </div>
+        </div>
+
+        <div class="footnote">
+          * Senaryo modeli gelecek 30g yağışını kullandığı için yalnızca teşhis üst sınırıdır. ·
+          İlgili dosyalar: <strong>08_model.py</strong> · <strong>model_sonuclar.json</strong>
+        </div>
+      </div>
+    </main>
+
+    <nav class="deck-nav" aria-label="Sunum gezinmesi">
+      <div class="nav-group">
+        <a class="nav-btn" href="sayfa-10.html">← Önceki</a>
+      </div>
+      <div class="nav-group">
+        <select id="slideSelect" class="slide-select" aria-label="Slayt seç"></select>
+        <button id="noteToggle" class="nav-btn" type="button">Konuşmacı Notu (N)</button>
+      </div>
+      <div class="nav-group">
+        <a class="nav-btn primary" href="sayfa-12.html">Sonraki →</a>
+      </div>
+    </nav>
+
+    <section id="notePanel" class="note-panel">
+      <div class="note-title">Konuşmacı Notu</div>
+      Muhtemelen aklınıza “Neden daha güçlü bir yapay zeka ya da derin öğrenme kullanmadınız?”
+      sorusu geliyordur. Bunu bizzat denedik. Soldaki grafiğe bakarsanız Random Forest eğitim
+      döneminde 2,68 puanla harika görünüyor; fakat hiç görmediği 2021 yılına geçtiğimizde en sığ
+      derinlik ayarına rağmen hatası yüzde 75,6 sıçrayıp 4,71 puana çıkıyor. Doğrusal regresyon
+      ise 4,01’den 3,99’a kaya gibi sabit kalıyor. Üstelik büyük sapmaları ölçen RMSE skorunda
+      hem 2021’de (5,16 vs 7,06) hem testte (6,34 vs 6,89) Doğrusal Regresyon kazanıyor.
+      4.677 günlük tek bir zaman serisinde LSTM gibi ağır ağlar kurmak yerine, genellemesi
+      sağlam ve her sayısını savunabildiğimiz basit bir model seçtik.
+    </section>
+  </div>
+</body>
+</html>

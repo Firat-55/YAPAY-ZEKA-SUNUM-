@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kapak — İstanbul Baraj Doluluk Tahmini</title>
+  <link rel="stylesheet" href="stil.css" />
+  <script src="sunum.js" defer></script>
+</head>
+<body data-prev="" data-next="sayfa-01.html">
+  <div class="deck">
+    <main class="slide cover-slide">
+      <div class="progress-track">
+        <div class="progress-fill" style="--progress: 7.7%"></div>
+      </div>
+
+      <div class="slide-inner">
+        <div class="slide-head">
+          <span class="eyebrow">Yapay Zekaya Giriş · Dönem Projesi</span>
+          <span class="page-badge">KAPAK</span>
+        </div>
+
+        <div class="cover-grid">
+          <div>
+            <h1 class="cover-title">İstanbul Baraj Doluluğunu<br />30 Gün Önceden Tahmin</h1>
+            <p class="cover-sub">
+              Geçmiş doluluk, yağış, su tüketimi ve mevsim döngüsü kullanarak
+              Ömerli, Darlık, Terkos ve Büyükçekmece barajlarının bir ay sonraki
+              toplam doluluk değişimini modelleyen yorumlanabilir regresyon çalışması.
+            </p>
+            <a class="cover-cta" href="sayfa-01.html">Sunuma Başla →</a>
+
+            <div class="cover-pills">
+              <span class="pill">2011–2024 Günlük Veri</span>
+              <span class="pill">Büyük Dört Baraj (%75,3 Kapasite)</span>
+              <span class="pill">Doğrusal Regresyon</span>
+              <span class="pill">Canlı Web Arayüzü</span>
+            </div>
+          </div>
+
+          <aside class="cover-meta">
+            <div class="meta-item">
+              <div class="meta-label">Ders</div>
+              <div class="meta-value">Yapay Zekaya Giriş</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Üniversite / Bölüm</div>
+              <div class="meta-value">[Üniversite ve Bölüm Adı]</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Hazırlayanlar</div>
+              <div class="meta-value">
+                [Ad Soyad — Öğrenci No]<br />
+                [Varsa Ekip Arkadaşı — Öğrenci No]
+              </div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Tarih</div>
+              <div class="meta-value">[Aralık 2026]</div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="footnote">
+          İpucu: Klavyedeki <strong>← / →</strong> ok tuşlarıyla sayfalar arasında geçebilir,
+          <strong>N</strong> tuşuyla konuşmacı notlarını açıp kapatabilirsiniz.
+        </div>
+      </div>
+    </main>
+
+    <nav class="deck-nav" aria-label="Sunum gezinmesi">
+      <div class="nav-group">
+        <span class="nav-btn disabled">← Önceki</span>
+      </div>
+      <div class="nav-group">
+        <select id="slideSelect" class="slide-select" aria-label="Slayt seç"></select>
+        <button id="noteToggle" class="nav-btn" type="button">Konuşmacı Notu (N)</button>
+      </div>
+      <div class="nav-group">
+        <a class="nav-btn primary" href="sayfa-01.html">Sonraki →</a>
+      </div>
+    </nav>
+
+    <section id="notePanel" class="note-panel">
+      <div class="note-title">Konuşmacı Notu</div>
+      Merhaba hocam ve arkadaşlar. Bugün Yapay Zekaya Giriş dersi kapsamında hazırladığımız
+      İstanbul baraj doluluk tahmini projesini sunacağım. Sunumda kod satırlarına boğulmadan,
+      elimizdeki veriye nasıl güvendiğimizi, hangi yöntemi neden seçtiğimizi ve bir ay sonrası
+      tahminde kalan hatanın nereden kaynaklandığını adım adım anlatacağım; sonunda da canlı
+      web arayüzünü kısaca göstereceğim.
+    </section>
+  </div>
+</body>
+</html>

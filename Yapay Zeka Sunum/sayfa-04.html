@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. Neden 10 Baraj Değil, Büyük Dört? — İstanbul Baraj Tahmini</title>
+  <link rel="stylesheet" href="stil.css" />
+  <script src="sunum.js" defer></script>
+
+  <!-- Yalnızca bu sayfaya özel yerleşim (ortak stil.css bozulmaz) -->
+  <style>
+    body.s04-page #s04Inner {
+      padding: clamp(12px, 1.5vh, 18px) clamp(20px, 3vw, 48px) 60px;
+    }
+
+    body.s04-page #s04Head {
+      margin-bottom: 6px;
+      padding-bottom: 6px;
+    }
+
+    body.s04-page #s04Title {
+      font-size: clamp(1.42rem, 1.9vw, 2.02rem);
+      margin-bottom: 3px;
+    }
+
+    body.s04-page #s04Lead {
+      font-size: clamp(0.86rem, 0.94vw, 0.98rem);
+      margin-bottom: 8px;
+      color: #334155;
+      line-height: 1.38;
+    }
+
+    body.s04-page #s04Body {
+      justify-content: flex-start;
+      gap: clamp(8px, 1vh, 12px);
+      padding-block: 0;
+    }
+
+    /* 1. KATMAN: Görsel Kapasite Şeridi + 2 Kompakt Özet Kartı */
+    .s04-top {
+      display: grid;
+      grid-template-columns: 1.48fr 0.62fr 0.72fr;
+      gap: clamp(10px, 1.1vw, 14px);
+      align-items: stretch;
+    }
+
+    .s04-cap-panel {
+      background: linear-gradient(180deg, #f8fbff 0%, #f1f6fd 100%);
+      border: 1px solid #c9d9eb;
+      border-top: 3px solid #0f2940;
+      border-radius: 11px;
+      padding: 9px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 5px 14px -12px rgba(15, 41, 64, 0.24);
+    }
+
+    .s04-cap-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .s04-cap-lbl {
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #334155;
+    }
+
+    .s04-cap-big {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f2940;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .s04-cap-big b {
+      color: #1d4ed8;
+    }
+
+    /* Tek çubukta 4 Büyük Baraj (%75,3) vs Diğer 6 (%24,7) */
+    .s04-stack {
+      width: 100%;
+      height: 18px;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid rgba(15, 41, 64, 0.14);
+      background: #e2e8f0;
+    }
+
+    .s04-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .s04-seg:last-child {
+      border-right: none;
+      color: #334155;
+    }
+
+    .s04-cap-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .s04-cap-legend i {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+
+    .s04-mini-kpi {
+      background: #ffffff;
+      border: 1px solid #d5e1ee;
+      border-top: 3px solid var(--c, #047857);
+      border-radius: 11px;
+      padding: 9px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: 0 5px 14px -12px rgba(15, 41, 64, 0.2);
+    }
+
+    .s04-mini-kpi.green {
+      background: linear-gradient(180deg, #f2fcf8 0%, #e7faf1 100%);
+      border-color: #b7eed4;
+    }
+
+    .s04-mini-lbl {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .s04-mini-val {
+      font-size: clamp(1.12rem, 1.38vw, 1.36rem);
+      font-weight: 800;
+      color: var(--c, #0f2940);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s04-mini-desc {
+      font-size: 0.72rem;
+      color: #475569;
+      line-height: 1.3;
+    }
+
+    /* 2. KATMAN: Gruplu 10 Baraj Tablosu */
+    .s04-table-wrap {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #c3d3e4;
+      border-radius: 11px;
+      overflow-x: auto;
+      box-shadow: 0 8px 20px -16px rgba(15, 41, 64, 0.25);
+    }
+
+    table.s04-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: clamp(0.75rem, 0.8vw, 0.83rem);
+      line-height: 1.24;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.s04-table thead th {
+      background: linear-gradient(180deg, #0f2940 0%, #163a59 100%);
+      color: #f8fafc;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: clamp(6px, 0.82vh, 9px) 10px;
+      border-bottom: 2px solid #0284c7;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.s04-table thead th.r {
+      text-align: right;
+    }
+
+    table.s04-table thead th.c {
+      text-align: center;
+    }
+
+    table.s04-table tbody td {
+      padding: clamp(4.5px, 0.64vh, 7.5px) 10px;
+      border-bottom: 1px solid #e4ecf4;
+      vertical-align: middle;
+      color: #1e293b;
+      background: #ffffff;
+    }
+
+    table.s04-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Büyük Dört satırları */
+    table.s04-table tbody tr.s04-in td {
+      background: #f5f9ff;
+    }
+
+    table.s04-table tbody tr.s04-in td:first-child {
+      box-shadow: inset 4px 0 0 #1d4ed8;
+      font-weight: 800;
+      color: #0f2940;
+    }
+
+    table.s04-table tbody tr.s04-in:hover td {
+      background: #eaf3ff;
+    }
+
+    /* Model dışı satırlar */
+    table.s04-table tbody tr.s04-out:nth-child(even) td {
+      background: #fafcfe;
+    }
+
+    table.s04-table tbody tr.s04-out td:first-child {
+      font-weight: 700;
+      color: #334155;
+    }
+
+    table.s04-table tbody tr.s04-out:hover td {
+      background: #f1f5f9;
+    }
+
+    /* 4 / 6 Grup Ayırıcı Satırı */
+    table.s04-table tbody tr.s04-divider td {
+      background: #e9eef5;
+      border-top: 2px solid #93b5dc;
+      border-bottom: 1px solid #cbd7e6;
+      padding: 4px 10px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #1e3a5f;
+    }
+
+    /* Hücre detayları */
+    td.r { text-align: right; white-space: nowrap; }
+    td.c { text-align: center; white-space: nowrap; }
+
+    .s04-cap-cell {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .s04-bar-bg {
+      width: clamp(54px, 7vw, 96px);
+      height: 7px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .s04-bar-fill {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #0f2940, #1d4ed8);
+    }
+
+    .s04-bar-fill.muted {
+      background: #94a3b8;
+    }
+
+    .s04-num-ok { color: #475569; font-weight: 600; }
+    .s04-num-warn { color: #b45309; font-weight: 800; }
+    .s04-num-bad { color: #b91c1c; font-weight: 800; }
+
+    /* Doğal Türkçe durum rozetleri */
+    .s04-pill {
+      display: inline-block;
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .s04-pill.in    { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .s04-pill.scope { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .s04-pill.out   { background: #fff8eb; color: #b45309; border: 1px solid #fcd990; }
+    .s04-pill.noisy { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+
+    body.s04-page #s04Foot {
+      margin-top: 4px;
+      padding-top: 5px;
+      font-size: 0.72rem;
+      line-height: 1.32;
+    }
+
+    @media (max-width: 980px) {
+      .s04-top { grid-template-columns: 1fr; }
+      .s04-bar-bg { display: none; }
+    }
+  </style>
+</head>
+<body class="s04-page" data-prev="sayfa-03.html" data-next="sayfa-05.html">
+  <div class="deck">
+    <main class="slide">
+      <div class="progress-track">
+        <div class="progress-fill" style="--progress: 38.5%"></div>
+      </div>
+
+      <div id="s04Inner" class="slide-inner">
+        <div id="s04Head" class="slide-head">
+          <span class="eyebrow">Bölüm 1 · Kapsam Seçimi</span>
+          <span class="page-badge">04 / 12</span>
+        </div>
+
+        <h1 id="s04Title" class="slide-title">Neden 10 Baraj Değil, Büyük Dört?</h1>
+        <p id="s04Lead" class="slide-lead">
+          İstanbul’un 10 barajının tamamını karıştırmak yerine, toplam suyun <strong>%75,3’ünü</strong>
+          tutan ve verisi en düzenli dört barajı seçip tek bir ağırlıklı doluluk serisi oluşturduk.
+        </p>
+
+        <div id="s04Body" class="slide-body">
+          <!-- 1. KATMAN: Görsel Kapasite Payı + 2 Özet Kutu -->
+          <section class="s04-top" aria-label="Büyük Dört özet göstergeleri">
+            <div class="s04-cap-panel">
+              <div class="s04-cap-head">
+                <span class="s04-cap-lbl">Toplam Kapasite Dağılımı (868,68 Milyon m³)</span>
+                <span class="s04-cap-big">Büyük Dört: <b>%75,3</b> (654,05 M m³)</span>
+              </div>
+              <div class="s04-stack" aria-label="Kapasite payları: Ömerli %27,1, Terkos %18,7, Büyükçekmece %17,1, Darlık %12,4, diğer 6 baraj %24,7">
+                <span class="s04-seg" style="width:27.1%; background:#0f2940;" title="Ömerli: %27,1">Ömerli %27,1</span>
+                <span class="s04-seg" style="width:18.7%; background:#1d4ed8;" title="Terkos: %18,7">Terkos %18,7</span>
+                <span class="s04-seg" style="width:17.1%; background:#0284c7;" title="Büyükçekmece: %17,1">B.çekmece %17,1</span>
+                <span class="s04-seg" style="width:12.4%; background:#0ea5e9;" title="Darlık: %12,4">Darlık</span>
+                <span class="s04-seg" style="width:24.7%; background:#cbd5e1;" title="Diğer 6 baraj toplamı: %24,7">Diğer 6 baraj · %24,7</span>
+              </div>
+              <div class="s04-cap-legend">
+                <span><i style="background:#0f2940;"></i>Ömerli 235,37</span>
+                <span><i style="background:#1d4ed8;"></i>Terkos 162,24</span>
+                <span><i style="background:#0284c7;"></i>Büyükçekmece 148,94</span>
+                <span><i style="background:#0ea5e9;"></i>Darlık 107,50</span>
+                <span><i style="background:#cbd5e1;"></i>Kalan 6 baraj 214,63 M m³</span>
+              </div>
+            </div>
+
+            <div class="s04-mini-kpi green" style="--c:#047857;">
+              <span class="s04-mini-lbl">Model Döneminde Eksik Veri</span>
+              <span class="s04-mini-val">0 gün</span>
+              <span class="s04-mini-desc">2000–24’teki 1.576 hatalı hücrenin <strong>1.572’si</strong> diğer 6 barajda.</span>
+            </div>
+
+            <div class="s04-mini-kpi" style="--c:#1d4ed8;">
+              <span class="s04-mini-lbl">Tek Hedef Seri</span>
+              <span class="s04-mini-val">Ağırlıklı Toplam</span>
+              <span class="s04-mini-desc">Her baraj kapasitesi oranında etki eder; 4 ayrı modele gerek kalmaz.</span>
+            </div>
+          </section>
+
+          <!-- 2. KATMAN: 10 Baraj Karşılaştırma Tablosu -->
+          <section class="s04-table-wrap" aria-label="10 baraj karşılaştırma tablosu">
+            <table class="s04-table">
+              <thead>
+                <tr>
+                  <th style="width:13%;">Baraj</th>
+                  <th class="r" style="width:18%;">Kapasite (Milyon m³)</th>
+                  <th class="r" style="width:6.5%;">Pay</th>
+                  <th class="r" style="width:9.5%;">Eksik/Hatalı*</th>
+                  <th class="r" style="width:9.5%;">Ani Sıçrama†</th>
+                  <th style="width:33%;">Veri Kalitesi Notu</th>
+                  <th class="c" style="width:10.5%;">Karar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="s04-in">
+                  <td>Ömerli</td>
+                  <td class="r"><div class="s04-cap-cell"><span class="s04-bar-bg"><span class="s04-bar-fill" style="width:100%;"></span></span><span>235,37</span></div></td>
+                  <td class="r">%27,1</td>
+                  <td class="r s04-num-ok">1</td>
+                  <td class="r s04-num-ok">18</td>
+                  <td>Model döneminde tertemiz; tek kayıt 25.12.2007 kopya satırı.</td>
+                  <td class="c"><span class="s04-pill in">Modele Dâhil</span></td>
+                </tr>
+
+                <tr class="s04-in">
+                  <td>Terkos</td>
+                  <td class="r"><div class="s04-cap-cell"><span class="s04-bar-bg"><span class="s04-bar-fill" style="width:68.9%;"></span></span><span>162,24</span></div></td>
+                  <td class="r">%18,7</td>
+                  <td class="r s04-num-ok">1</td>
+                  <td class="r s04-num-ok">44</td>
+                  <td>Model döneminde tertemiz; tek kayıt 25.12.2007 kopya satırı.</td>
+                  <td class="c"><span class="s04-pill in">Modele Dâhil</span></td>
+                </tr>
+
+                <tr class="s04-in">
+                  <td>Büyükçekmece</td>
+                  <td class="r"><div class="s04-cap-cell"><span class="s04-bar-bg"><span class="s04-bar-fill" style="width:63.3%;"></span></span><span>148,94</span></div></td>
+                  <td class="r">%17,1</td>
+                  <td class="r s04-num-ok">1</td>
+                  <td class="r s04-num-ok">36</td>
+                  <td>Model döneminde tertemiz; tek kayıt 25.12.2007 kopya satırı.</td>
+                  <td class="c"><span class="s04-pill in">Modele Dâhil</span></td>
+                </tr>
+
+                <tr class="s04-in">
+                  <td>Darlık</td>
+                  <td class="r"><div class="s04-cap-cell"><span class="s04-bar-bg"><span class="s04-bar-fill" style="width:45.7%;"></span></span><span>107,50</span></div></td>
+                  <td class="r">%12,4</td>
+                  <td class="r s04-num-ok">1</td>
+                  <td class="r s04-num-ok">25</td>
+                  <td>Model döneminde tertemiz; tek kayıt 25.12.2007 kopya satırı.</td>
+                  <td class="c"><span class="s04-pill in">Modele Dâhil</span></td>
+                </tr>
+
+                <tr class="s04-divider">
+                  <td colspan="7">▲ Üstte: Büyük Dört (654,05 M m³ · %75,3 · 2011–2024 tamamen temiz) &nbsp;·&nbsp; ▼ Altta: Model Dışı Bırakılan 6 Baraj (214,63 M m³ · %24,7)</td>
+                </tr>
+
+                <tr class="s04-out">
+                  <td>Sazlıdere</td>
+                  <td class="r"><div class="s04-cap-cell"><span class="s04-bar-bg"><span class="s04-bar-fill muted" style="width:37.7%;"></span></span><span>88,73</span></div></td>
+                  <td class="r">%10,2</td>
+                  <td class="r s04-num-ok">1</td>
+                  <td class="r s04-num-ok">17</td>
+                  <td>Verisi temiz; 5. baraj olarak Büyük Dört kapsamının dışında bırakıldı.</td>
+                  <td class="c"><span class="s04-pill scope">Kapsam Dışı</span></td>
+                </tr>
+
+                <tr class="s04-out">
+                  <td>Pabuçdere</td>
+                  <td class="r"><div class="s04-cap-cell"><span class="s04-bar-bg"><span class="s04-bar-fill muted" style="width:24.9%;"></span></span><span>58,50</span></div></td>
+                  <td class="r">%6,7</td>
+                  <td class="r s04-num-warn">203</td>
+                  <td class="r s04-num-ok">74</td>
+                  <td>2000 ve 2007’de en uzun 155 gün sabit; 31.12.2013 sıfır ve 3 sapma.</td>
+                  <td class="c"><span class="s04-pill out">Dışarıda</span></td>
+                </tr>
+
+                <tr class="s04-out">
+                  <td>Alibey</td>
+                  <td class="r"><div class="s04-cap-cell"><span class="s04-bar-bg"><span class="s04-bar-fill muted" style="width:14.5%;"></span></span><span>34,14</span></div></td>
+                  <td class="r">%3,9</td>
+                  <td class="r s04-num-warn">211</td>
+                  <td class="r s04-num-ok">44</td>
+                  <td>2000–2008 arasında dört ayrı dönemde toplam 210 gün sıfır girilmiş.</td>
+                  <td class="c"><span class="s04-pill out">Dışarıda</span></td>
+                </tr>
+
+                <tr class="s04-out">
+                  <td>Kazandere</td>
+                  <td class="r"><div class="s04-cap-cell"><span class="s04-bar-bg"><span class="s04-bar-fill muted" style="width:7.4%;"></span></span><span>17,42</span></div></td>
+                  <td class="r">%2,0</td>
+                  <td class="r s04-num-warn">142</td>
+                  <td class="r s04-num-warn">112</td>
+                  <td>2007’de 137 gün sabit kalmış; 2’si model döneminde 4 tek günlük sapma.</td>
+                  <td class="c"><span class="s04-pill out">Dışarıda</span></td>
+                </tr>
+
+                <tr class="s04-out">
+                  <td>Elmalı</td>
+                  <td class="r"><div class="s04-cap-cell"><span class="s04-bar-bg"><span class="s04-bar-fill muted" style="width:4.1%;"></span></span><span>9,60</span></div></td>
+                  <td class="r">%1,1</td>
+                  <td class="r s04-num-bad">381</td>
+                  <td class="r s04-num-warn">106</td>
+                  <td>2016–2017’de 376 gün donmuş (en uzun 301 gün 0,0052 değerinde sabit).</td>
+                  <td class="c"><span class="s04-pill noisy">Hariç</span></td>
+                </tr>
+
+                <tr class="s04-out">
+                  <td>Istrancalar</td>
+                  <td class="r"><div class="s04-cap-cell"><span class="s04-bar-bg"><span class="s04-bar-fill muted" style="width:2.6%;"></span></span><span>6,23</span></div></td>
+                  <td class="r">%0,7</td>
+                  <td class="r s04-num-bad">634</td>
+                  <td class="r s04-num-bad">451</td>
+                  <td>En gürültülü kayıt: 615 gün sabit değer, 451 sıçrama ve 18 sapma.</td>
+                  <td class="c"><span class="s04-pill noisy">Hariç</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <div id="s04Foot" class="footnote">
+          <strong>*Eksik/Hatalı:</strong> 2000–2024 temizlik sürecinde boş bırakılan gün sayısı (genel seri hariç toplam 1.576 hücre; 2011–2024 arasında Büyük Dört’te <strong>0</strong>). ·
+          <strong>†Ani Sıçrama:</strong> Bir günde 5 puandan fazla değişen gün sayısı. · Paylar yuvarlandığı için toplam %99,9 görünür.
+        </div>
+      </div>
+    </main>
+
+    <nav class="deck-nav" aria-label="Sunum gezinmesi">
+      <div class="nav-group">
+        <a class="nav-btn" href="sayfa-03.html">← Önceki</a>
+      </div>
+      <div class="nav-group">
+        <select id="slideSelect" class="slide-select" aria-label="Slayt seç"></select>
+        <button id="noteToggle" class="nav-btn" type="button">Konuşmacı Notu (N)</button>
+      </div>
+      <div class="nav-group">
+        <a class="nav-btn primary" href="sayfa-05.html">Sonraki →</a>
+      </div>
+    </nav>
+
+    <section id="notePanel" class="note-panel">
+      <div class="note-title">Konuşmacı Notu</div>
+      Üstteki çubuğa baktığınızda İstanbul’daki suyun neden tamamına yakınını dört barajın taşıdığı
+      hemen görünüyor: Ömerli, Terkos, Büyükçekmece ve Darlık birlikte toplam kapasitenin yüzde 75,3’ünü
+      oluşturuyor. Üstelik 2011–2024 model aralığında bu dört barajın hiçbirinde tek bir eksik ya da
+      bozuk gün yok. Alt sıradaki küçük barajlara baktığımızda ise tablo değişiyor: örneğin Elmalı
+      2016–2017 döneminde toplam 376 gün donmuş, Istrancalar’da ise 451 gün bir günde 5 puandan fazla
+      sıçrama var. Dolayısıyla bu barajları eklemek modele yeni bilgi değil gürültü katacaktı.
+      Sazlıdere’nin verisi temiz olsa da dört büyük barajla sade ve anlaşılır tek bir ağırlıklı hedef
+      oluşturmayı tercih ettik; böylece Ömerli gibi büyük bir baraj toplama kendi payı kadar etki ediyor.
+    </section>
+  </div>
+</body>
+</html>

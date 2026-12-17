@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3. Veri Dedektifliği ve Temizlik — İstanbul Baraj Tahmini</title>
+  <link rel="stylesheet" href="stil.css" />
+  <script src="sunum.js" defer></script>
+
+  <!-- Yalnızca bu sayfaya özel yerleşim (ortak stil.css bozulmaz) -->
+  <style>
+    body.s03-page #s03Inner {
+      padding: clamp(14px, 1.8vh, 22px) clamp(22px, 3.2vw, 52px) 62px;
+    }
+
+    body.s03-page #s03Head {
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+    }
+
+    body.s03-page #s03Title {
+      font-size: clamp(1.52rem, 2.05vw, 2.15rem);
+      margin-bottom: 4px;
+    }
+
+    body.s03-page #s03Lead {
+      font-size: clamp(0.9rem, 0.98vw, 1.02rem);
+      margin-bottom: 10px;
+      color: #334155;
+    }
+
+    body.s03-page #s03Body {
+      justify-content: flex-start;
+      gap: clamp(9px, 1.25vh, 14px);
+      padding-block: 0;
+    }
+
+    /* Üst 3'lü özet şeridi */
+    .s03-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(10px, 1.2vw, 16px);
+    }
+
+    .s03-kpi {
+      background: #ffffff;
+      border: 1px solid #d7e2ee;
+      border-top: 4px solid var(--c, #0f2940);
+      border-radius: 12px;
+      padding: clamp(10px, 1.25vh, 14px) clamp(13px, 1.3vw, 18px);
+      box-shadow: 0 6px 18px -14px rgba(15, 41, 64, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .s03-kpi.green {
+      background: linear-gradient(180deg, #f3fcf8 0%, #eafaf2 100%);
+      border-color: #b7eed4;
+    }
+
+    .s03-kpi.slate {
+      background: linear-gradient(180deg, #f8fbff 0%, #f1f6fc 100%);
+    }
+
+    .s03-kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .s03-kpi-lbl {
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .s03-kpi-pill {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--c-soft, #eef4fb);
+      color: var(--c, #0f2940);
+      border: 1px solid var(--c-border, #cbd9e8);
+      white-space: nowrap;
+    }
+
+    .s03-kpi-val {
+      font-size: clamp(1.32rem, 1.7vw, 1.68rem);
+      font-weight: 800;
+      color: var(--c, #0f2940);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s03-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      margin: 2px 0 1px;
+    }
+
+    .s03-bar span {
+      display: block;
+      height: 100%;
+    }
+
+    .s03-kpi-desc {
+      font-size: 0.78rem;
+      line-height: 1.38;
+      color: #475569;
+    }
+
+    /* Ana Dedektiflik Tablosu */
+    .s03-table-wrap {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #c3d3e4;
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 8px 22px -16px rgba(15, 41, 64, 0.25);
+    }
+
+    table.s03-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: clamp(0.79rem, 0.85vw, 0.88rem);
+      line-height: 1.36;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.s03-table thead th {
+      background: linear-gradient(180deg, #0f2940 0%, #163a59 100%);
+      color: #f8fafc;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: clamp(8px, 1vh, 10px) 12px;
+      border-bottom: 2px solid #0284c7;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.s03-table tbody td {
+      padding: clamp(7px, 0.92vh, 10px) 12px;
+      border-bottom: 1px solid #e2eaf3;
+      vertical-align: middle;
+      color: #1e293b;
+    }
+
+    table.s03-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.s03-table tbody tr:nth-child(even) td {
+      background: #f9fbfd;
+    }
+
+    table.s03-table tbody tr:hover td {
+      background: #eef5ff;
+    }
+
+    /* Gerçek olaylar satırı (yeşil vurgu) */
+    table.s03-table tbody tr.s03-kept td {
+      background: #f2fcf8;
+      border-top: 1.5px solid #a7f3d0;
+    }
+
+    table.s03-table tbody tr.s03-kept td:first-child {
+      box-shadow: inset 4px 0 0 #047857;
+    }
+
+    table.s03-table tbody tr.s03-kept:hover td {
+      background: #e7faf1;
+    }
+
+    /* Sütun oranları ve biçimleri */
+    .s03-col-issue { width: 19%; }
+    .s03-col-where { width: 14.5%; }
+    .s03-col-evid  { width: 39.5%; }
+    .s03-col-act   { width: 27%; }
+
+    .s03-issue-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .s03-idx {
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #e6eef7;
+      color: #0f2940;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    tr.s03-kept .s03-idx {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .s03-issue-title {
+      font-weight: 800;
+      color: #0f2940;
+      display: block;
+      line-height: 1.25;
+    }
+
+    .s03-where-main {
+      font-weight: 700;
+      color: #163a59;
+      display: block;
+      white-space: nowrap;
+    }
+
+    .s03-where-sub {
+      font-size: 0.72rem;
+      color: #64748b;
+      display: block;
+      margin-top: 1px;
+    }
+
+    .s03-act-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .s03-tag {
+      display: inline-block;
+      font-size: 0.63rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .s03-tag.fix   { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .s03-tag.clean { background: #fff8eb; color: #b45309; border: 1px solid #fcd990; }
+    .s03-tag.ok    { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+
+    .s03-act-text {
+      font-size: 0.77rem;
+      line-height: 1.33;
+      color: #334155;
+    }
+
+    /* Alt ek şeffaflık şeridi */
+    .s03-note-strip {
+      background: linear-gradient(90deg, #fff8e6 0%, #fffdf5 100%);
+      border: 1px solid #fcd990;
+      border-left: 4px solid #b45309;
+      border-radius: 0 9px 9px 0;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      line-height: 1.36;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .s03-note-strip strong {
+      color: #92400e;
+    }
+
+    .s03-mini-breakdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #475569;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    body.s03-page #s03Foot {
+      margin-top: 6px;
+      padding-top: 6px;
+      font-size: 0.73rem;
+    }
+
+    @media (max-width: 980px) {
+      .s03-kpis { grid-template-columns: 1fr; }
+      .s03-note-strip { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body class="s03-page" data-prev="sayfa-02.html" data-next="sayfa-04.html">
+  <div class="deck">
+    <main class="slide">
+      <div class="progress-track">
+        <div class="progress-fill" style="--progress: 30.8%"></div>
+      </div>
+
+      <div id="s03Inner" class="slide-inner">
+        <div id="s03Head" class="slide-head">
+          <span class="eyebrow">Bölüm 1 · Veri Hazırlık</span>
+          <span class="page-badge">03 / 12</span>
+        </div>
+
+        <h1 id="s03Title" class="slide-title">Veri Dedektifliği: 23 Kontrol ve Temizlik</h1>
+        <p id="s03Lead" class="slide-lead">
+          Orijinal dosyalara hiç dokunmadan <strong>23 otomatik kontrol</strong> çalıştırdık; gerçek kayıt
+          hatalarını ayıklarken doğadaki olağanüstü ama gerçek olayları bilerek koruduk.
+        </p>
+
+        <div id="s03Body" class="slide-body">
+          <!-- 1. KATMAN: Üst Özet Kartları -->
+          <section class="s03-kpis" aria-label="Temizlik özeti">
+            <article class="s03-kpi" style="--c:#1d4ed8; --c-soft:#eff6ff; --c-border:#bfdbfe;">
+              <div class="s03-kpi-top">
+                <span class="s03-kpi-lbl">Otomatik Kontrol Özeti</span>
+                <span class="s03-kpi-pill">0 Hata</span>
+              </div>
+              <div class="s03-kpi-val">23 Kontrol</div>
+              <div class="s03-bar" aria-label="12 tamam ve 11 uyarı dağılımı">
+                <span style="width:52.2%; background:#047857;" title="12 Tamam (%52,2)"></span>
+                <span style="width:47.8%; background:#d97706;" title="11 Uyarı (%47,8)"></span>
+              </div>
+              <div class="s03-kpi-desc">
+                <strong style="color:#047857;">12 Tamam</strong> · <strong style="color:#b45309;">11 Uyarı</strong>
+                (13 kontrol baraj doluluğunda, 10 kontrol yağış ve tüketimde çalıştırıldı).
+              </div>
+            </article>
+
+            <article class="s03-kpi green" style="--c:#047857; --c-soft:#ffffff; --c-border:#a7f3d0;">
+              <div class="s03-kpi-top">
+                <span class="s03-kpi-lbl">Korunan Gerçek Doğa Olayı</span>
+                <span class="s03-kpi-pill">+19 Fırtına Günü</span>
+              </div>
+              <div class="s03-kpi-val">4.617 gün</div>
+              <div class="s03-kpi-desc">
+                Barajların taşıp tam dolu (1,0) kaldığı günler ve başka kaynakla doğrulanan 19 aşırı yağış
+                kaydı hata sanılıp silinmedi.
+              </div>
+            </article>
+
+            <article class="s03-kpi slate" style="--c:#0f2940; --c-soft:#ffffff; --c-border:#cbd9e8;">
+              <div class="s03-kpi-top">
+                <span class="s03-kpi-lbl">Ham Veriye Müdahale</span>
+                <span class="s03-kpi-pill">Salt Okunur Arşiv</span>
+              </div>
+              <div class="s03-kpi-val">0 Değişiklik</div>
+              <div class="s03-kpi-desc">
+                İndirilen ham dosyalar hiç bozulmadı; tüm düzeltmeler ve boş bırakmalar ayrı temiz
+                çıktıda (<code>data/processed/</code>) yapıldı.
+              </div>
+            </article>
+          </section>
+
+          <!-- 2. KATMAN: Anlaşılır Dedektiflik Tablosu -->
+          <section class="s03-table-wrap" aria-label="Bulunan sorunlar ve uygulanan işlemler">
+            <table class="s03-table">
+              <thead>
+                <tr>
+                  <th class="s03-col-issue">Bulunan Sorun</th>
+                  <th class="s03-col-where">Nerede Görüldü?</th>
+                  <th class="s03-col-evid">Ne Tespit Ettik? (Anlaşılır Kanıt)</th>
+                  <th class="s03-col-act">Ne Yaptık?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="s03-issue-cell">
+                      <span class="s03-idx">1</span>
+                      <span class="s03-issue-title">Ölçek ve tarih yazım hatası</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="s03-where-main">01.04–08.08.2023</span>
+                    <span class="s03-where-sub">130 gün · 1.300 hücre</span>
+                  </td>
+                  <td>
+                    Bu 130 günde doluluk <strong>0–1 oranı yerine yüzde olarak</strong> girilmiş
+                    (ör. 0,7953 yerine 79,53); aynı satırlardaki tarihler de düz metin biçimindeydi.
+                  </td>
+                  <td>
+                    <div class="s03-act-wrap">
+                      <span class="s03-tag fix">Düzeltildi</span>
+                      <span class="s03-act-text">Sayıları 100’e bölüp orana çevirdik; tarihleri doğru takvim formatına aldık.</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="s03-issue-cell">
+                      <span class="s03-idx">2</span>
+                      <span class="s03-issue-title">Yanlış yıla kopyalanmış gün</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="s03-where-main">25.12.2007</span>
+                    <span class="s03-where-sub">9 baraj birden sıçradı</span>
+                  </td>
+                  <td>
+                    İlk bakışta tek baraj hatası sanıldı; ancak 9 baraj aynı gün sıçrıyordu. Satırın
+                    tamamı <strong>25.12.2015 gününün kopyasıydı</strong> (en büyük fark 0,0007).
+                  </td>
+                  <td>
+                    <div class="s03-act-wrap">
+                      <span class="s03-tag clean">Temizlendi</span>
+                      <span class="s03-act-text">O günün tüm satırını (10 baraj ve genel seri) boş bırakıp analiz dışı tuttuk.</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="s03-issue-cell">
+                      <span class="s03-idx">3</span>
+                      <span class="s03-issue-title">Sıfır, donmuş ve ani sapmalar</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="s03-where-main">Küçük barajlar</span>
+                    <span class="s03-where-sub">1.566 hatalı hücre</span>
+                  </td>
+                  <td>
+                    Alibey’de 210 gün (Pabuçdere’de 1 gün) sıfır, dört küçük barajda <strong>301 güne
+                    varan sabit takılmış değer</strong> (1.326 gün) ve 29 tek günlük ani sıçrama yakalandı.
+                  </td>
+                  <td>
+                    <div class="s03-act-wrap">
+                      <span class="s03-tag clean">Temizlendi</span>
+                      <span class="s03-act-text">Bu 1.566 hücreyi eksik (boş) işaretledik; modeldeki Büyük Dört etkilenmedi.</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="s03-issue-cell">
+                      <span class="s03-idx">4</span>
+                      <span class="s03-issue-title">Yağış birimi çelişkisi</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="s03-where-main">Açıklama + 9 sütun</span>
+                    <span class="s03-where-sub">2011–2023 yağış verisi</span>
+                  </td>
+                  <td>
+                    Portal açıklaması <em>“kg/m³”</em>, sütun başlıkları ise <em>“%”</em> diyor. Oysa bir
+                    günde <strong>178,25 değeri</strong> var (yüzde olamaz); yıllık ortalama da Open-Meteo’yla uyumlu (785 vs 757 mm).
+                  </td>
+                  <td>
+                    <div class="s03-act-wrap">
+                      <span class="s03-tag ok">Çözüldü</span>
+                      <span class="s03-act-text">Gerçek birimin <strong>mm (= kg/m²)</strong> olduğunu doğrulayıp doğru etiketle kullandık.</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div class="s03-issue-cell">
+                      <span class="s03-idx">5</span>
+                      <span class="s03-issue-title">Tüketimde kopya dolgu haftası</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="s03-where-main">04–07.01.2011</span>
+                    <span class="s03-where-sub">4 gün (tüketim)</span>
+                  </td>
+                  <td>
+                    2011’in ilk haftasındaki (1–7 Ocak) su tüketimi sayıları <strong>3 günlük döngüyle
+                    birebir tekrar ediyor</strong>; gerçek ölçüm değil dolgu kopyası gibi görünüyor.
+                  </td>
+                  <td>
+                    <div class="s03-act-wrap">
+                      <span class="s03-tag clean">Temizlendi</span>
+                      <span class="s03-act-text">Şüpheli 4 günün tüketim değerini eksik (boş) bırakıp hesaptan çıkardık.</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <tr class="s03-kept">
+                  <td>
+                    <div class="s03-issue-cell">
+                      <span class="s03-idx">✓</span>
+                      <span class="s03-issue-title" style="color:#065f46;">Korunan gerçek doğa olayları</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="s03-where-main" style="color:#047857;">Savak + fırtına</span>
+                    <span class="s03-where-sub">4.617 gün + 19 kayıt</span>
+                  </td>
+                  <td>
+                    Tam dolu (1,0) taşma günleri ve aynı gün başka baraj ya da hava arşiviyle
+                    <strong>doğrulanan 19 aşırı yağış</strong> (&gt;100 mm; en yüksek Sazlıdere 09.07.2022) gerçektir.
+                  </td>
+                  <td>
+                    <div class="s03-act-wrap">
+                      <span class="s03-tag ok">Korundu</span>
+                      <span class="s03-act-text">Hata sanıp silmedik; model gerçek hava koşullarını öğrensin diye aynen bıraktık.</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- 3. KATMAN: Kısa Ek Not -->
+          <section class="s03-note-strip" aria-label="Ek uyarı notu">
+            <div>
+              <strong>Ek tüketim kontrolü:</strong> Su tüketiminde 15 günlük normalinden %15’ten fazla düşük
+              <strong>11 gün</strong> (en büyük düşüş %21) görüldü; bayram veya arıza kaynaklı olabileceği için silinmedi.
+            </div>
+            <span class="s03-mini-breakdown">
+              1.566 hücre: 1.326 sabit · 211 sıfır · 29 tek gün
+            </span>
+          </section>
+        </div>
+
+        <div id="s03Foot" class="footnote">
+          İlgili scriptler: <strong>02_doluluk_kontrol.py · 03_yagis_kontrol.py · 04_birlestir.py · 05_rapor.py</strong> ·
+          Diğer uyarılar (zaman kapsamı, genel seri tekrarları ve büyük günlük sıçramalar) 2. ve 4. sayfa ile rapor çıktısında açıklanır.
+        </div>
+      </div>
+    </main>
+
+    <nav class="deck-nav" aria-label="Sunum gezinmesi">
+      <div class="nav-group">
+        <a class="nav-btn" href="sayfa-02.html">← Önceki</a>
+      </div>
+      <div class="nav-group">
+        <select id="slideSelect" class="slide-select" aria-label="Slayt seç"></select>
+        <button id="noteToggle" class="nav-btn" type="button">Konuşmacı Notu (N)</button>
+      </div>
+      <div class="nav-group">
+        <a class="nav-btn primary" href="sayfa-04.html">Sonraki →</a>
+      </div>
+    </nav>
+
+    <section id="notePanel" class="note-panel">
+      <div class="note-title">Konuşmacı Notu</div>
+      Bu sayfada veriyi modellemeden önce yaptığımız dedektiflik çalışmasını özetliyoruz. Toplam 23
+      otomatik kontrol çalıştırdık; hiç kritik hata çıkmadı ama 11 uyarı yakaladık ve hepsinin tek
+      tek sebebini araştırdık. En ilginç bulgu 25 Aralık 2007 günüydü: ilk başta tek bir barajda yazım
+      hatası sandık ama bakınca dokuz baraj birden sıçrıyordu; meğer o günün satırı yanlışlıkla sekiz
+      yıl sonrasındaki 25 Aralık 2015’ten kopyalanmış. Benzer şekilde 2023’te 130 gün boyunca oran
+      yerine yüzde yazılmış ve yağış verisinin başlığı “%” dese de 178,25 mm’lik fırtına günleri
+      gerçek birimin milimetre olduğunu kanıtladı. Küçük barajlardaki 1.566 bozuk hücreyi ve 2011
+      başındaki dört kopya tüketim gününü temizledik; ama en alttaki yeşil satırda gördüğünüz 4.617
+      tam dolu savak gününü ve doğrulanmış 19 fırtına yağışını bilerek koruduk. Çünkü iyi veri
+      temizliği sadece silmek değil, gerçek doğa olayını hatadan ayırmaktır.
+    </section>
+  </div>
+</body>
+</html>

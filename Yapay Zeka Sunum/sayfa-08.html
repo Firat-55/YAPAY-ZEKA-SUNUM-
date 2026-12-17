@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8. İki Farklı Soru: Ana vs. Senaryo Modeli — İstanbul Baraj Tahmini</title>
+  <link rel="stylesheet" href="stil.css" />
+  <script src="sunum.js" defer></script>
+
+  <style>
+    body.s08-page #s08Inner {
+      padding: clamp(9px, 1.2vh, 14px) clamp(20px, 3vw, 48px) 60px;
+    }
+    body.s08-page #s08Head { margin-bottom: 3px; padding-bottom: 3px; }
+    body.s08-page #s08Title { font-size: clamp(1.36rem, 1.82vw, 1.92rem); margin-bottom: 2px; }
+    .s08-lead-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 7px; flex-wrap: wrap; }
+    body.s08-page #s08Lead { font-size: clamp(0.81rem, 0.88vw, 0.92rem); margin: 0; color: #334155; line-height: 1.3; flex: 1 1 440px; }
+    .s08-rule-pill { display: inline-flex; align-items: center; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; border-radius: 999px; padding: 3px 10px; font-size: 0.69rem; font-weight: 800; white-space: nowrap; }
+    body.s08-page #s08Body { justify-content: flex-start; gap: clamp(7px, 1vh, 11px); padding-block: 0; }
+    .s08-code { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 0.79em; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: #f1f5f9; color: #334155; }
+
+    /* 1. KATMAN: Ana Model vs Senaryo Modeli Kartları */
+    .s08-models { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(11px, 1.3vw, 16px); align-items: stretch; }
+    .s08-card { background: #fff; border: 1px solid #c3d3e4; border-top: 4px solid var(--c); border-radius: 12px; padding: clamp(8px, 1.05vh, 12px) clamp(12px, 1.25vw, 15px); display: flex; flex-direction: column; justify-content: space-between; gap: 6px; box-shadow: 0 7px 18px -15px rgba(15, 41, 64, 0.24); font-variant-numeric: tabular-nums; }
+    .s08-card.ana { background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%); }
+    .s08-card.sen { background: linear-gradient(180deg, #f8f7ff 0%, #ffffff 100%); border-color: #c7d2fe; }
+
+    .s08-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .s08-kicker { display: block; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--c); margin-bottom: 1px; }
+    .s08-card-title { font-size: clamp(0.94rem, 1.06vw, 1.1rem); font-weight: 800; color: #0f2940; display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .s08-badge { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 2.5px 9px; border-radius: 999px; background: var(--bg); color: var(--c); border: 1px solid var(--bd); white-space: nowrap; }
+
+    .s08-q { background: var(--bg-soft); border: 1px solid var(--bd); border-left: 3.5px solid var(--c); border-radius: 7px; padding: 5px 9px; font-size: clamp(0.73rem, 0.8vw, 0.82rem); color: #0f2940; font-weight: 700; line-height: 1.24; }
+    .s08-inputs { font-size: clamp(0.69rem, 0.75vw, 0.77rem); color: #334155; line-height: 1.28; margin: 0; }
+    .s08-plus { display: inline-block; background: #ede9fe; color: #5b21b6; border: 1px dashed #8b5cf6; border-radius: 5px; padding: 1px 6px; font-weight: 800; font-size: 0.92em; margin-left: 2px; }
+
+    .s08-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .s08-kpi-mini { background: #fff; border: 1px solid #dbe4f0; border-radius: 8px; padding: 5px 7px; text-align: center; }
+    .s08-card.sen .s08-kpi-mini { border-color: #ddd6fe; }
+    .s08-kpi-lbl { display: block; font-size: 0.59rem; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; }
+    .s08-kpi-val { display: block; font-size: clamp(0.94rem, 1.1vw, 1.16rem); font-weight: 800; color: #0f2940; line-height: 1.15; margin-top: 1px; }
+    .s08-card.ana .s08-kpi-mini.hi .s08-kpi-val { color: #0369a1; }
+    .s08-card.sen .s08-kpi-mini.hi .s08-kpi-val { color: #5b21b6; }
+    .s08-kpi-sub { display: block; font-size: 0.61rem; font-weight: 700; color: #64748b; margin-top: 1px; }
+    .s08-kpi-sub.good { color: #047857; }
+    .s08-card-note { font-size: clamp(0.65rem, 0.71vw, 0.73rem); color: #475569; line-height: 1.24; margin: 0; padding-top: 3px; border-top: 1px dashed #e2e8f0; }
+
+    /* 2. KATMAN: Şelale (Waterfall) Grafiği */
+    .s08-wf-card { background: #fff; border: 1px solid #c3d3e4; border-top: 4px solid #0f2940; border-radius: 12px; padding: clamp(7px, 0.95vh, 11px) clamp(12px, 1.3vw, 16px) clamp(6px, 0.8vh, 9px); display: flex; flex-direction: column; gap: 4px; box-shadow: 0 7px 18px -15px rgba(15, 41, 64, 0.24); font-variant-numeric: tabular-nums; }
+    .s08-wf-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .s08-sec-title { font-size: clamp(0.82rem, 0.9vw, 0.94rem); font-weight: 800; color: #0f2940; }
+    .s08-wf-legend { display: inline-flex; align-items: center; gap: 11px; font-size: 0.66rem; font-weight: 700; color: #475569; flex-wrap: wrap; }
+    .s08-wf-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2.5px; vertical-align: -1px; margin-right: 4px; }
+    .s08-wf-svg { width: 100%; height: auto; max-height: clamp(134px, 19.8vh, 166px); display: block; margin: 0 auto; }
+    .s08-wf-svg text { font-family: inherit; }
+
+    /* 3. KATMAN: Alt 3'lü Etki Kartları */
+    .s08-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.25vw, 15px); align-items: stretch; font-variant-numeric: tabular-nums; }
+    .s08-stat-card { background: #fff; border: 1px solid #c3d3e4; border-left: 4.5px solid var(--c); border-radius: 11px; padding: clamp(7px, 0.95vh, 11px) 13px; display: flex; flex-direction: column; justify-content: center; gap: 2.5px; box-shadow: 0 7px 18px -15px rgba(15, 41, 64, 0.22); }
+    .s08-stat-lbl { font-size: 0.61rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--c); }
+    .s08-stat-val { font-size: clamp(1.26rem, 1.6vw, 1.72rem); font-weight: 800; color: #0f2940; line-height: 1.08; }
+    .s08-stat-card.green .s08-stat-val { color: #047857; }
+    .s08-stat-card.violet .s08-stat-val { color: #5b21b6; }
+    .s08-stat-desc { font-size: clamp(0.67rem, 0.73vw, 0.74rem); color: #475569; line-height: 1.26; margin: 0; }
+    .s08-scale-pills { display: flex; align-items: center; gap: 4.5px; flex-wrap: wrap; margin-top: 2px; }
+    .s08-sp { font-size: 0.62rem; font-weight: 700; background: #f5f3ff; color: #4c1d95; border: 1px solid #ddd6fe; border-radius: 5px; padding: 1px 5.5px; white-space: nowrap; }
+    .s08-sp.hi { background: #6d28d9; color: #fff; border-color: #6d28d9; }
+
+    body.s08-page #s08Foot { margin-top: auto; padding-top: 3px; font-size: 0.67rem; line-height: 1.24; }
+
+    @media (max-width: 1020px) { .s08-models, .s08-kpi-grid { grid-template-columns: 1fr; gap: 8px; } }
+  </style>
+</head>
+<body class="s08-page" data-prev="sayfa-07.html" data-next="sayfa-09.html">
+  <div class="deck">
+    <main class="slide">
+      <div class="progress-track">
+        <div class="progress-fill" style="--progress: 69.2%"></div>
+      </div>
+
+      <div id="s08Inner" class="slide-inner">
+        <div id="s08Head" class="slide-head">
+          <span class="eyebrow">Bölüm 3 · Modelleme Tasarımı</span>
+          <span class="page-badge">08 / 12</span>
+        </div>
+
+        <h1 id="s08Title" class="slide-title">İki Farklı Soru: Ana vs. Senaryo Modeli</h1>
+        <div class="s08-lead-row">
+          <p id="s08Lead" class="slide-lead">
+            Henüz yağmamış bir ayın yağışını tahmine sokmak <strong>veri sızıntısı</strong> olur; bu yüzden
+            gerçek tahmin ile <strong>“şu kadar yağarsa ne olur?”</strong> sorusunu iki ayrı modele böldük.
+          </p>
+          <span class="s08-rule-pill">✓ Sızıntı yok: Gerçek tahmin ve senaryo tamamen ayrı</span>
+        </div>
+
+        <div id="s08Body" class="slide-body">
+          <!-- 1. KATMAN: İki Model Karşılaştırması -->
+          <section class="s08-models" aria-label="Ana model ve Senaryo modeli karşılaştırması">
+            <article class="s08-card ana" style="--c:#0284c7; --bg:#e0f2fe; --bd:#bae6fd; --bg-soft:#f0f9ff;">
+              <div class="s08-card-head">
+                <div>
+                  <span class="s08-kicker">1 · Gerçek Tahmin Modeli</span>
+                  <span class="s08-card-title">Ana Model <span class="s08-code">linreg_ana</span></span>
+                </div>
+                <span class="s08-badge">Sadece Geçmiş Veri</span>
+              </div>
+
+              <div class="s08-q">“Gelecek yağışı bilmeden 30 gün sonra doluluk kaç puan değişir?”</div>
+
+              <p class="s08-inputs">
+                <strong>Girdiler (8 adet):</strong> Yalnızca <em>t</em> gününe kadar bilinen doluluk, 30g ivme,
+                7 / 30 / 90g yağış, 30g tüketim ve mevsim döngüsü.
+              </p>
+
+              <div class="s08-kpi-row">
+                <div class="s08-kpi-mini hi">
+                  <span class="s08-kpi-lbl">Test MAE</span>
+                  <span class="s08-kpi-val">4,74 p</span>
+                  <span class="s08-kpi-sub">2022–2024</span>
+                </div>
+                <div class="s08-kpi-mini">
+                  <span class="s08-kpi-lbl">Test RMSE</span>
+                  <span class="s08-kpi-val">6,34 p</span>
+                  <span class="s08-kpi-sub">büyük hata cezası</span>
+                </div>
+                <div class="s08-kpi-mini hi">
+                  <span class="s08-kpi-lbl">Beceri</span>
+                  <span class="s08-kpi-val">%42,2</span>
+                  <span class="s08-kpi-sub">skor: 0,422</span>
+                </div>
+              </div>
+
+              <p class="s08-card-note">
+                <strong>Alt sınır kıyası:</strong> Mevsimsel Ortalama’yı (5,17 p) <strong>0,43 puan</strong> geride bıraktı.
+              </p>
+            </article>
+
+            <article class="s08-card sen" style="--c:#6d28d9; --bg:#ede9fe; --bd:#ddd6fe; --bg-soft:#f5f3ff;">
+              <div class="s08-card-head">
+                <div>
+                  <span class="s08-kicker">2 · Teşhis &amp; Üst Sınır Modeli</span>
+                  <span class="s08-card-title">Senaryo Modeli <span class="s08-code">linreg_senaryo</span></span>
+                </div>
+                <span class="s08-badge">Tahmin Değil</span>
+              </div>
+
+              <div class="s08-q">“Önümüzdeki 30 günde şu kadar mm yağarsa baraj ne kadar değişir?”</div>
+
+              <p class="s08-inputs">
+                <strong>Girdiler (9 adet):</strong> Aynı 8 girdi <span class="s08-plus">+ gelecek 30g yağışı (mm)</span>
+              </p>
+
+              <div class="s08-kpi-row">
+                <div class="s08-kpi-mini hi">
+                  <span class="s08-kpi-lbl">Test MAE</span>
+                  <span class="s08-kpi-val">3,03 p</span>
+                  <span class="s08-kpi-sub good">−%36,2 hata</span>
+                </div>
+                <div class="s08-kpi-mini">
+                  <span class="s08-kpi-lbl">Test RMSE</span>
+                  <span class="s08-kpi-val">4,07 p</span>
+                  <span class="s08-kpi-sub good">−%35,8 hata</span>
+                </div>
+                <div class="s08-kpi-mini hi">
+                  <span class="s08-kpi-lbl">Beceri</span>
+                  <span class="s08-kpi-val">%63,1</span>
+                  <span class="s08-kpi-sub good">+20,9 p artış</span>
+                </div>
+              </div>
+
+              <p class="s08-card-note">
+                <strong>Neden aydınlatıcı?</strong> Gelecek yağış eklenince mevsim etkisi <strong>%65 düşer</strong> (+3,81 → +1,33 p).
+              </p>
+            </article>
+          </section>
+
+          <!-- 2. KATMAN: Şelale (Waterfall) Hata Ayrıştırma Grafiği -->
+          <section class="s08-wf-card" aria-label="8,20 puandan 3,03 puana hata düşüşünü gösteren şelale grafiği">
+            <div class="s08-wf-head">
+              <span class="s08-sec-title">Test Hatasının Şelale Ayrıştırması: 8,20 → 4,74 → 3,03 Puan (MAE)</span>
+              <div class="s08-wf-legend">
+                <span><i style="background:#059669;"></i>Geçmişten düşen</span>
+                <span><i style="background:#d97706;"></i>Gelecek yağış payı</span>
+                <span><i style="background:#6d28d9;"></i>Kalan hata</span>
+              </div>
+            </div>
+
+            <svg class="s08-wf-svg" viewBox="0 0 880 156" role="img" aria-label="Şelale grafiği: Değişmez 8,20 puandan geçmişten çözülen 3,46 puan düşünce Ana Model 4,74 puan; gelecek yağış 1,72 puan düşünce kalan hata 3,03 puan">
+              <defs>
+                <linearGradient id="wfRef" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#475569" />
+                  <stop offset="100%" stop-color="#64748b" />
+                </linearGradient>
+                <linearGradient id="wfPast" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#059669" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+                <linearGradient id="wfAna" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0284c7" />
+                  <stop offset="100%" stop-color="#0369a1" />
+                </linearGradient>
+                <linearGradient id="wfRain" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#d97706" />
+                </linearGradient>
+                <linearGradient id="wfSen" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6d28d9" />
+                  <stop offset="100%" stop-color="#5b21b6" />
+                </linearGradient>
+              </defs>
+
+              <!-- Yatay kılavuz çizgiler -->
+              <line x1="44" y1="32.4" x2="848" y2="32.4" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="44" y1="52.8" x2="848" y2="52.8" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="44" y1="73.2" x2="848" y2="73.2" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+              <line x1="44" y1="93.6" x2="848" y2="93.6" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+
+              <!-- Y ekseni etiketleri -->
+              <text x="36" y="35.6" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">8</text>
+              <text x="36" y="56.0" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">6</text>
+              <text x="36" y="76.4" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">4</text>
+              <text x="36" y="96.8" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">2</text>
+              <text x="36" y="117.2" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">0</text>
+
+              <!-- Basamak bağlantı çizgileri -->
+              <line x1="178" y1="30.4" x2="232" y2="30.4" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" />
+              <line x1="340" y1="65.6" x2="394" y2="65.6" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" />
+              <line x1="502" y1="65.6" x2="556" y2="65.6" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" />
+              <line x1="664" y1="83.1" x2="718" y2="83.1" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" />
+
+              <!-- 1. Referans (Değişmez): 8,20 p -->
+              <rect x="70" y="30.4" width="108" height="83.6" rx="5" fill="url(#wfRef)" />
+              <text x="124" y="22.4" text-anchor="middle" font-size="13.2" font-weight="800" fill="#334155">8,20 p</text>
+              <text x="124" y="75.8" text-anchor="middle" font-size="11.2" font-weight="800" fill="#ffffff">%100</text>
+
+              <!-- 2. Geçmişten Çözülen: -3,46 p -->
+              <rect x="232" y="30.4" width="108" height="35.2" rx="5" fill="url(#wfPast)" />
+              <text x="286" y="22.4" text-anchor="middle" font-size="13.2" font-weight="800" fill="#047857">▼ −3,46 p</text>
+              <text x="286" y="51.6" text-anchor="middle" font-size="11.2" font-weight="800" fill="#ffffff">%42,2</text>
+
+              <!-- 3. Ana Model: 4,74 p -->
+              <rect x="394" y="65.6" width="108" height="48.4" rx="5" fill="url(#wfAna)" />
+              <text x="448" y="57.6" text-anchor="middle" font-size="13.2" font-weight="800" fill="#0369a1">4,74 p</text>
+              <text x="448" y="93.4" text-anchor="middle" font-size="10.4" font-weight="800" fill="#e0f2fe">beceri %42,2</text>
+
+              <!-- 4. Gelecek Yağış: -1,72 p -->
+              <rect x="556" y="65.6" width="108" height="17.5" rx="4" fill="url(#wfRain)" />
+              <text x="610" y="57.6" text-anchor="middle" font-size="13.2" font-weight="800" fill="#b45309">▼ −1,72 p</text>
+              <text x="610" y="77.9" text-anchor="middle" font-size="10.3" font-weight="800" fill="#ffffff">%20,9</text>
+
+              <!-- 5. Kalan Hata (Senaryo): 3,03 p -->
+              <rect x="718" y="83.1" width="108" height="30.9" rx="5" fill="url(#wfSen)" />
+              <text x="772" y="75.1" text-anchor="middle" font-size="13.2" font-weight="800" fill="#5b21b6">3,03 p</text>
+              <text x="772" y="102.2" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">%36,9</text>
+
+              <!-- Taban çizgisi -->
+              <line x1="44" y1="114" x2="848" y2="114" stroke="#334155" stroke-width="1.5" />
+
+              <!-- X ekseni etiketleri -->
+              <text x="124" y="129.5" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f2940">Referans (Değişmez)</text>
+              <text x="124" y="142.5" text-anchor="middle" font-size="9.7" font-weight="600" fill="#64748b">Başlangıç alt sınırı</text>
+
+              <text x="286" y="129.5" text-anchor="middle" font-size="11.2" font-weight="800" fill="#065f46">Geçmişten Çözülen</text>
+              <text x="286" y="142.5" text-anchor="middle" font-size="9.7" font-weight="600" fill="#64748b">Doluluk, yağış, mevsim</text>
+
+              <text x="448" y="129.5" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0369a1">Ana Model (Tahmin)</text>
+              <text x="448" y="142.5" text-anchor="middle" font-size="9.7" font-weight="600" fill="#64748b">Sadece geçmiş (8 girdi)</text>
+
+              <text x="610" y="129.5" text-anchor="middle" font-size="11.2" font-weight="800" fill="#b45309">Gelecek Yağış Payı</text>
+              <text x="610" y="142.5" text-anchor="middle" font-size="9.7" font-weight="600" fill="#64748b">Ana hatanın %36,2’si</text>
+
+              <text x="772" y="129.5" text-anchor="middle" font-size="11.2" font-weight="800" fill="#5b21b6">Diğer Faktörler</text>
+              <text x="772" y="142.5" text-anchor="middle" font-size="9.7" font-weight="600" fill="#64748b">Buharlaşma, transfer vb.</text>
+            </svg>
+          </section>
+
+          <!-- 3. KATMAN: Alt 3'lü Etki Kartları -->
+          <section class="s08-kpi-grid" aria-label="Senaryo modeli etki özetleri">
+            <article class="s08-stat-card violet" style="--c:#6d28d9;">
+              <span class="s08-stat-lbl">Senaryo Yağış Etkisi</span>
+              <span class="s08-stat-val">+5,90 puan</span>
+              <p class="s08-stat-desc">
+                Gelecek 30 güne <strong>+50 mm</strong> ek yağışta ortalama doluluk katkısı (+0,118 puan/mm).
+              </p>
+              <div class="s08-scale-pills">
+                <span class="s08-sp">+1 mm = +0,12 p</span>
+                <span class="s08-sp hi">+50 mm = +5,90 p</span>
+                <span class="s08-sp">+100 mm = +11,80 p</span>
+              </div>
+            </article>
+
+            <article class="s08-stat-card green" style="--c:#059669;">
+              <span class="s08-stat-lbl">Testte Hata Azalışı</span>
+              <span class="s08-stat-val">−%36,2</span>
+              <p class="s08-stat-desc">
+                Gelecek yağış bilindiğinde test hatası <strong>1,72 puan</strong> düşüyor:
+                MAE <strong>4,74 → 3,03 p</strong>, RMSE <strong>6,34 → 4,07 p</strong>.
+              </p>
+            </article>
+
+            <article class="s08-stat-card" style="--c:#0284c7;">
+              <span class="s08-stat-lbl">Diğer Kümelerde Etki</span>
+              <span class="s08-stat-val">−%22,7 / −%16,6</span>
+              <p class="s08-stat-desc">
+                <strong>Eğitim (2011–20):</strong> 4,01 → 3,10 puan ·
+                <strong>Doğrulama (2021):</strong> 3,99 → 3,33 puan.
+              </p>
+            </article>
+          </section>
+        </div>
+
+        <div id="s08Foot" class="footnote">
+          <strong>Not:</strong> Yuvarlanmış toplam 3,46 + 1,72 + 3,03 = 8,21 p; ham toplam tam <strong>8,20 puan</strong> (Persistence MAE).
+          Senaryo modeli gelecek yağışı bildiği için gerçek tahmin değil, <strong>hata kaynağı teşhisi</strong> olarak okunmalıdır.
+        </div>
+      </div>
+    </main>
+
+    <nav class="deck-nav" aria-label="Sunum gezinmesi">
+      <div class="nav-group"><a class="nav-btn" href="sayfa-07.html">← Önceki</a></div>
+      <div class="nav-group">
+        <select id="slideSelect" class="slide-select" aria-label="Slayt seç"></select>
+        <button id="noteToggle" class="nav-btn" type="button">Konuşmacı Notu (N)</button>
+      </div>
+      <div class="nav-group"><a class="nav-btn primary" href="sayfa-09.html">Sonraki →</a></div>
+    </nav>
+
+    <section id="notePanel" class="note-panel">
+      <div class="note-title">Konuşmacı Notu</div>
+      Bu sayfada tek bir kritik soruyu yanıtlıyoruz: Ana modelimiz neden ortalama 4,74 puan yanılıyor?
+      Önümüzdeki 30 günün yağışını gerçek bir tahminde bilemeyiz; soksaydık veri sızıntısı olurdu.
+      Bunun yerine “şu kadar yağarsa ne olur?” sorusu için ayrı bir senaryo modeli kurduk. Gelecek
+      yağışı verdiğimizde test hatası 4,74 puandan 3,03 puana (yüzde 36,2 düşüş) iniyor, beceri
+      skoru da yüzde 42,2’den yüzde 63,1’e çıkıyor. Hatta mevsim katsayısının ağırlığı yüzde 65
+      azalıyor (+3,81’den +1,33 puana); bu da mevsimin aslında büyük ölçüde gelecek yağışı temsil
+      ettiğini gösteriyor. Ortadaki şelale grafiğinde 8,20 puanlık referans hatadan adım adım
+      indiğimizi görüyorsunuz: geçmiş veriden 3,46 puan (%42,2) düşerek Ana Model’e (4,74 puan)
+      geliyoruz; gelecek yağışı verdiğimizde 1,72 puan (%20,9) daha düşüyor. Kalan 3,03 puan (%36,9)
+      ise buharlaşma, dış su transferi ve baraj operasyonu gibi elimizde olmayan faktörlere ait.
+    </section>
+  </div>
+</body>
+</html>

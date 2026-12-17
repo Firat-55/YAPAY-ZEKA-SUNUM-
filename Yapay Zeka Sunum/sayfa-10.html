@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. Model Ne Öğrendi? (Katsayılar) — İstanbul Baraj Tahmini</title>
+  <link rel="stylesheet" href="stil.css" />
+  <script src="sunum.js" defer></script>
+</head>
+<body data-prev="sayfa-09.html" data-next="sayfa-11.html">
+  <div class="deck">
+    <main class="slide">
+      <div class="progress-track">
+        <div class="progress-fill" style="--progress: 84.6%"></div>
+      </div>
+
+      <div class="slide-inner">
+        <div class="slide-head">
+          <span class="eyebrow">Bölüm 4 · Yorumlanabilirlik</span>
+          <span class="page-badge">10 / 12</span>
+        </div>
+
+        <h1 class="slide-title">Model Ne Öğrendi? Katsayı Analizi</h1>
+        <p class="slide-lead">
+          Standartlaştırılmış katsayılar hangi girdinin tahmini ne yönde ve ne kadar ittiğini gösterir;
+          gelecek yağış eklendiğinde katsayıların kayması ise <strong>neyin neye vekil olduğunu</strong> açığa çıkarır.
+        </p>
+
+        <div class="slide-body">
+          <div class="card white" style="padding:12px 16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <h3 style="margin:0;font-size:0.92rem;">Standart Katsayılar (+1 standart sapmanın 30g değişime etkisi, puan)</h3>
+              <div style="display:flex;gap:12px;font-size:0.75rem;font-weight:600;color:#475569;">
+                <span><span style="display:inline-block;width:10px;height:10px;background:#1d4ed8;border-radius:2px;margin-right:4px;vertical-align:middle;"></span>Ana Model</span>
+                <span><span style="display:inline-block;width:10px;height:10px;background:#dc2626;border-radius:2px;margin-right:4px;vertical-align:middle;"></span>Ana (−)</span>
+                <span><span style="display:inline-block;width:10px;height:10px;background:#d97706;border-radius:2px;margin-right:4px;vertical-align:middle;"></span>Senaryo Modeli</span>
+              </div>
+            </div>
+
+            <div class="table-wrap" style="border:none;">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="padding:5px 8px;font-size:0.79rem;width:205px;">Değişken</th>
+                    <th style="padding:5px 8px;font-size:0.79rem;text-align:right;width:68px;">Ana</th>
+                    <th style="padding:5px 8px;font-size:0.79rem;text-align:center;width:270px;">−5,23 &nbsp;←&nbsp;&nbsp; 0 &nbsp;&nbsp;→&nbsp; +5,23</th>
+                    <th style="padding:5px 8px;font-size:0.79rem;text-align:right;width:72px;">Senaryo</th>
+                    <th style="padding:5px 8px;font-size:0.79rem;">Yorum / Kayma</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="highlight">
+                    <td style="padding:5px 8px;font-size:0.8rem;"><code>senaryo_gelecek_30g_yagis_mm</code></td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;color:#94a3b8;">—</td>
+                    <td style="padding:5px 8px;">
+                      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:center;">
+                        <div style="border-right:1.5px solid #94a3b8;height:16px;"></div>
+                        <div style="display:flex;flex-direction:column;gap:2px;padding-left:1px;">
+                          <div style="height:6px;width:0%;"></div>
+                          <div style="height:6px;width:100%;background:#d97706;border-radius:0 3px 3px 0;"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;color:#b45309;font-weight:700;">+5,23</td>
+                    <td style="padding:5px 8px;font-size:0.79rem;color:#475569;">En baskın etken (+50 mm ≈ <strong>+5,90p</strong>)</td>
+                  </tr>
+
+                  <tr>
+                    <td style="padding:5px 8px;font-size:0.8rem;"><code>mevsim_cos</code> (kış–yaz)</td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;font-weight:700;color:#1d4ed8;">+3,81</td>
+                    <td style="padding:5px 8px;">
+                      <div style="display:grid;grid-template-columns:1fr 1fr;align-items:center;">
+                        <div style="border-right:1.5px solid #94a3b8;height:16px;"></div>
+                        <div style="display:flex;flex-direction:column;gap:2px;padding-left:1px;">
+                          <div style="height:6px;width:72.9%;background:#1d4ed8;border-radius:0 3px 3px 0;"></div>
+                          <div style="height:5px;width:25.4%;background:#d97706;border-radius:0 3px 3px 0;"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;color:#b45309;">+1,33</td>
+                    <td style="padding:5px 8px;font-size:0.79rem;color:#475569;"><strong>−%65,1 küçüldü</strong> (yağış vekiliymiş)</td>
+                  </tr>
+
+                  <tr>
+                    <td style="padding:5px 8px;font-size:0.8rem;"><code>doluluk_degisim_onceki_30g</code></td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;font-weight:700;color:#1d4ed8;">+3,36</td>
+                    <td style="padding:5px 8px;">
+                      <div style="display:grid;grid-template-columns:1fr 1fr;align-items:center;">
+                        <div style="border-right:1.5px solid #94a3b8;height:16px;"></div>
+                        <div style="display:flex;flex-direction:column;gap:2px;padding-left:1px;">
+                          <div style="height:6px;width:64.2%;background:#1d4ed8;border-radius:0 3px 3px 0;"></div>
+                          <div style="height:5px;width:49.4%;background:#d97706;border-radius:0 3px 3px 0;"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;color:#b45309;">+2,58</td>
+                    <td style="padding:5px 8px;font-size:0.79rem;color:#475569;">İki modelde de güçlü momentum etkisi</td>
+                  </tr>
+
+                  <tr>
+                    <td style="padding:5px 8px;font-size:0.8rem;"><code>doluluk_mevcut</code></td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;font-weight:700;color:#b91c1c;">−2,24</td>
+                    <td style="padding:5px 8px;">
+                      <div style="display:grid;grid-template-columns:1fr 1fr;align-items:center;">
+                        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;border-right:1.5px solid #94a3b8;padding-right:1px;">
+                          <div style="height:6px;width:42.8%;background:#dc2626;border-radius:3px 0 0 3px;"></div>
+                          <div style="height:5px;width:10.2%;background:#d97706;border-radius:3px 0 0 3px;"></div>
+                        </div>
+                        <div style="height:16px;"></div>
+                      </div>
+                    </td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;color:#b45309;">−0,53</td>
+                    <td style="padding:5px 8px;font-size:0.79rem;color:#475569;"><strong>−%76,2 küçüldü</strong> (savak + mevsim çakışması)</td>
+                  </tr>
+
+                  <tr>
+                    <td style="padding:5px 8px;font-size:0.8rem;"><code>yagis_7g_mm</code></td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;font-weight:700;color:#1d4ed8;">+1,22</td>
+                    <td style="padding:5px 8px;">
+                      <div style="display:grid;grid-template-columns:1fr 1fr;align-items:center;">
+                        <div style="border-right:1.5px solid #94a3b8;height:16px;"></div>
+                        <div style="display:flex;flex-direction:column;gap:2px;padding-left:1px;">
+                          <div style="height:6px;width:23.3%;background:#1d4ed8;border-radius:0 3px 3px 0;"></div>
+                          <div style="height:5px;width:20.0%;background:#d97706;border-radius:0 3px 3px 0;"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;color:#b45309;">+1,05</td>
+                    <td style="padding:5px 8px;font-size:0.79rem;color:#475569;">Taze akış gecikmesi (+10 mm ≈ +0,70p)</td>
+                  </tr>
+
+                  <tr>
+                    <td style="padding:5px 8px;font-size:0.8rem;"><code>yagis_30g_mm</code></td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;font-weight:700;color:#b91c1c;">−0,82</td>
+                    <td style="padding:5px 8px;">
+                      <div style="display:grid;grid-template-columns:1fr 1fr;align-items:center;">
+                        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;border-right:1.5px solid #94a3b8;padding-right:1px;">
+                          <div style="height:6px;width:15.6%;background:#dc2626;border-radius:3px 0 0 3px;"></div>
+                          <div style="height:5px;width:6.6%;background:#d97706;border-radius:3px 0 0 3px;"></div>
+                        </div>
+                        <div style="height:16px;"></div>
+                      </div>
+                    </td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;color:#b45309;">−0,35</td>
+                    <td style="padding:5px 8px;font-size:0.79rem;color:#475569;">7g/90g yağış ve 30g ivmeyle ortaklık düzeltmesi</td>
+                  </tr>
+
+                  <tr>
+                    <td style="padding:5px 8px;font-size:0.8rem;"><code>mevsim_sin</code> (bahar–güz)</td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;font-weight:700;color:#1d4ed8;">+0,80</td>
+                    <td style="padding:5px 8px;">
+                      <div style="display:grid;grid-template-columns:1fr 1fr;align-items:center;">
+                        <div style="border-right:1.5px solid #94a3b8;height:16px;"></div>
+                        <div style="display:flex;flex-direction:column;gap:2px;padding-left:1px;">
+                          <div style="height:6px;width:15.2%;background:#1d4ed8;border-radius:0 3px 3px 0;"></div>
+                          <div style="height:5px;width:15.5%;background:#d97706;border-radius:0 3px 3px 0;"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;color:#b45309;">+0,81</td>
+                    <td style="padding:5px 8px;font-size:0.79rem;color:#475569;">Kar erimesi / buharlaşma gibi mevsim farkı</td>
+                  </tr>
+
+                  <tr>
+                    <td style="padding:5px 8px;font-size:0.8rem;"><code>yagis_90g_mm</code></td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;font-weight:700;color:#1d4ed8;">+0,58</td>
+                    <td style="padding:5px 8px;">
+                      <div style="display:grid;grid-template-columns:1fr 1fr;align-items:center;">
+                        <div style="border-right:1.5px solid #94a3b8;height:16px;"></div>
+                        <div style="display:flex;flex-direction:column;gap:2px;padding-left:1px;">
+                          <div style="height:6px;width:11.1%;background:#1d4ed8;border-radius:0 3px 3px 0;"></div>
+                          <div style="height:5px;width:11.0%;background:#d97706;border-radius:0 3px 3px 0;"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;color:#b45309;">+0,57</td>
+                    <td style="padding:5px 8px;font-size:0.79rem;color:#475569;">Toprağın nem hafızası (sabit kaldı)</td>
+                  </tr>
+
+                  <tr>
+                    <td style="padding:5px 8px;font-size:0.8rem;"><code>tuketim_30g_ort</code></td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;font-weight:700;color:#b91c1c;">−0,14</td>
+                    <td style="padding:5px 8px;">
+                      <div style="display:grid;grid-template-columns:1fr 1fr;align-items:center;">
+                        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;border-right:1.5px solid #94a3b8;padding-right:1px;">
+                          <div style="height:6px;width:2.8%;background:#dc2626;border-radius:3px 0 0 3px;"></div>
+                          <div style="height:5px;width:13.0%;background:#d97706;border-radius:3px 0 0 3px;"></div>
+                        </div>
+                        <div style="height:16px;"></div>
+                      </div>
+                    </td>
+                    <td style="padding:5px 8px;font-size:0.8rem;text-align:right;color:#b45309;font-weight:700;">−0,68</td>
+                    <td style="padding:5px 8px;font-size:0.79rem;color:#475569;"><strong>Negatif etki belirginleşti</strong> (yağış ayrılınca)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card primary" style="padding:14px 16px;">
+              <h3>1. Mevsim Neye Vekil?</h3>
+              <p>Ana modelde <code>mevsim_cos</code> (<strong>+3,81</strong>) en büyük katsayı; ancak gelecek yağış eklendiğinde <strong>+1,33</strong>’e iner. Yani mevsim aslında gelecekteki yağış beklentisini taşıyor.</p>
+            </div>
+
+            <div class="card green" style="padding:14px 16px;">
+              <h3>2. Dolu Baraj Daha Az Artar</h3>
+              <p>Ana modelde bugünkü doluluğun +10 puan yüksek olması 30 gün sonraki değişimi ortalama <strong>−1,06 puan</strong> frenler (ham katsayı −10,63): savak ve ortalamaya dönüş etkisi.</p>
+            </div>
+
+            <div class="card amber" style="padding:14px 16px;">
+              <h3>3. Tüketim Etkisi Açığa Çıktı</h3>
+              <p>Su tüketimi iki modelde de eksi yönlüdür. Gelecek yağış sabitlendiğinde katsayısı <strong>−0,14 → −0,68</strong> puana büyür; talep arttıkça rezervin gerilediği netleşir.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footnote">
+          İlgili dosyalar: <strong>08_model.py</strong> · <strong>model_sonuclar.json</strong> ·
+          Not: Ham katsayılar (<code>yagis_7g</code> = +0,070 p/mm, <code>senaryo_gelecek_30g_yagis_mm</code> = +0,118 p/mm) doğrudan web arayüzünde kullanılır.
+        </div>
+      </div>
+    </main>
+
+    <nav class="deck-nav" aria-label="Sunum gezinmesi">
+      <div class="nav-group">
+        <a class="nav-btn" href="sayfa-09.html">← Önceki</a>
+      </div>
+      <div class="nav-group">
+        <select id="slideSelect" class="slide-select" aria-label="Slayt seç"></select>
+        <button id="noteToggle" class="nav-btn" type="button">Konuşmacı Notu (N)</button>
+      </div>
+      <div class="nav-group">
+        <a class="nav-btn primary" href="sayfa-11.html">Sonraki →</a>
+      </div>
+    </nav>
+
+    <section id="notePanel" class="note-panel">
+      <div class="note-title">Konuşmacı Notu</div>
+      Doğrusal regresyonun en güzel tarafı bir kara kutu olmaması; modelin ne öğrendiğini bu
+      tablodan doğrudan okuyabiliyoruz. Mavi ve kırmızı çubuklar Ana modeli, turuncu çubuklar ise
+      gelecek yağışı da bilen Senaryo modelini gösteriyor. En çarpıcı bulgu şu: Ana modelde
+      kış–yaz döngüsü (mevsim_cos) +3,81 puanla liderken, gelecek yağışı eklediğimiz anda
+      +1,33 puana düşüyor; yani model aslında mevsimi gelecek yağmurun yerine kullanıyormuş.
+      Benzer şekilde mevcut doluluk da −2,24’ten −0,53’e çekiliyor. Su tüketiminin etkisi ise
+      gelecek yağışı kontrol ettiğimizde −0,14’ten −0,68’e güçlenerek beklenen eksi işareti çok
+      daha net gösteriyor. Tek şaşırtıcı işaret olan 30 günlük yağış (−0,82) ise 7 ve 90 günlük
+      yağışla önceki 30 günlük doluluk artışı aynı anda modelde olduğu için küçük bir düzeltme
+      rolü üstleniyor; zaten gelecek yağış eklenince o da −0,35’e küçülüyor.
+    </section>
+  </div>
+</body>
+</html>

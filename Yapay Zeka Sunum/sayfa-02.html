@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2. Veri Kaynakları ve Güvenilirlik — İstanbul Baraj Tahmini</title>
+  <link rel="stylesheet" href="stil.css" />
+  <script src="sunum.js" defer></script>
+
+  <!-- Yalnızca bu sayfaya özel yerleşim (ortak stil.css bozulmaz) -->
+  <style>
+    body.s02-page #s02Inner {
+      padding: clamp(16px, 2vh, 26px) clamp(24px, 3.6vw, 56px) 64px;
+    }
+
+    body.s02-page #s02Head {
+      margin-bottom: 9px;
+      padding-bottom: 9px;
+    }
+
+    body.s02-page #s02Title {
+      margin-bottom: 5px;
+    }
+
+    body.s02-page #s02Lead {
+      margin-bottom: 12px;
+      font-size: clamp(0.94rem, 1.04vw, 1.06rem);
+      color: #334155;
+    }
+
+    body.s02-page #s02Body {
+      justify-content: space-between;
+      gap: clamp(10px, 1.5vh, 16px);
+      padding-block: 2px;
+    }
+
+    /* 1. KATMAN: Ana Kaynak Merkez Şeridi (İBB + Ortak Zaman Çizelgesi) */
+    .s02-hub {
+      background: linear-gradient(115deg, #0f2940 0%, #163a59 62%, #11446c 100%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: clamp(14px, 1.8vh, 20px) clamp(18px, 2vw, 26px);
+      display: grid;
+      grid-template-columns: 1.08fr 1.12fr;
+      gap: clamp(18px, 2.5vw, 34px);
+      align-items: center;
+      box-shadow: 0 14px 28px -18px rgba(15, 41, 64, 0.55);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+    }
+
+    .s02-hub-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .s02-hub-title {
+      font-size: clamp(1.18rem, 1.4vw, 1.42rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .s02-hub-desc {
+      font-size: 0.85rem;
+      line-height: 1.46;
+      color: #dbeafe;
+      margin-bottom: 9px;
+    }
+
+    .s02-hub-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .s02-hub-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #e0f2fe;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    /* Zaman Çizelgesi (2000-2024) */
+    .s02-timeline {
+      background: rgba(7, 23, 38, 0.42);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 11px;
+      padding: 11px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .s02-tl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+
+    .s02-tl-row {
+      display: grid;
+      grid-template-columns: 118px 1fr 78px;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.76rem;
+    }
+
+    .s02-tl-name {
+      color: #e2e8f0;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .s02-tl-track {
+      position: relative;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .s02-tl-bar {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 99px;
+    }
+
+    .s02-tl-val {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #f8fafc;
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s02-tl-axis {
+      display: grid;
+      grid-template-columns: 118px 1fr 78px;
+      gap: 10px;
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-top: -2px;
+    }
+
+    .s02-tl-years {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Bağlantı Köprüsü (Ana Kaynaktan 3 Bağımsız Kontrole) */
+    .s02-bridge {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-block: -2px;
+    }
+
+    .s02-bridge::before {
+      content: "";
+      position: absolute;
+      left: 14%;
+      right: 14%;
+      top: 50%;
+      height: 2px;
+      background: linear-gradient(90deg, #a7f3d0 0%, #bfdbfe 50%, #bae6fd 100%);
+      z-index: 0;
+    }
+
+    .s02-bridge-pill {
+      position: relative;
+      z-index: 1;
+      background: #ffffff;
+      border: 1px solid #cbd9e8;
+      color: #163a59;
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px -5px rgba(15, 41, 64, 0.25);
+    }
+
+    /* 2. KATMAN: 3 Bağımsız Doğrulama Kartı */
+    .s02-checks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(14px, 1.5vw, 20px);
+      align-items: stretch;
+      flex: 1;
+    }
+
+    .s02-card {
+      background: #ffffff;
+      border: 1px solid #d7e2ee;
+      border-top: 4px solid var(--c, #0f2940);
+      border-radius: 13px;
+      padding: clamp(13px, 1.7vh, 18px) clamp(15px, 1.4vw, 20px);
+      box-shadow: 0 8px 22px -16px rgba(15, 41, 64, 0.24);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .s02-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .s02-step-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--c);
+    }
+
+    .s02-status {
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--c);
+      background: var(--c-soft);
+      border: 1px solid var(--c-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .s02-card-title {
+      font-size: clamp(0.98rem, 1.08vw, 1.12rem);
+      font-weight: 800;
+      color: #0f2940;
+      line-height: 1.24;
+      margin-top: 2px;
+    }
+
+    .s02-card-sub {
+      font-size: 0.78rem;
+      color: #64748b;
+      line-height: 1.35;
+    }
+
+    .s02-hero {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--c-soft);
+      border: 1px solid var(--c-border);
+      border-radius: 10px;
+    }
+
+    .s02-hero-num {
+      font-size: clamp(1.38rem, 1.75vw, 1.75rem);
+      font-weight: 800;
+      color: var(--c);
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .s02-hero-label {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.3;
+    }
+
+    /* Kart 1: Önce -> Düzeltme -> Sonra şeması */
+    .s02-transform {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .s02-tf-box {
+      border-radius: 9px;
+      padding: 9px 10px;
+      text-align: center;
+      border: 1px solid #d7e2ee;
+      background: #f8fafc;
+    }
+
+    .s02-tf-box.after {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+
+    .s02-tf-lbl {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 2px;
+    }
+
+    .s02-tf-box.after .s02-tf-lbl { color: #047857; }
+
+    .s02-tf-val {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #0f2940;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s02-tf-box.after .s02-tf-val { color: #065f46; }
+
+    .s02-tf-note {
+      font-size: 0.7rem;
+      color: #64748b;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .s02-tf-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #047857;
+      gap: 1px;
+    }
+
+    .s02-tf-arrow b {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    /* Kart 2: Kompakt doğrulama tablosu */
+    .s02-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.79rem;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid #dbe5f0;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .s02-mini-table th {
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 6px 9px;
+      border-bottom: 1px solid #bfdbfe;
+      text-align: left;
+    }
+
+    .s02-mini-table td {
+      padding: 7px 9px;
+      border-bottom: 1px solid #e6edf5;
+      color: #1e293b;
+      background: #ffffff;
+    }
+
+    .s02-mini-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .s02-mini-table td.num {
+      text-align: right;
+      font-weight: 700;
+      color: #1d4ed8;
+      white-space: nowrap;
+    }
+
+    .s02-conflict {
+      background: #f8fafc;
+      border: 1px solid #d7e2ee;
+      border-left: 3px solid #1d4ed8;
+      border-radius: 0 8px 8px 0;
+      padding: 7px 10px;
+      font-size: 0.77rem;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    /* Kart 3: Yatay korelasyon ve yıllık ortalama çubukları */
+    .s02-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .s02-bar-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 40px;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s02-bar-lbl {
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .s02-bar-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .s02-bar-fill {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+    }
+
+    .s02-bar-val {
+      text-align: right;
+      font-weight: 800;
+      color: #0369a1;
+    }
+
+    .s02-rain-avg {
+      background: #f4fbff;
+      border: 1px solid #bae6fd;
+      border-radius: 9px;
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .s02-rain-title {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #0369a1;
+    }
+
+    .s02-card-foot {
+      font-size: 0.76rem;
+      color: #475569;
+      line-height: 1.42;
+      padding-top: 8px;
+      border-top: 1px dashed #d7e2ee;
+    }
+
+    /* 3. KATMAN: Şeffaflık Bandı (Tüketim Serisi İç Kontrolleri) */
+    .s02-transparency {
+      background: linear-gradient(90deg, #fff8e6 0%, #fffdf5 100%);
+      border: 1px solid #fcd990;
+      border-left: 5px solid #b45309;
+      border-radius: 0 11px 11px 0;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .s02-tr-text {
+      font-size: 0.84rem;
+      line-height: 1.44;
+      color: #334155;
+    }
+
+    .s02-tr-text strong {
+      color: #92400e;
+    }
+
+    .s02-tr-pills {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .s02-tr-pill {
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: #92400e;
+      background: #ffffff;
+      border: 1px solid #f5cb75;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    body.s02-page #s02Foot {
+      margin-top: 6px;
+      padding-top: 7px;
+    }
+
+    @media (max-width: 1020px) {
+      .s02-hub { grid-template-columns: 1fr; }
+      .s02-checks { grid-template-columns: 1fr; }
+      .s02-transparency { flex-direction: column; align-items: flex-start; }
+      .s02-bridge::before { display: none; }
+    }
+  </style>
+</head>
+<body class="s02-page" data-prev="sayfa-01.html" data-next="sayfa-03.html">
+  <div class="deck">
+    <main class="slide">
+      <div class="progress-track">
+        <div class="progress-fill" style="--progress: 23.1%"></div>
+      </div>
+
+      <div id="s02Inner" class="slide-inner">
+        <div id="s02Head" class="slide-head">
+          <span class="eyebrow">Bölüm 1 · Veri Güvenilirliği</span>
+          <span class="page-badge">02 / 12</span>
+        </div>
+
+        <h1 id="s02Title" class="slide-title">Veri Kaynakları ve Güvenilirlik</h1>
+        <p id="s02Lead" class="slide-lead">
+          Tek bir kaynağa körü körüne güvenmek yerine, resmi <strong>İBB Açık Veri</strong> kayıtlarını
+          üç bağımsız kaynakla gün gün ve ay ay karşılaştırarak doğruladık.
+        </p>
+
+        <div id="s02Body" class="slide-body">
+          <!-- 1. KATMAN: Ana Kaynak Merkez Şeridi -->
+          <section class="s02-hub" aria-label="Ana veri kaynağı">
+            <div>
+              <span class="s02-hub-kicker">Ana Veri Kaynağı · Merkez</span>
+              <div class="s02-hub-title">İBB Açık Veri Portalı</div>
+              <p class="s02-hub-desc">
+                Modelde kullandığımız tüm ana seriler resmi belediye kayıtlarından otomatik çekilir ve
+                ham halleri hiç değiştirilmeden saklanır.
+              </p>
+              <div class="s02-hub-tags">
+                <span class="s02-hub-tag">Otomatik indirme (CKAN API)</span>
+                <span class="s02-hub-tag">Dosya parmak izi (SHA-256)</span>
+                <span class="s02-hub-tag">Ham arşiv: data/raw/</span>
+              </div>
+            </div>
+
+            <div class="s02-timeline" aria-label="Veri kapsamı zaman çizelgesi">
+              <div class="s02-tl-head">
+                <span>Üç İBB Veri Setinin Zaman Kapsamı</span>
+                <span>2000 – 2024</span>
+              </div>
+
+              <div class="s02-tl-row">
+                <span class="s02-tl-name">Baraj doluluğu</span>
+                <div class="s02-tl-track">
+                  <span class="s02-tl-bar" style="left:0%; width:100%; background:linear-gradient(90deg,#38bdf8,#2563eb);"></span>
+                </div>
+                <span class="s02-tl-val">8.520 gün</span>
+              </div>
+
+              <div class="s02-tl-row">
+                <span class="s02-tl-name">Genel (kontrol)</span>
+                <div class="s02-tl-track">
+                  <span class="s02-tl-bar" style="left:18%; width:69.7%; background:#94a3b8;"></span>
+                </div>
+                <span class="s02-tl-val">5.941 satır</span>
+              </div>
+
+              <div class="s02-tl-row">
+                <span class="s02-tl-name">Yağış + tüketim</span>
+                <div class="s02-tl-track">
+                  <span class="s02-tl-bar" style="left:43.7%; width:56.3%; background:linear-gradient(90deg,#10b981,#047857);"></span>
+                </div>
+                <span class="s02-tl-val">4.797 gün</span>
+              </div>
+
+              <div class="s02-tl-axis">
+                <span></span>
+                <div class="s02-tl-years">
+                  <span>2000</span>
+                  <span>2005</span>
+                  <span>2011 (Model başı)</span>
+                  <span>2024</span>
+                </div>
+                <span></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Görsel Bağlantı Köprüsü -->
+          <div class="s02-bridge" aria-hidden="true">
+            <span class="s02-bridge-pill">↓ 3 Bağımsız Kaynakla Çapraz Doğrulama ↓</span>
+          </div>
+
+          <!-- 2. KATMAN: 3 Doğrulama Sütunu -->
+          <section class="s02-checks" aria-label="Bağımsız doğrulama kaynakları">
+            <!-- Sütun 1: AllDams -->
+            <article class="s02-card" style="--c:#047857; --c-soft:#ecfdf5; --c-border:#a7f3d0;">
+              <div>
+                <div class="s02-card-top">
+                  <span class="s02-step-tag">Kontrol 1 · Doluluk Kopyası</span>
+                  <span class="s02-status">Birebir Uyum</span>
+                </div>
+                <div class="s02-card-title">AllDams Arşivi (GitHub)</div>
+                <div class="s02-card-sub">Bağımsız <code>.rda</code> kopyasıyla 8.520 ortak gün kıyaslandı</div>
+              </div>
+
+              <div class="s02-hero">
+                <span class="s02-hero-num">0</span>
+                <span class="s02-hero-label">düzeltme sonrası<br>farklı hücre kaldı</span>
+              </div>
+
+              <div class="s02-transform" aria-label="Ölçek düzeltmesi önce ve sonra">
+                <div class="s02-tf-box">
+                  <div class="s02-tf-lbl">Ham Hal</div>
+                  <div class="s02-tf-val">1.300 fark</div>
+                  <div class="s02-tf-note">Tümü 2023 yüzde bloğu</div>
+                </div>
+                <div class="s02-tf-arrow">
+                  <span>÷ 100</span>
+                  <b>→</b>
+                </div>
+                <div class="s02-tf-box after">
+                  <div class="s02-tf-lbl">Düzeltme Sonrası</div>
+                  <div class="s02-tf-val">0 fark</div>
+                  <div class="s02-tf-note">8.520 gün birebir eşit</div>
+                </div>
+              </div>
+
+              <div class="s02-card-foot">
+                Geriye kalan en büyük sayısal fark yalnızca <strong>2,4 × 10⁻¹⁵</strong> — yani bilgisayarın
+                yuvarlama sınırı; gerçek veri kaybı veya değiştirilme yok.
+              </div>
+            </article>
+
+            <!-- Sütun 2: İSKİ ve İBB Genel -->
+            <article class="s02-card" style="--c:#1d4ed8; --c-soft:#eff6ff; --c-border:#bfdbfe;">
+              <div>
+                <div class="s02-card-top">
+                  <span class="s02-step-tag">Kontrol 2 · Resmi Seri</span>
+                  <span class="s02-status">±0,01 Puan</span>
+                </div>
+                <div class="s02-card-title">İSKİ &amp; İBB Genel Serisi</div>
+                <div class="s02-card-sub">Barajların toplam hesabı resmi raporlarla doğrulandı</div>
+              </div>
+
+              <div class="s02-hero">
+                <span class="s02-hero-num">±0,01</span>
+                <span class="s02-hero-label">puan — 9 yılın tamamında<br>en büyük İSKİ farkı</span>
+              </div>
+
+              <table class="s02-mini-table" aria-label="Resmi kontrol özeti">
+                <thead>
+                  <tr>
+                    <th>Karşılaştırma</th>
+                    <th>Kapsam</th>
+                    <th style="text-align:right;">Fark</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>İSKİ (15 Nisan)</strong></td>
+                    <td>2014–2022 (9 yıl)</td>
+                    <td class="num">≤ ±0,01 p</td>
+                  </tr>
+                  <tr>
+                    <td><strong>İBB genel serisi</strong></td>
+                    <td>5.937 ortak gün</td>
+                    <td class="num">ort. 0,011 p</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="s02-conflict">
+                <strong>Çelişki Çözümü (19.04.2020):</strong> Genel seride iki farklı kayıt
+                (<code>80,79</code> / <code>70,03</code>) vardı; bizim hesabımız <strong>70,03</strong>
+                değerini doğruladı.
+              </div>
+
+              <div class="s02-card-foot">
+                5.937 ortak günün <strong>%99’unda</strong> mutlak fark <strong>0,063 puanın</strong> altında kaldı.
+              </div>
+            </article>
+
+            <!-- Sütun 3: Open-Meteo -->
+            <article class="s02-card" style="--c:#0284c7; --c-soft:#e6f6fd; --c-border:#bae6fd;">
+              <div>
+                <div class="s02-card-top">
+                  <span class="s02-step-tag">Kontrol 3 · Yağış Uyumu</span>
+                  <span class="s02-status">Yüksek Uyum</span>
+                </div>
+                <div class="s02-card-title">Open-Meteo Hava Arşivi</div>
+                <div class="s02-card-sub">3 nokta: İstanbul merkez, Ömerli ve Terkos çevresi*</div>
+              </div>
+
+              <div class="s02-bars" aria-label="Büyük Dört aylık yağış korelasyonu">
+                <div class="s02-bar-row">
+                  <span class="s02-bar-lbl">Terkos</span>
+                  <div class="s02-bar-track"><span class="s02-bar-fill" style="width:83.5%;"></span></div>
+                  <span class="s02-bar-val">0,835</span>
+                </div>
+                <div class="s02-bar-row">
+                  <span class="s02-bar-lbl">Büyükçekmece</span>
+                  <div class="s02-bar-track"><span class="s02-bar-fill" style="width:83%;"></span></div>
+                  <span class="s02-bar-val">0,83</span>
+                </div>
+                <div class="s02-bar-row">
+                  <span class="s02-bar-lbl">Ömerli</span>
+                  <div class="s02-bar-track"><span class="s02-bar-fill" style="width:82%;"></span></div>
+                  <span class="s02-bar-val">0,82</span>
+                </div>
+                <div class="s02-bar-row">
+                  <span class="s02-bar-lbl">Darlık</span>
+                  <div class="s02-bar-track"><span class="s02-bar-fill" style="width:81%;"></span></div>
+                  <span class="s02-bar-val">0,81</span>
+                </div>
+              </div>
+
+              <div class="s02-rain-avg">
+                <div class="s02-rain-title">
+                  <span>Yıllık Ort. (2011–2023)</span>
+                  <span>Oran: 1,04</span>
+                </div>
+                <div class="s02-bar-row">
+                  <span class="s02-bar-lbl">İBB</span>
+                  <div class="s02-bar-track"><span class="s02-bar-fill" style="width:92.4%; background:#0f2940;"></span></div>
+                  <span class="s02-bar-val" style="color:#0f2940;">785 mm</span>
+                </div>
+                <div class="s02-bar-row">
+                  <span class="s02-bar-lbl">Open-Meteo</span>
+                  <div class="s02-bar-track"><span class="s02-bar-fill" style="width:89.1%; background:#38bdf8;"></span></div>
+                  <span class="s02-bar-val">757 mm</span>
+                </div>
+              </div>
+
+              <div class="s02-card-foot">
+                10 barajın tamamında aylık yağış uyumu <strong>r = 0,75 – 0,835</strong> aralığında.
+                <em>*Ömerli ve Terkos yaklaşık koordinat.</em>
+              </div>
+            </article>
+          </section>
+
+          <!-- 3. KATMAN: Şeffaflık Notu -->
+          <section class="s02-transparency" aria-label="Şeffaflık notu">
+            <div class="s02-tr-text">
+              <strong>Şeffaflık notu (Su tüketimi):</strong> Günlük tüketim verisi dış bir kaynakla
+              karşılaştırılmadı; ancak kendi içinde <strong>2011–2023 arası her yıl artış trendi</strong>,
+              değer aralığı ve kopya dolgu kontrollerinden geçti. Ham dosyalar <code>data/raw/</code>
+              altında değiştirilmeden duruyor.
+            </div>
+            <div class="s02-tr-pills">
+              <span class="s02-tr-pill">Trend Kontrolü ✓</span>
+              <span class="s02-tr-pill">Aralık Kontrolü ✓</span>
+              <span class="s02-tr-pill">Kopya Dolgu ✓</span>
+            </div>
+          </section>
+        </div>
+
+        <div id="s02Foot" class="footnote">
+          İlgili scriptler: <strong>01_indir.py · 02_doluluk_kontrol.py · 03_yagis_kontrol.py</strong> ·
+          Not: Korelasyon (r), iki kaynağın aylık yağış iniş-çıkışlarının ne kadar birlikte hareket ettiğini gösterir (1,00 tam uyum).
+        </div>
+      </div>
+    </main>
+
+    <nav class="deck-nav" aria-label="Sunum gezinmesi">
+      <div class="nav-group">
+        <a class="nav-btn" href="sayfa-01.html">← Önceki</a>
+      </div>
+      <div class="nav-group">
+        <select id="slideSelect" class="slide-select" aria-label="Slayt seç"></select>
+        <button id="noteToggle" class="nav-btn" type="button">Konuşmacı Notu (N)</button>
+      </div>
+      <div class="nav-group">
+        <a class="nav-btn primary" href="sayfa-03.html">Sonraki →</a>
+      </div>
+    </nav>
+
+    <section id="notePanel" class="note-panel">
+      <div class="note-title">Konuşmacı Notu</div>
+      Üstte gördüğünüz İBB Açık Veri Portalı bizim tek ana kaynağımız; sağdaki zaman çizelgesi de
+      modelimizin neden 2011’den başladığını gösteriyor: baraj doluluğu 2000’den beri var ama yağış ve
+      tüketim kayıtları 2011’de başlıyor. Bu ana veriye doğrudan güvenmek yerine üç ayrı kaynakla
+      kontrol ettik. Solda GitHub’daki bağımsız AllDams arşivi var: 2023’teki yüzde ölçeğini 100’e
+      böldüğümüzde 8.520 günün tamamı sıfır farkla birebir oturdu. Ortada İSKİ’nin 15 Nisan raporlarıyla
+      9 yılın tamamında en fazla 0,01 puan fark çıktı; hatta 19 Nisan 2020’deki çelişkili iki kayıttan
+      hangisinin doğru olduğunu kendi hesabımız çözdü. Sağdaki Open-Meteo hava arşivinde de dört büyük
+      barajın aylık yağış uyumu 0,81 ile 0,835 arasında. Alttaki şeffaflık notunu özellikle ekledik:
+      su tüketimi serisini dış bir kaynakla kıyaslayamadık ama kendi içinde tüm trend ve tutarlılık
+      kontrollerinden geçti.
+    </section>
+  </div>
+</body>
+</html>
