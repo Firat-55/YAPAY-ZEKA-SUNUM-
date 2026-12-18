@@ -6,195 +6,529 @@
   <title>11. Neden Diğer Modelleri Seçmedik? — İstanbul Baraj Tahmini</title>
   <link rel="stylesheet" href="stil.css" />
   <script src="sunum.js" defer></script>
+
+  <style>
+    html, body.s11-page { overflow-x: hidden; max-width: 100%; }
+    body.s11-page, body.s11-page * { box-sizing: border-box; }
+    body.s11-page .deck,
+    body.s11-page .slide,
+    body.s11-page .slide-inner {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: hidden;
+    }
+
+    body.s11-page #s11Inner {
+      padding: clamp(10px, 1.25vh, 14px) clamp(18px, 2.4vw, 38px) 58px;
+    }
+    body.s11-page #s11Head { margin-bottom: 3px; padding-bottom: 3px; }
+    body.s11-page #s11Title { font-size: clamp(1.34rem, 1.8vw, 1.9rem); margin-bottom: 2px; line-height: 1.12; }
+    body.s11-page #s11Lead {
+      font-size: clamp(0.8rem, 0.87vw, 0.92rem);
+      color: #334155;
+      line-height: 1.3;
+      margin: 0 0 9px;
+      max-width: 980px;
+    }
+
+    body.s11-page #s11Body {
+      justify-content: flex-start;
+      gap: clamp(8px, 1.1vh, 12px);
+      padding-block: 0;
+      width: 100%;
+      min-width: 0;
+    }
+
+    /* 1. KATMAN: Sol Çubuk Grafik + Sağ Tablo */
+    .s11-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: clamp(11px, 1.4vw, 18px);
+      align-items: stretch;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .s11-panel {
+      background: #fff;
+      border: 1px solid #c3d3e4;
+      border-top: 4px solid var(--top, #0f2940);
+      border-radius: 12px;
+      padding: clamp(9px, 1.15vh, 13px) clamp(11px, 1.25vw, 15px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 7px;
+      min-width: 0;
+      box-shadow: 0 7px 18px -15px rgba(15, 41, 64, 0.24);
+    }
+
+    .s11-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .s11-sec-title { font-size: clamp(0.8rem, 0.88vw, 0.92rem); font-weight: 800; color: #0f2940; }
+    .s11-legend { display: inline-flex; align-items: center; gap: 10px; font-size: 0.67rem; font-weight: 700; color: #475569; white-space: nowrap; }
+    .s11-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2.5px; vertical-align: -1px; margin-right: 4px; }
+    .s11-mini-pill { font-size: 0.62rem; font-weight: 700; color: #475569; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+
+    /* Sol SVG Grafik */
+    .s11-chart-svg {
+      width: 100%;
+      height: auto;
+      max-height: clamp(165px, 25vh, 214px);
+      display: block;
+      margin: auto 0;
+    }
+    .s11-chart-svg text { font-family: inherit; }
+
+    .s11-chart-note {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 4.5px 9px;
+      font-size: clamp(0.64rem, 0.7vw, 0.72rem);
+      color: #475569;
+      text-align: center;
+      line-height: 1.24;
+    }
+
+    /* Sağ Tablo */
+    .s11-tbl-wrap {
+      width: 100%;
+      border: 1px solid #c3d3e4;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    table.s11-table {
+      width: 100%;
+      height: 100%;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    table.s11-table thead th {
+      background: linear-gradient(180deg, #0f2940 0%, #163a59 100%);
+      color: #f8fafc;
+      font-size: clamp(0.59rem, 0.65vw, 0.67rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 6.5px 8px;
+      border-bottom: 2px solid #0284c7;
+      text-align: center;
+      white-space: nowrap;
+    }
+    table.s11-table thead th:first-child { text-align: left; padding-left: 11px; }
+    table.s11-table tbody td {
+      padding: clamp(5.5px, 0.85vh, 9px) 8px;
+      border-bottom: 1px solid #e6edf5;
+      font-size: clamp(0.71rem, 0.78vw, 0.8rem);
+      color: #334155;
+      text-align: center;
+      vertical-align: middle;
+      background: #fff;
+    }
+    table.s11-table tbody tr:last-child td { border-bottom: none; }
+    table.s11-table tbody tr:nth-child(even) td { background: #f8fbff; }
+    table.s11-table tbody td:first-child {
+      text-align: left;
+      padding-left: 11px;
+      font-weight: 700;
+      color: #0f2940;
+      box-shadow: inset 4px 0 0 var(--c, transparent);
+    }
+    table.s11-table tbody tr.is-win td {
+      background: #eff6ff;
+      border-top: 1px solid #bae6fd;
+      border-bottom: 1px solid #bae6fd;
+      color: #0c4a6e;
+      font-weight: 800;
+    }
+    table.s11-table tbody tr.is-win td:first-child { box-shadow: inset 4.5px 0 0 #0284c7; }
+    table.s11-table tbody tr.is-sen td { background: #f5f3ff; }
+    table.s11-table tbody tr.is-sen td:first-child { box-shadow: inset 4px 0 0 #6d28d9; color: #4c1d95; }
+
+    .s11-best {
+      display: inline-block;
+      background: #dbeafe;
+      color: #0369a1;
+      border-radius: 5px;
+      padding: 1px 4px;
+      font-weight: 800;
+    }
+    .s11-sep { color: #94a3b8; font-weight: 600; margin: 0 2px; }
+    .s11-tbl-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: clamp(0.62rem, 0.68vw, 0.7rem);
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 4.5px 9px;
+      font-variant-numeric: tabular-nums;
+    }
+    .s11-mono {
+      font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      font-size: 0.88em;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    /* 2. KATMAN: Alt 3 Karar Kartı */
+    .s11-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(10px, 1.25vw, 15px);
+      align-items: stretch;
+      width: 100%;
+      min-width: 0;
+    }
+    .s11-card {
+      background: #fff;
+      border: 1px solid #c3d3e4;
+      border-left: 4.5px solid var(--c);
+      border-radius: 11px;
+      padding: clamp(9px, 1.15vh, 12px) 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+      box-shadow: 0 7px 18px -15px rgba(15, 41, 64, 0.22);
+    }
+    .s11-card.is-picked {
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+      border-color: #93c5fd;
+    }
+    .s11-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .s11-card h2 {
+      font-size: clamp(0.84rem, 0.93vw, 0.96rem);
+      font-weight: 800;
+      color: #0f2940;
+      margin: 0;
+      line-height: 1.18;
+    }
+    .s11-status {
+      font-size: 0.59rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--c);
+      border: 1px solid var(--bd);
+      white-space: nowrap;
+    }
+    .s11-card p {
+      font-size: clamp(0.69rem, 0.75vw, 0.77rem);
+      color: #334155;
+      line-height: 1.3;
+      margin: 0;
+    }
+    .s11-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: clamp(0.69rem, 0.75vw, 0.77rem);
+      color: #334155;
+      line-height: 1.32;
+    }
+    .s11-list li + li { margin-top: 2px; }
+
+    /* 3. KATMAN: Kısa Yanıt Şeridi */
+    .s11-summary {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid #0284c7;
+      border-radius: 10px;
+      padding: clamp(7px, 0.95vh, 10px) 14px;
+      font-size: clamp(0.73rem, 0.8vw, 0.83rem);
+      color: #0f2940;
+      line-height: 1.32;
+      font-variant-numeric: tabular-nums;
+    }
+    .s11-summary strong.lead-tag { color: #0369a1; margin-right: 4px; }
+
+    body.s11-page #s11Foot {
+      margin-top: auto;
+      padding-top: 4px;
+      font-size: 0.64rem;
+      line-height: 1.24;
+      color: #64748b;
+    }
+
+    @media (max-width: 1020px) {
+      .s11-top { grid-template-columns: 1fr; }
+      .s11-cards { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
-<body data-prev="sayfa-10.html" data-next="sayfa-12.html">
+<body class="s11-page" data-prev="sayfa-10.html" data-next="sayfa-12.html">
   <div class="deck">
     <main class="slide">
       <div class="progress-track">
         <div class="progress-fill" style="--progress: 92.3%"></div>
       </div>
 
-      <div class="slide-inner">
-        <div class="slide-head">
+      <div id="s11Inner" class="slide-inner">
+        <div id="s11Head" class="slide-head">
           <span class="eyebrow">Bölüm 4 · Model Seçimi</span>
           <span class="page-badge">11 / 12</span>
         </div>
 
-        <h1 class="slide-title">Neden Diğer Modelleri Seçmedik?</h1>
-        <p class="slide-lead">
-          Karmaşık modeller eğitim verisinde göz alıcı görünür; ancak kararımızı
-          <strong>görmediği yılda savrulmaması</strong> ve <strong>açıklanabilir olması</strong> belirledi.
+        <h1 id="s11Title" class="slide-title">Neden Diğer Modelleri Seçmedik?</h1>
+        <p id="s11Lead" class="slide-lead">
+          Karmaşık modeller çalıştığı yıllarda çok iyi görünür; ama kararımızı
+          <strong>ilk kez gördüğü yılda şaşırmaması</strong> ve <strong>neden böyle tahmin ettiğini açıklayabilmesi</strong> belirledi.
         </p>
 
-        <div class="slide-body">
-          <div class="grid-2">
-            <!-- Sol: Eğitim -> Doğrulama -> Test MAE çubuk grafiği -->
-            <div class="card white" style="padding:15px 18px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-                <h3 style="margin:0;font-size:0.92rem;">Aşırı Öğrenme Testi: MAE (puan, düşük = daha iyi)</h3>
-                <div style="display:flex;gap:10px;font-size:0.74rem;font-weight:600;color:#475569;">
-                  <span><span style="display:inline-block;width:9px;height:9px;background:#1d4ed8;border-radius:2px;margin-right:3px;"></span>LinReg (Ana)</span>
-                  <span><span style="display:inline-block;width:9px;height:9px;background:#d97706;border-radius:2px;margin-right:3px;"></span>Random Forest</span>
+        <div id="s11Body" class="slide-body">
+          <!-- 1. KATMAN: Ezberleme Grafiği + Tüm Modeller Tablosu -->
+          <section class="s11-top" aria-label="Ezberleme testi grafiği ve üç dönem karşılaştırma tablosu">
+            <!-- SOL: Gruplu Çubuk Grafik -->
+            <article class="s11-panel" style="--top:#d97706;">
+              <div class="s11-head-row">
+                <span class="s11-sec-title">Ezberleme Testi: Ortalama Hata (MAE, düşük = iyi)</span>
+                <div class="s11-legend">
+                  <span><i style="background:#0284c7;"></i>LinReg (Ana)</span>
+                  <span><i style="background:#ea580c;"></i>Random Forest</span>
                 </div>
               </div>
 
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:14px;border-bottom:1.5px solid #cbd5e1;align-items:end;height:132px;text-align:center;">
-                <!-- Eğitim -->
-                <div style="display:flex;justify-content:center;align-items:flex-end;gap:8px;height:110px;">
-                  <div style="display:flex;flex-direction:column;align-items:center;width:36px;">
-                    <span style="font-size:0.73rem;font-weight:700;color:#1d4ed8;margin-bottom:2px;">4,01</span>
-                    <div style="width:100%;height:80px;background:#1d4ed8;border-radius:4px 4px 0 0;"></div>
-                  </div>
-                  <div style="display:flex;flex-direction:column;align-items:center;width:36px;">
-                    <span style="font-size:0.73rem;font-weight:700;color:#b45309;margin-bottom:2px;">2,68</span>
-                    <div style="width:100%;height:54px;background:#d97706;border-radius:4px 4px 0 0;"></div>
-                  </div>
-                </div>
+              <svg class="s11-chart-svg" viewBox="0 0 430 198" role="img" aria-label="Eğitimde RF 2,68 ile önde ama ilk kez gördüğü 2021 yılında 4,71 puana fırlayarak yüzde 75,6 sıçrıyor; LinReg ise 4,01'den 3,99'a sabit kalıyor">
+                <defs>
+                  <marker id="rfArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#dc2626" />
+                  </marker>
+                </defs>
 
-                <!-- Doğrulama 2021 -->
-                <div style="display:flex;justify-content:center;align-items:flex-end;gap:8px;height:110px;">
-                  <div style="display:flex;flex-direction:column;align-items:center;width:36px;">
-                    <span style="font-size:0.73rem;font-weight:700;color:#1d4ed8;margin-bottom:2px;">3,99</span>
-                    <div style="width:100%;height:80px;background:#1d4ed8;border-radius:4px 4px 0 0;"></div>
-                  </div>
-                  <div style="display:flex;flex-direction:column;align-items:center;width:36px;">
-                    <span style="font-size:0.73rem;font-weight:700;color:#b91c1c;margin-bottom:2px;">4,71</span>
-                    <div style="width:100%;height:94px;background:#d97706;border-radius:4px 4px 0 0;"></div>
-                  </div>
-                </div>
+                <!-- 2021 Doğrulama hafif vurgu arka planı -->
+                <rect x="172" y="42" width="104" height="106" rx="8" fill="#fff7ed" fill-opacity="0.8" />
 
-                <!-- Test 2022-24 -->
-                <div style="display:flex;justify-content:center;align-items:flex-end;gap:8px;height:110px;">
-                  <div style="display:flex;flex-direction:column;align-items:center;width:36px;">
-                    <span style="font-size:0.73rem;font-weight:700;color:#1d4ed8;margin-bottom:2px;">4,74</span>
-                    <div style="width:100%;height:95px;background:#1d4ed8;border-radius:4px 4px 0 0;"></div>
-                  </div>
-                  <div style="display:flex;flex-direction:column;align-items:center;width:36px;">
-                    <span style="font-size:0.73rem;font-weight:700;color:#b45309;margin-bottom:2px;">4,58</span>
-                    <div style="width:100%;height:92px;background:#d97706;border-radius:4px 4px 0 0;"></div>
-                  </div>
-                </div>
+                <!-- Yatay kılavuz çizgileri -->
+                <line x1="36" y1="48" x2="412" y2="48" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3" />
+                <line x1="36" y1="68" x2="412" y2="68" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3" />
+                <line x1="36" y1="88" x2="412" y2="88" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3" />
+                <line x1="36" y1="108" x2="412" y2="108" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3" />
+                <line x1="36" y1="128" x2="412" y2="128" stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="3,3" />
+
+                <!-- Y ekseni -->
+                <text x="29" y="51" text-anchor="end" font-size="9" font-weight="700" fill="#64748b">5</text>
+                <text x="29" y="71" text-anchor="end" font-size="9" font-weight="700" fill="#64748b">4</text>
+                <text x="29" y="91" text-anchor="end" font-size="9" font-weight="700" fill="#64748b">3</text>
+                <text x="29" y="111" text-anchor="end" font-size="9" font-weight="700" fill="#64748b">2</text>
+                <text x="29" y="131" text-anchor="end" font-size="9" font-weight="700" fill="#64748b">1</text>
+                <text x="29" y="151" text-anchor="end" font-size="9" font-weight="700" fill="#64748b">0</text>
+
+                <!-- Eğitim (2011–2020) -->
+                <rect x="54" y="67.8" width="34" height="80.2" rx="4" fill="#0284c7" />
+                <text x="71" y="62.2" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0369a1">4,01</text>
+                <rect x="96" y="94.4" width="34" height="53.6" rx="4" fill="#ea580c" />
+                <text x="113" y="88.8" text-anchor="middle" font-size="10.2" font-weight="800" fill="#c2410c">2,68</text>
+
+                <!-- 2021 Doğrulama -->
+                <rect x="186" y="68.2" width="34" height="79.8" rx="4" fill="#0284c7" />
+                <text x="203" y="62.6" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0369a1">3,99</text>
+                <rect x="228" y="53.8" width="34" height="94.2" rx="4" fill="#ea580c" />
+                <text x="245" y="48.2" text-anchor="middle" font-size="10.2" font-weight="800" fill="#9a3412">4,71</text>
+
+                <!-- Test 2022–24 -->
+                <rect x="318" y="53.2" width="34" height="94.8" rx="4" fill="#0284c7" />
+                <text x="335" y="47.6" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0369a1">4,74</text>
+                <rect x="360" y="56.4" width="34" height="91.6" rx="4" fill="#ea580c" />
+                <text x="377" y="50.8" text-anchor="middle" font-size="10.2" font-weight="800" fill="#c2410c">4,58</text>
+
+                <!-- RF sıçrama oku (+%75,6) -->
+                <path d="M 113 77 Q 179 6 245 37" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,2.5" marker-end="url(#rfArrow)" />
+                <rect x="135" y="8" width="88" height="17" rx="8.5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+                <text x="179" y="19.6" text-anchor="middle" font-size="8.6" font-weight="800" fill="#b91c1c">RF +%75,6 sıçradı</text>
+
+                <!-- Taban çizgisi -->
+                <line x1="36" y1="148" x2="412" y2="148" stroke="#334155" stroke-width="1.4" />
+
+                <!-- X etiketleri -->
+                <text x="92" y="162" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f2940">Eğitim</text>
+                <text x="92" y="173.5" text-anchor="middle" font-size="8.2" font-weight="600" fill="#64748b">2011–2020 (çalıştı)</text>
+                <text x="92" y="186" text-anchor="middle" font-size="8.2" font-weight="800" fill="#c2410c">RF önde (−1,32 p)</text>
+
+                <text x="224" y="162" text-anchor="middle" font-size="10.2" font-weight="800" fill="#9a3412">2021 Doğrulama</text>
+                <text x="224" y="173.5" text-anchor="middle" font-size="8.2" font-weight="600" fill="#64748b">ilk kez gördüğü yıl</text>
+                <text x="224" y="186" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0369a1">LinReg sabit kaldı</text>
+
+                <text x="356" y="162" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0f2940">Test 2022–24</text>
+                <text x="356" y="173.5" text-anchor="middle" font-size="8.2" font-weight="600" fill="#64748b">gerçek sınav</text>
+                <text x="356" y="186" text-anchor="middle" font-size="8.2" font-weight="700" fill="#475569">Neredeyse eşit</text>
+              </svg>
+
+              <div class="s11-chart-note">
+                Çalıştığı yıllarda çok iyi olan model yeni yılda kötüleşiyorsa veriyi <strong>ezberlemiş</strong> demektir.
+              </div>
+            </article>
+
+            <!-- SAĞ: Tüm Modeller Tablosu -->
+            <article class="s11-panel" style="--top:#0f2940;">
+              <div class="s11-head-row">
+                <span class="s11-sec-title">Üç Dönemde Tüm Modeller (MAE / RMSE, puan)</span>
+                <span class="s11-mini-pill">Düşük sayı = daha iyi</span>
               </div>
 
-              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;margin-top:6px;font-size:0.78rem;color:#475569;">
-                <div><strong>Eğitim</strong><br /><span style="color:#b45309;">RF önde (−1,32p)</span></div>
-                <div><strong>Doğrulama 2021</strong><br /><span style="color:#b91c1c;font-weight:700;">RF +%75,6 sıçradı!</span></div>
-                <div><strong>Test 2022–24</strong><br /><span>Neredeyse başa baş</span></div>
-              </div>
-            </div>
-
-            <!-- Sağ: Tüm 3 kümenin tam karşılaştırma tablosu -->
-            <div class="card white" style="padding:15px 16px;">
-              <h3 style="margin:0 0 8px 0;font-size:0.92rem;">Üç Kümede Tüm Modeller (MAE / RMSE puan)</h3>
-              <div class="table-wrap">
-                <table>
+              <div class="s11-tbl-wrap">
+                <table class="s11-table">
+                  <colgroup>
+                    <col style="width:33%;" />
+                    <col style="width:22%;" />
+                    <col style="width:22.5%;" />
+                    <col style="width:22.5%;" />
+                  </colgroup>
                   <thead>
                     <tr>
-                      <th style="padding:6px 8px;font-size:0.79rem;">Model</th>
-                      <th style="padding:6px 8px;font-size:0.79rem;text-align:right;">Eğitim</th>
-                      <th style="padding:6px 8px;font-size:0.79rem;text-align:right;">2021 Doğr.</th>
-                      <th style="padding:6px 8px;font-size:0.79rem;text-align:right;">Test</th>
+                      <th>Model</th>
+                      <th>Eğitim</th>
+                      <th>2021 (İlk Yıl)</th>
+                      <th>Test (Sınav)</th>
                     </tr>
                   </thead>
                   <tbody>
-                    <tr>
-                      <td style="padding:6px 8px;font-size:0.79rem;">Persistence</td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">7,26 / 9,46</td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">8,28 / 10,57</td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">8,20 / 10,18</td>
+                    <tr style="--c:#94a3b8;">
+                      <td>Persistence (Değişmez)</td>
+                      <td>7,26<span class="s11-sep">/</span>9,46</td>
+                      <td>8,28<span class="s11-sep">/</span>10,57</td>
+                      <td>8,20<span class="s11-sep">/</span>10,18</td>
                     </tr>
-                    <tr>
-                      <td style="padding:6px 8px;font-size:0.79rem;">Mevsimsel Ort.</td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">4,01 / 6,20</td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">6,02 / 7,82</td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">5,17 / 7,71</td>
+                    <tr style="--c:#94a3b8;">
+                      <td>Mevsimsel Ortalama</td>
+                      <td>4,01<span class="s11-sep">/</span>6,20</td>
+                      <td>6,02<span class="s11-sep">/</span>7,82</td>
+                      <td>5,17<span class="s11-sep">/</span>7,71</td>
                     </tr>
-                    <tr class="highlight">
-                      <td style="padding:6px 8px;font-size:0.79rem;"><strong>LinReg (Ana) ✓</strong></td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">4,01 / 6,03</td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;"><strong>3,99 / 5,16</strong></td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">4,74 / <strong>6,34</strong></td>
+                    <tr class="is-win">
+                      <td>LinReg (Ana) ✓</td>
+                      <td>4,01<span class="s11-sep">/</span>6,03</td>
+                      <td>3,99<span class="s11-sep">/</span><span class="s11-best">5,16</span></td>
+                      <td>4,74<span class="s11-sep">/</span><span class="s11-best">6,34</span></td>
                     </tr>
-                    <tr>
-                      <td style="padding:6px 8px;font-size:0.79rem;">Random Forest</td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;"><strong>2,68 / 4,04</strong></td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">4,71 / 7,06</td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;"><strong>4,58</strong> / 6,89</td>
+                    <tr style="--c:#ea580c;">
+                      <td>Random Forest</td>
+                      <td>2,68<span class="s11-sep">/</span>4,04</td>
+                      <td>4,71<span class="s11-sep">/</span>7,06</td>
+                      <td>4,58<span class="s11-sep">/</span>6,89</td>
                     </tr>
-                    <tr>
-                      <td style="padding:6px 8px;font-size:0.79rem;">LinReg (Senaryo)*</td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">3,10 / 4,54</td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">3,33 / 4,01</td>
-                      <td style="padding:6px 8px;font-size:0.79rem;text-align:right;">3,03 / 4,07</td>
+                    <tr class="is-sen">
+                      <td>LinReg (Senaryo)*</td>
+                      <td>3,10<span class="s11-sep">/</span>4,54</td>
+                      <td>3,33<span class="s11-sep">/</span>4,01</td>
+                      <td>3,03<span class="s11-sep">/</span>4,07</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
-              <p style="font-size:0.76rem;color:#64748b;margin-top:8px;">
-                RF seçilen ayar: <code>max_depth=4, min_samples_leaf=5</code>.
-                Beceri (2021 Doğr.): LinReg <strong>0,518</strong> · RF <strong>0,431</strong>.
+
+              <div class="s11-tbl-foot">
+                <span><strong>MAE:</strong> ort. yanılma · <strong>RMSE:</strong> büyük yanılma</span>
+                <span><strong>2021 Beceri:</strong> LinReg <strong>0,518</strong> · RF 0,431</span>
+              </div>
+              <div class="s11-chart-note" style="text-align:left;">
+                <strong>RF denenen ayar:</strong> <span class="s11-mono">max_depth=4</span>, <span class="s11-mono">min_samples_leaf=5</span>
+                (ezberlemesin diye sığ ağaç seçildi).
+              </div>
+            </article>
+          </section>
+
+          <!-- 2. KATMAN: Üç Model Karar Kartı -->
+          <section class="s11-cards" aria-label="Denenen ve seçilen modellerin sade özeti">
+            <article class="s11-card" style="--c:#c2410c;--bg:#fff7ed;--bd:#fed7aa;">
+              <div class="s11-card-top">
+                <h2>Random Forest</h2>
+                <span class="s11-status">Denendi · Elendi</span>
+              </div>
+              <p>
+                Ağaçları küçük tutmamıza rağmen çalıştığı yıllarda <strong>2,68 p</strong> yanılırken,
+                ilk kez gördüğü 2021’de <strong>4,71 p</strong>’a sıçradı (<strong>+%75,6</strong>).
+                Büyük hatalarda da daha dengesiz (RMSE: <strong>4,04 → 7,06</strong>, +%74,9).
               </p>
-            </div>
-          </div>
+            </article>
 
-          <div class="grid-3">
-            <div class="card amber" style="padding:14px 16px;">
-              <h3>Random Forest (Denendi)</h3>
-              <p>Sığ ağaç seçilmesine rağmen eğitim→doğrulama arasında MAE <strong>2,68 → 4,71</strong> (+%75,6), RMSE <strong>4,04 → 7,06</strong> (+%74,9) fırladı. Büyük hatalarda da daha dengesiz.</p>
-            </div>
+            <article class="s11-card" style="--c:#64748b;--bg:#f1f5f9;--bd:#cbd5e1;">
+              <div class="s11-card-top">
+                <h2>Derin Öğrenme (LSTM)</h2>
+                <span class="s11-status">Kurulmadı</span>
+              </div>
+              <p>
+                Elimizde tek bir seriden <strong>4.677 gün (~10 yıllık eğitim)</strong> var.
+                Bu kadar az veriyle karmaşık ağlar veriyi çabuk ezberler ve
+                <strong>“neden böyle tahmin etti?”</strong> sorusunu cevapsız bırakır.
+              </p>
+            </article>
 
-            <div class="card red" style="padding:14px 16px;">
-              <h3>Derin Öğrenme / LSTM (Kurulmadı)</h3>
-              <p>Elimizde tek bir zaman serisinden <strong>4.677 gün</strong> (~10 eğitim yılı) var. Karmaşık ağlar bu veri boyutunda kolayca ezberler ve katsayı yorumunu kaybettirir.</p>
-            </div>
-
-            <div class="card green" style="padding:14px 16px;">
-              <h3>Neden Doğrusal Regresyon?</h3>
-              <ul>
-                <li>2021 ve testte en düşük <strong>RMSE</strong> (5,16 / 6,34).</li>
-                <li>Eğitim→2021 geçişinde sabit (4,01 → 3,99).</li>
-                <li>Her tahmin sade formülle <strong>index.html</strong>’de açıklanabilir.</li>
+            <article class="s11-card is-picked" style="--c:#0284c7;--bg:#e0f2fe;--bd:#93c5fd;">
+              <div class="s11-card-top">
+                <h2>Doğrusal Regresyon</h2>
+                <span class="s11-status">✓ Seçilen Model</span>
+              </div>
+              <ul class="s11-list">
+                <li>İlk kez gördüğü 2021’de hiç savrulmadı (<strong>4,01 → 3,99 p</strong>).</li>
+                <li>2021’de (<strong>5,16</strong>) ve testte (<strong>6,34</strong>) en düşük büyük hata (RMSE).</li>
+                <li>Her tahmin <strong>index.html</strong>’de sade bir formülle açıklanıyor.</li>
               </ul>
-            </div>
+            </article>
+          </section>
+
+                    <!-- 3. KATMAN: Ana Fikir Şeridi -->
+          <div class="s11-summary">
+            <strong class="lead-tag">Ana fikir:</strong>
+            Her zaman en karmaşık model en iyi sonucu vermez. Random Forest çalıştığı yıllarda çok başarılı
+            görünse de ilk kez gördüğü 2021’de hatası <strong>%75,6</strong> sıçradı; gerçek sınavda ise
+            ortalama sadece <strong>0,17 puan</strong> önde kalıp büyük hatalarda geriye düştü
+            (RMSE <strong>6,89 vs 6,34</strong>). <strong>Doğrusal Regresyon</strong> hem hiç görmediği
+            yıllarda daha dengeli kaldığı hem de tahminin sebebini herkese sade bir formülle açıklayabildiği
+            için bu projede en doğru seçim oldu.
           </div>
 
-          <div class="callout">
-            <strong>Kısa yanıt:</strong> Random Forest testte yalnızca <strong>0,17 puan</strong> ortalama avantaj sağlarken,
-            hem büyük hatalarda (RMSE <strong>6,89</strong> vs <strong>6,34</strong>) hem 2021 genellemesinde geride kaldı.
-            Bu fark için yorumlanabilirlikten vazgeçmeye değmedi.
-          </div>
-        </div>
 
-        <div class="footnote">
-          * Senaryo modeli gelecek 30g yağışını kullandığı için yalnızca teşhis üst sınırıdır. ·
-          İlgili dosyalar: <strong>08_model.py</strong> · <strong>model_sonuclar.json</strong>
+        <div id="s11Foot" class="footnote">
+          <strong>*</strong> Senaryo modeli gelecek 30 günün yağışını bildiği için gerçek tahmin değil, sadece üst sınır kıyaslamasıdır. ·
+          Dosyalar: <span class="s11-mono">08_model.py</span>, <span class="s11-mono">model_sonuclar.json</span>.
         </div>
       </div>
     </main>
 
     <nav class="deck-nav" aria-label="Sunum gezinmesi">
-      <div class="nav-group">
-        <a class="nav-btn" href="sayfa-10.html">← Önceki</a>
-      </div>
+      <div class="nav-group"><a class="nav-btn" href="sayfa-10.html">← Önceki</a></div>
       <div class="nav-group">
         <select id="slideSelect" class="slide-select" aria-label="Slayt seç"></select>
         <button id="noteToggle" class="nav-btn" type="button">Konuşmacı Notu (N)</button>
       </div>
-      <div class="nav-group">
-        <a class="nav-btn primary" href="sayfa-12.html">Sonraki →</a>
-      </div>
+      <div class="nav-group"><a class="nav-btn primary" href="sayfa-12.html">Sonraki →</a></div>
     </nav>
 
     <section id="notePanel" class="note-panel">
       <div class="note-title">Konuşmacı Notu</div>
-      Muhtemelen aklınıza “Neden daha güçlü bir yapay zeka ya da derin öğrenme kullanmadınız?”
-      sorusu geliyordur. Bunu bizzat denedik. Soldaki grafiğe bakarsanız Random Forest eğitim
-      döneminde 2,68 puanla harika görünüyor; fakat hiç görmediği 2021 yılına geçtiğimizde en sığ
-      derinlik ayarına rağmen hatası yüzde 75,6 sıçrayıp 4,71 puana çıkıyor. Doğrusal regresyon
-      ise 4,01’den 3,99’a kaya gibi sabit kalıyor. Üstelik büyük sapmaları ölçen RMSE skorunda
-      hem 2021’de (5,16 vs 7,06) hem testte (6,34 vs 6,89) Doğrusal Regresyon kazanıyor.
-      4.677 günlük tek bir zaman serisinde LSTM gibi ağır ağlar kurmak yerine, genellemesi
-      sağlam ve her sayısını savunabildiğimiz basit bir model seçtik.
+      Bu sayfada “neden daha karmaşık bir model kullanmadık?” sorusuna yanıt veriyoruz. Soldaki
+      grafikte Random Forest’ın eğitim yıllarında 2,68 puanla çok iyi göründüğünü, ama ilk kez
+      gördüğü 2021 yılında 4,71 puana fırladığını (%75,6 artış) görüyorsunuz. Buna ezberleme
+      diyoruz. Doğrusal Regresyon ise 4,01’den 3,99’a hiç savrulmadan geçti. Derin öğrenme (LSTM)
+      için de yaklaşık 10 yıllık tek seri verimiz az kalıyor ve sonuçları sade şekilde açıklayamıyor.
+      Gerçek testte Random Forest ortalama yalnızca 0,17 puan önde ama büyük hatalarda Doğrusal
+      Regresyon daha güvenli (RMSE 6,34 vs 6,89) ve web arayüzünde tek bir formülle açıklanabiliyor.
     </section>
   </div>
 </body>

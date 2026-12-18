@@ -45,14 +45,65 @@
     .s08-kpi-sub.good { color: #047857; }
     .s08-card-note { font-size: clamp(0.65rem, 0.71vw, 0.73rem); color: #475569; line-height: 1.24; margin: 0; padding-top: 3px; border-top: 1px dashed #e2e8f0; }
 
-    /* 2. KATMAN: Şelale (Waterfall) Grafiği */
-    .s08-wf-card { background: #fff; border: 1px solid #c3d3e4; border-top: 4px solid #0f2940; border-radius: 12px; padding: clamp(7px, 0.95vh, 11px) clamp(12px, 1.3vw, 16px) clamp(6px, 0.8vh, 9px); display: flex; flex-direction: column; gap: 4px; box-shadow: 0 7px 18px -15px rgba(15, 41, 64, 0.24); font-variant-numeric: tabular-nums; }
+    /* 2. KATMAN: Tablo Grafik (Hata Dağılımı) */
+    .s08-wf-card { background: #fff; border: 1px solid #c3d3e4; border-top: 4px solid #0f2940; border-radius: 12px; padding: clamp(7px, 0.9vh, 10px) clamp(12px, 1.3vw, 16px) clamp(7px, 0.9vh, 10px); display: flex; flex-direction: column; gap: 6px; box-shadow: 0 7px 18px -15px rgba(15, 41, 64, 0.24); font-variant-numeric: tabular-nums; min-width: 0; }
+    .s08-wf-card * { box-sizing: border-box; }
     .s08-wf-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .s08-sec-title { font-size: clamp(0.82rem, 0.9vw, 0.94rem); font-weight: 800; color: #0f2940; }
     .s08-wf-legend { display: inline-flex; align-items: center; gap: 11px; font-size: 0.66rem; font-weight: 700; color: #475569; flex-wrap: wrap; }
-    .s08-wf-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2.5px; vertical-align: -1px; margin-right: 4px; }
-    .s08-wf-svg { width: 100%; height: auto; max-height: clamp(134px, 19.8vh, 166px); display: block; margin: 0 auto; }
-    .s08-wf-svg text { font-family: inherit; }
+    .s08-wf-legend-item { display: inline-flex; align-items: center; gap: 4.5px; white-space: nowrap; }
+    .s08-wf-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2.5px; }
+    .s08-wf-sw.rem { background: linear-gradient(90deg, #0284c7, #6d28d9); }
+    .s08-wf-sw.past { background: repeating-linear-gradient(-45deg, rgba(5,150,105,0.28), rgba(5,150,105,0.28) 2.5px, #ecfdf5 2.5px, #ecfdf5 5px); border: 1px dashed #059669; }
+    .s08-wf-sw.rain { background: repeating-linear-gradient(-45deg, rgba(217,119,6,0.3), rgba(217,119,6,0.3) 2.5px, #fffbeb 2.5px, #fffbeb 5px); border: 1px dashed #d97706; }
+
+    .s08-tc-wrap { border: 1px solid #c3d3e4; border-radius: 9px; overflow: hidden; background: #fff; width: 100%; min-width: 0; }
+    table.s08-tc-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+    table.s08-tc-table thead th { background: linear-gradient(180deg, #0f2940 0%, #163a59 100%); color: #f8fafc; font-size: clamp(0.57rem, 0.62vw, 0.65rem); font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; padding: 5px 8px; border-bottom: 2px solid #0284c7; text-align: center; vertical-align: middle; }
+    table.s08-tc-table thead th:first-child { text-align: left; padding-left: 11px; }
+    table.s08-tc-table thead th.tc-axis-th { padding: 4px 10px 3px; }
+    .s08-tc-axis-lbl { display: block; text-align: center; margin-bottom: 2px; }
+    .s08-tc-ticks { position: relative; height: 10px; font-size: 0.54rem; font-weight: 700; color: #cbd5e1; text-transform: none; letter-spacing: 0; }
+    .s08-tc-ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+    .s08-tc-ticks span:first-child { transform: none; }
+    .s08-tc-ticks span:last-child { transform: translateX(-100%); color: #e2e8f0; font-weight: 800; }
+
+    table.s08-tc-table tbody td { padding: clamp(5.5px, 0.78vh, 8px) 8px; border-bottom: 1px solid #e6edf5; vertical-align: middle; background: #fff; font-size: clamp(0.69rem, 0.76vw, 0.78rem); color: #334155; }
+    table.s08-tc-table tbody tr:last-child td { border-bottom: none; }
+    table.s08-tc-table tbody tr:nth-child(even) td { background: #f8fbff; }
+    table.s08-tc-table tbody tr.is-sen td { background: #faf8ff; }
+    table.s08-tc-table tbody td:first-child { padding-left: 11px; box-shadow: inset 4.5px 0 0 var(--c, #475569); }
+
+    .s08-tc-name { display: block; font-size: clamp(0.73rem, 0.8vw, 0.83rem); font-weight: 800; color: #0f2940; line-height: 1.15; }
+    .s08-tc-sub { display: block; font-size: 0.62rem; font-weight: 600; color: #64748b; line-height: 1.15; margin-top: 1px; }
+    .s08-tc-mae { font-size: clamp(0.84rem, 0.96vw, 1rem); font-weight: 800; color: var(--c, #0f2940); text-align: center; white-space: nowrap; }
+
+    /* Ortak eksenli çubuk hücre */
+    .s08-tc-bar-cell { padding-inline: 10px !important; }
+    .s08-tc-track { position: relative; display: flex; width: 100%; height: 22px; border-radius: 5px; overflow: hidden; background: #f1f5f9; border: 1px solid #dbe4f0; }
+    .s08-tc-track::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent calc(24.4% - 0.5px), rgba(100,116,139,0.22) 24.4%, transparent calc(24.4% + 0.5px), transparent calc(48.8% - 0.5px), rgba(100,116,139,0.22) 48.8%, transparent calc(48.8% + 0.5px), transparent calc(73.2% - 0.5px), rgba(100,116,139,0.22) 73.2%, transparent calc(73.2% + 0.5px)); z-index: 2; }
+    .s08-tc-seg { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; height: 100%; font-size: 0.63rem; font-weight: 800; white-space: nowrap; overflow: hidden; padding: 0 3px; }
+    .s08-tc-seg + .s08-tc-seg { border-left: 1.5px solid #fff; }
+    .s08-tc-seg.ref { background: linear-gradient(90deg, #334155, #64748b); color: #f8fafc; }
+    .s08-tc-seg.ana { background: linear-gradient(90deg, #0369a1, #0284c7); color: #fff; }
+    .s08-tc-seg.sen { background: linear-gradient(90deg, #5b21b6, #7c3aed); color: #fff; }
+    .s08-tc-seg.past { background: repeating-linear-gradient(-45deg, rgba(5,150,105,0.22), rgba(5,150,105,0.22) 4px, #ecfdf5 4px, #ecfdf5 8px); color: #065f46; border-left: 1.5px dashed #059669 !important; }
+    .s08-tc-seg.rain { background: repeating-linear-gradient(-45deg, rgba(217,119,6,0.24), rgba(217,119,6,0.24) 4px, #fffbeb 4px, #fffbeb 8px); color: #92400e; border-left: 1.5px dashed #d97706 !important; }
+    .s08-tc-seg.ghost { background: repeating-linear-gradient(-45deg, rgba(100,116,139,0.12), rgba(100,116,139,0.12) 4px, #f8fafc 4px, #f8fafc 8px); color: #64748b; border-left: 1.5px dashed #94a3b8 !important; }
+    .s08-tc-pill-in { background: rgba(255,255,255,0.92); border-radius: 999px; padding: 0 5.5px; line-height: 15px; font-size: 0.6rem; font-weight: 800; }
+
+    .s08-tc-drop { text-align: center; }
+    .s08-tc-drop-pill { display: inline-block; padding: 1.5px 7px; border-radius: 999px; font-size: 0.64rem; font-weight: 800; background: var(--bg, #f1f5f9); color: var(--c, #475569); border: 1px solid var(--bd, #cbd5e1); white-space: nowrap; }
+    .s08-tc-drop-sub { display: block; font-size: 0.59rem; font-weight: 700; color: #64748b; margin-top: 1px; }
+
+    .s08-tc-rem { text-align: center; }
+    .s08-tc-rem strong { display: block; font-size: clamp(0.7rem, 0.77vw, 0.79rem); font-weight: 800; color: var(--c, #0f2940); line-height: 1.15; }
+    .s08-tc-rem span { display: block; font-size: 0.6rem; font-weight: 700; color: #64748b; margin-top: 1px; }
+
+    .s08-tc-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .s08-tc-chip { display: flex; align-items: center; gap: 7px; background: var(--bg); border: 1px solid var(--bd); border-left: 3.5px solid var(--c); border-radius: 8px; padding: 4px 9px; font-size: clamp(0.62rem, 0.68vw, 0.7rem); color: #334155; line-height: 1.2; min-width: 0; }
+    .s08-tc-chip strong { color: #0f2940; white-space: nowrap; }
+    .s08-tc-chip .pct { color: var(--c); font-weight: 800; white-space: nowrap; }
 
     /* 3. KATMAN: Alt 3'lü Etki Kartları */
     .s08-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.25vw, 15px); align-items: stretch; font-variant-numeric: tabular-nums; }
@@ -68,7 +119,7 @@
 
     body.s08-page #s08Foot { margin-top: auto; padding-top: 3px; font-size: 0.67rem; line-height: 1.24; }
 
-    @media (max-width: 1020px) { .s08-models, .s08-kpi-grid { grid-template-columns: 1fr; gap: 8px; } }
+    @media (max-width: 1020px) { .s08-models, .s08-kpi-grid, .s08-tc-strip { grid-template-columns: 1fr; gap: 8px; } }
   </style>
 </head>
 <body class="s08-page" data-prev="sayfa-07.html" data-next="sayfa-09.html">
@@ -174,104 +225,131 @@
             </article>
           </section>
 
-          <!-- 2. KATMAN: Şelale (Waterfall) Hata Ayrıştırma Grafiği -->
-          <section class="s08-wf-card" aria-label="8,20 puandan 3,03 puana hata düşüşünü gösteren şelale grafiği">
+          <!-- 2. KATMAN: Tablo Grafik — Test Hatası Ayrıştırması -->
+          <section class="s08-wf-card" aria-label="Test hatasının 8,20 puandan 4,74 ve 3,03 puana düşüşünü gösteren tablo grafiği">
             <div class="s08-wf-head">
-              <span class="s08-sec-title">Test Hatasının Şelale Ayrıştırması: 8,20 → 4,74 → 3,03 Puan (MAE)</span>
+              <span class="s08-sec-title">Test Hatası Tablo Grafiği: 8,20 → 4,74 → 3,03 Puan (MAE)</span>
               <div class="s08-wf-legend">
-                <span><i style="background:#059669;"></i>Geçmişten düşen</span>
-                <span><i style="background:#d97706;"></i>Gelecek yağış payı</span>
-                <span><i style="background:#6d28d9;"></i>Kalan hata</span>
+                <span class="s08-wf-legend-item"><i class="s08-wf-sw rem"></i>Kalan hata</span>
+                <span class="s08-wf-legend-item"><i class="s08-wf-sw past"></i>Geçmişten düşen</span>
+                <span class="s08-wf-legend-item"><i class="s08-wf-sw rain"></i>Gelecek yağış payı</span>
               </div>
             </div>
 
-            <svg class="s08-wf-svg" viewBox="0 0 880 156" role="img" aria-label="Şelale grafiği: Değişmez 8,20 puandan geçmişten çözülen 3,46 puan düşünce Ana Model 4,74 puan; gelecek yağış 1,72 puan düşünce kalan hata 3,03 puan">
-              <defs>
-                <linearGradient id="wfRef" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#475569" />
-                  <stop offset="100%" stop-color="#64748b" />
-                </linearGradient>
-                <linearGradient id="wfPast" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#059669" />
-                  <stop offset="100%" stop-color="#10b981" />
-                </linearGradient>
-                <linearGradient id="wfAna" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#0284c7" />
-                  <stop offset="100%" stop-color="#0369a1" />
-                </linearGradient>
-                <linearGradient id="wfRain" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#f59e0b" />
-                  <stop offset="100%" stop-color="#d97706" />
-                </linearGradient>
-                <linearGradient id="wfSen" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#6d28d9" />
-                  <stop offset="100%" stop-color="#5b21b6" />
-                </linearGradient>
-              </defs>
+            <div class="s08-tc-wrap">
+              <table class="s08-tc-table">
+                <colgroup>
+                  <col style="width:22%;" />
+                  <col style="width:8.5%;" />
+                  <col style="width:39.5%;" />
+                  <col style="width:14.5%;" />
+                  <col style="width:15.5%;" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>Adım / Model</th>
+                    <th>Test MAE</th>
+                    <th class="tc-axis-th">
+                      <span class="s08-tc-axis-lbl">Hata Ölçeği (0 – 8,20 p · düşük = iyi)</span>
+                      <div class="s08-tc-ticks" aria-hidden="true">
+                        <span style="left:0%;">0</span>
+                        <span style="left:24.4%;">2</span>
+                        <span style="left:48.8%;">4</span>
+                        <span style="left:73.2%;">6</span>
+                        <span style="left:100%;">8,20 p</span>
+                      </div>
+                    </th>
+                    <th>Adımda Düşen</th>
+                    <th>Kalan Pay / Beceri</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="--c:#475569;">
+                    <td>
+                      <span class="s08-tc-name">1 · Referans (Değişmez)</span>
+                      <span class="s08-tc-sub">“Bugün neyse 30g sonra o”</span>
+                    </td>
+                    <td class="s08-tc-mae">8,20 p</td>
+                    <td class="s08-tc-bar-cell">
+                      <div class="s08-tc-track" role="img" aria-label="Başlangıç hatası 8,20 puan, yüzde 100">
+                        <div class="s08-tc-seg ref" style="width:100%;">%100 · başlangıç hatası</div>
+                      </div>
+                    </td>
+                    <td class="s08-tc-drop">
+                      <span class="s08-tc-drop-pill">—</span>
+                      <span class="s08-tc-drop-sub">alt sınır</span>
+                    </td>
+                    <td class="s08-tc-rem">
+                      <strong>%100 kaldı</strong>
+                      <span>beceri: %0</span>
+                    </td>
+                  </tr>
 
-              <!-- Yatay kılavuz çizgiler -->
-              <line x1="44" y1="32.4" x2="848" y2="32.4" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
-              <line x1="44" y1="52.8" x2="848" y2="52.8" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
-              <line x1="44" y1="73.2" x2="848" y2="73.2" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
-              <line x1="44" y1="93.6" x2="848" y2="93.6" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+                  <tr style="--c:#0369a1;">
+                    <td>
+                      <span class="s08-tc-name">2 · Ana Model (Tahmin)</span>
+                      <span class="s08-tc-sub">Sadece geçmiş 8 girdi</span>
+                    </td>
+                    <td class="s08-tc-mae">4,74 p</td>
+                    <td class="s08-tc-bar-cell">
+                      <div class="s08-tc-track" role="img" aria-label="Ana Model 4,74 puan kalan hata (%57,8), geçmiş veriyle 3,46 puan (%42,2) düştü">
+                        <div class="s08-tc-seg ana" style="width:57.8%;">4,74 p kalan</div>
+                        <div class="s08-tc-seg past" style="width:42.2%;"><span class="s08-tc-pill-in">−3,46 p</span></div>
+                      </div>
+                    </td>
+                    <td class="s08-tc-drop" style="--c:#065f46;--bg:#ecfdf5;--bd:#a7f3d0;">
+                      <span class="s08-tc-drop-pill">▼ −3,46 p</span>
+                      <span class="s08-tc-drop-sub">−%42,2 hata</span>
+                    </td>
+                    <td class="s08-tc-rem" style="--c:#0369a1;">
+                      <strong>%57,8 kaldı</strong>
+                      <span>beceri: %42,2</span>
+                    </td>
+                  </tr>
 
-              <!-- Y ekseni etiketleri -->
-              <text x="36" y="35.6" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">8</text>
-              <text x="36" y="56.0" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">6</text>
-              <text x="36" y="76.4" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">4</text>
-              <text x="36" y="96.8" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">2</text>
-              <text x="36" y="117.2" text-anchor="end" font-size="10" font-weight="700" fill="#64748b">0</text>
+                  <tr class="is-sen" style="--c:#5b21b6;">
+                    <td>
+                      <span class="s08-tc-name">3 · Senaryo (Teşhis)</span>
+                      <span class="s08-tc-sub">+ gelecek 30g yağışı</span>
+                    </td>
+                    <td class="s08-tc-mae">3,03 p</td>
+                    <td class="s08-tc-bar-cell">
+                      <div class="s08-tc-track" role="img" aria-label="Senaryo 3,03 puan kalan hata (%36,9), gelecek yağış payı 1,72 puan (%20,9), geçmişten çözülen 3,46 puan (%42,2)">
+                        <div class="s08-tc-seg sen" style="width:36.9%;">3,03 p</div>
+                        <div class="s08-tc-seg rain" style="width:20.9%;"><span class="s08-tc-pill-in">−1,72 p</span></div>
+                        <div class="s08-tc-seg ghost" style="width:42.2%;"><span class="s08-tc-pill-in">−3,46 p</span></div>
+                      </div>
+                    </td>
+                    <td class="s08-tc-drop" style="--c:#b45309;--bg:#fffbeb;--bd:#fde68a;">
+                      <span class="s08-tc-drop-pill">▼ −1,72 p</span>
+                      <span class="s08-tc-drop-sub">−%20,9 daha az</span>
+                    </td>
+                    <td class="s08-tc-rem" style="--c:#5b21b6;">
+                      <strong>%36,9 kaldı</strong>
+                      <span>beceri: %63,1</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-              <!-- Basamak bağlantı çizgileri -->
-              <line x1="178" y1="30.4" x2="232" y2="30.4" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" />
-              <line x1="340" y1="65.6" x2="394" y2="65.6" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" />
-              <line x1="502" y1="65.6" x2="556" y2="65.6" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" />
-              <line x1="664" y1="83.1" x2="718" y2="83.1" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3" />
-
-              <!-- 1. Referans (Değişmez): 8,20 p -->
-              <rect x="70" y="30.4" width="108" height="83.6" rx="5" fill="url(#wfRef)" />
-              <text x="124" y="22.4" text-anchor="middle" font-size="13.2" font-weight="800" fill="#334155">8,20 p</text>
-              <text x="124" y="75.8" text-anchor="middle" font-size="11.2" font-weight="800" fill="#ffffff">%100</text>
-
-              <!-- 2. Geçmişten Çözülen: -3,46 p -->
-              <rect x="232" y="30.4" width="108" height="35.2" rx="5" fill="url(#wfPast)" />
-              <text x="286" y="22.4" text-anchor="middle" font-size="13.2" font-weight="800" fill="#047857">▼ −3,46 p</text>
-              <text x="286" y="51.6" text-anchor="middle" font-size="11.2" font-weight="800" fill="#ffffff">%42,2</text>
-
-              <!-- 3. Ana Model: 4,74 p -->
-              <rect x="394" y="65.6" width="108" height="48.4" rx="5" fill="url(#wfAna)" />
-              <text x="448" y="57.6" text-anchor="middle" font-size="13.2" font-weight="800" fill="#0369a1">4,74 p</text>
-              <text x="448" y="93.4" text-anchor="middle" font-size="10.4" font-weight="800" fill="#e0f2fe">beceri %42,2</text>
-
-              <!-- 4. Gelecek Yağış: -1,72 p -->
-              <rect x="556" y="65.6" width="108" height="17.5" rx="4" fill="url(#wfRain)" />
-              <text x="610" y="57.6" text-anchor="middle" font-size="13.2" font-weight="800" fill="#b45309">▼ −1,72 p</text>
-              <text x="610" y="77.9" text-anchor="middle" font-size="10.3" font-weight="800" fill="#ffffff">%20,9</text>
-
-              <!-- 5. Kalan Hata (Senaryo): 3,03 p -->
-              <rect x="718" y="83.1" width="108" height="30.9" rx="5" fill="url(#wfSen)" />
-              <text x="772" y="75.1" text-anchor="middle" font-size="13.2" font-weight="800" fill="#5b21b6">3,03 p</text>
-              <text x="772" y="102.2" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">%36,9</text>
-
-              <!-- Taban çizgisi -->
-              <line x1="44" y1="114" x2="848" y2="114" stroke="#334155" stroke-width="1.5" />
-
-              <!-- X ekseni etiketleri -->
-              <text x="124" y="129.5" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f2940">Referans (Değişmez)</text>
-              <text x="124" y="142.5" text-anchor="middle" font-size="9.7" font-weight="600" fill="#64748b">Başlangıç alt sınırı</text>
-
-              <text x="286" y="129.5" text-anchor="middle" font-size="11.2" font-weight="800" fill="#065f46">Geçmişten Çözülen</text>
-              <text x="286" y="142.5" text-anchor="middle" font-size="9.7" font-weight="600" fill="#64748b">Doluluk, yağış, mevsim</text>
-
-              <text x="448" y="129.5" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0369a1">Ana Model (Tahmin)</text>
-              <text x="448" y="142.5" text-anchor="middle" font-size="9.7" font-weight="600" fill="#64748b">Sadece geçmiş (8 girdi)</text>
-
-              <text x="610" y="129.5" text-anchor="middle" font-size="11.2" font-weight="800" fill="#b45309">Gelecek Yağış Payı</text>
-              <text x="610" y="142.5" text-anchor="middle" font-size="9.7" font-weight="600" fill="#64748b">Ana hatanın %36,2’si</text>
-
-              <text x="772" y="129.5" text-anchor="middle" font-size="11.2" font-weight="800" fill="#5b21b6">Diğer Faktörler</text>
-              <text x="772" y="142.5" text-anchor="middle" font-size="9.7" font-weight="600" fill="#64748b">Buharlaşma, transfer vb.</text>
-            </svg>
+            <div class="s08-tc-strip">
+              <div class="s08-tc-chip" style="--c:#059669;--bg:#f0fdf4;--bd:#bbf7d0;">
+                <strong>Geçmişten çözülen</strong>
+                <span class="pct">%42,2 · 3,46 p</span>
+                <span>Doluluk, yağış, mevsim</span>
+              </div>
+              <div class="s08-tc-chip" style="--c:#d97706;--bg:#fffbeb;--bd:#fde68a;">
+                <strong>Gelecek yağış payı</strong>
+                <span class="pct">%20,9 · 1,72 p</span>
+                <span>Bilinmeyen yağmur</span>
+              </div>
+              <div class="s08-tc-chip" style="--c:#6d28d9;--bg:#f5f3ff;--bd:#ddd6fe;">
+                <strong>Diğer faktörler</strong>
+                <span class="pct">%36,9 · 3,03 p</span>
+                <span>Buharlaşma, transfer vb.</span>
+              </div>
+            </div>
           </section>
 
           <!-- 3. KATMAN: Alt 3'lü Etki Kartları -->
@@ -333,7 +411,7 @@
       yağışı verdiğimizde test hatası 4,74 puandan 3,03 puana (yüzde 36,2 düşüş) iniyor, beceri
       skoru da yüzde 42,2’den yüzde 63,1’e çıkıyor. Hatta mevsim katsayısının ağırlığı yüzde 65
       azalıyor (+3,81’den +1,33 puana); bu da mevsimin aslında büyük ölçüde gelecek yağışı temsil
-      ettiğini gösteriyor. Ortadaki şelale grafiğinde 8,20 puanlık referans hatadan adım adım
+      ettiğini gösteriyor. Ortadaki tablo grafiğinde 8,20 puanlık referans hatadan adım adım
       indiğimizi görüyorsunuz: geçmiş veriden 3,46 puan (%42,2) düşerek Ana Model’e (4,74 puan)
       geliyoruz; gelecek yağışı verdiğimizde 1,72 puan (%20,9) daha düşüyor. Kalan 3,03 puan (%36,9)
       ise buharlaşma, dış su transferi ve baraj operasyonu gibi elimizde olmayan faktörlere ait.

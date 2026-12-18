@@ -8,96 +8,194 @@
   <script src="sunum.js" defer></script>
 
   <style>
-    /* Bölüm 4'e özel sakin "Su & Kuraklık" paleti (Kömür · Petrol · Kiremit · Taş) */
-    body.s09-page .slide {
-      background: linear-gradient(180deg, #faf9f6 0%, #f4f3ee 100%);
-    }
-    body.s09-page .progress-fill {
-      background: linear-gradient(90deg, #0f766e 0%, #c2410c 100%);
-    }
-    body.s09-page .eyebrow {
-      color: #0f766e;
-    }
-    body.s09-page .page-badge {
-      background: #efede7;
-      border-color: #d6d3cd;
-      color: #374151;
-    }
-    body.s09-page .nav-btn.primary {
-      background: #0f766e;
-      border-color: #0f766e;
-    }
-
     body.s09-page #s09Inner {
-      padding: clamp(9px, 1.1vh, 12px) clamp(20px, 3vw, 48px) 58px;
+      padding: clamp(8px, 1.05vh, 12px) clamp(20px, 3vw, 48px) 58px;
     }
-    body.s09-page #s09Head { margin-bottom: 3px; padding-bottom: 3px; border-color: #e2dfd7; }
-    body.s09-page #s09Title { font-size: clamp(1.3rem, 1.76vw, 1.86rem); margin-bottom: 2px; line-height: 1.12; color: #1f2937; }
+    body.s09-page #s09Head { margin-bottom: 2px; padding-bottom: 3px; }
+    body.s09-page #s09Title { font-size: clamp(1.3rem, 1.74vw, 1.84rem); margin-bottom: 2px; line-height: 1.12; }
     .s09-lead-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
-    body.s09-page #s09Lead { font-size: clamp(0.78rem, 0.85vw, 0.89rem); margin: 0; color: #4b5563; line-height: 1.26; flex: 1 1 440px; }
-    .s09-win-pill { display: inline-flex; align-items: center; background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; border-radius: 999px; padding: 2.5px 10px; font-size: 0.68rem; font-weight: 800; white-space: nowrap; }
-    body.s09-page #s09Body { justify-content: flex-start; gap: clamp(7px, 0.9vh, 10px); padding-block: 0; }
-    .s09-mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 0.8em; font-weight: 700; color: #57534e; }
+    body.s09-page #s09Lead { font-size: clamp(0.78rem, 0.85vw, 0.89rem); margin: 0; color: #334155; line-height: 1.26; flex: 1 1 460px; }
+    .s09-win-pill { display: inline-flex; align-items: center; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; border-radius: 999px; padding: 2.5px 10px; font-size: 0.67rem; font-weight: 800; white-space: nowrap; }
+    body.s09-page #s09Body { justify-content: flex-start; gap: clamp(6px, 0.82vh, 9px); padding-block: 0; }
+    .s09-mono { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 0.78em; font-weight: 700; padding: 0.5px 4px; border-radius: 4px; background: #f1f5f9; color: #334155; }
+    .s09-hint { font-size: 0.74em; font-weight: 600; color: #64748b; }
 
-    /* 1. KATMAN: Test Sonuç Tablosu + MAE↔RMSE Dambıl Ölçeği */
-    .s09-tbl-card { background: #fff; border: 1px solid #d6d3cd; border-top: 3.5px solid #1f2937; border-radius: 11px; overflow-x: auto; box-shadow: 0 7px 18px -15px rgba(31, 41, 55, 0.2); }
-    table.s09-table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
-    table.s09-table thead th { background: linear-gradient(180deg, #1f2937 0%, #334155 100%); color: #f9fafb; font-size: clamp(0.6rem, 0.65vw, 0.67rem); font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; padding: 5px 10px; border-bottom: 2px solid #0f766e; text-align: center; white-space: nowrap; vertical-align: middle; }
+    /* 1. KATMAN: Test Sonuç Tablosu + Tam Genişlik MAE + Δ (RMSE) Çubuk Grafiği */
+    .s09-tbl-card { background: #fff; border: 1px solid #c3d3e4; border-top: 4px solid #0f2940; border-radius: 12px; overflow: hidden; box-shadow: 0 7px 18px -15px rgba(15, 41, 64, 0.24); }
+    table.s09-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+    table.s09-table thead th { background: linear-gradient(180deg, #0f2940 0%, #163a59 100%); color: #f8fafc; font-size: clamp(0.58rem, 0.63vw, 0.65rem); font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; padding: 5px 10px; border-bottom: 2px solid #0284c7; text-align: center; white-space: nowrap; vertical-align: middle; }
     table.s09-table thead th:first-child { text-align: left; padding-left: 14px; }
-    table.s09-table thead th.axis-th { padding: 3px 6px 2px; }
-    .s09-axis-svg { width: 100%; max-width: 225px; height: 22px; display: block; margin: 0 auto; }
-    .s09-axis-svg text { font-family: inherit; }
+    table.s09-table thead th.axis-th { padding: 4px 12px 3px; text-transform: none; letter-spacing: 0; }
 
-    table.s09-table tbody td { padding: clamp(4px, 0.6vh, 6px) 10px; border-bottom: 1px solid #eceae4; font-size: clamp(0.75rem, 0.83vw, 0.85rem); color: #374151; text-align: center; vertical-align: middle; background: #fff; }
+    .s09-bar-leg { display: flex; align-items: center; justify-content: center; gap: 11px; font-size: 0.6rem; font-weight: 700; color: #e2e8f0; margin-bottom: 3px; flex-wrap: wrap; }
+    .s09-bar-leg-i { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .s09-sw { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+    .s09-sw.mae { background: #38bdf8; }
+    .s09-sw.gap { background: repeating-linear-gradient(-45deg, rgba(251,146,60,0.65), rgba(251,146,60,0.65) 2px, rgba(255,255,255,0.2) 2px, rgba(255,255,255,0.2) 4px); border: 1px dashed #fdba74; }
+    .s09-sw.ref { width: 0; height: 10px; border-left: 2px dashed #7dd3fc; border-radius: 0; }
+
+    .s09-axis-ticks { position: relative; height: 11px; font-size: 0.57rem; font-weight: 700; color: #cbd5e1; }
+    .s09-axis-ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+    .s09-axis-ticks span:first-child { transform: none; }
+
+    table.s09-table tbody td { padding: clamp(4.5px, 0.62vh, 7px) 10px; border-bottom: 1px solid #e6edf5; font-size: clamp(0.73rem, 0.8vw, 0.83rem); color: #334155; text-align: center; vertical-align: middle; background: #fff; }
     table.s09-table tbody tr:last-child td { border-bottom: none; }
-    table.s09-table tbody tr:nth-child(even) td { background: #faf9f7; }
-    table.s09-table tbody td:first-child { text-align: left; padding-left: 14px; box-shadow: inset 4px 0 0 var(--c, transparent); font-weight: 700; color: #1f2937; white-space: nowrap; }
-    table.s09-table tbody tr.is-ana td { background: #f0fdfa; border-top: 1px solid #99f6e4; border-bottom: 1px solid #99f6e4; }
-    table.s09-table tbody tr.is-ana td:first-child { box-shadow: inset 4.5px 0 0 #0f766e; color: #115e59; font-weight: 800; }
-    table.s09-table tbody tr.is-sen td { background: #f3f4f8; }
-    table.s09-table tbody tr.is-sen td:first-child { box-shadow: inset 4px 0 0 #434d7a; color: #31395c; }
+    table.s09-table tbody tr:nth-child(even) td { background: #f8fbff; }
+    table.s09-table tbody td:first-child { text-align: left; padding-left: 14px; box-shadow: inset 4.5px 0 0 var(--c, #94a3b8); font-weight: 700; color: #0f2940; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    table.s09-table tbody tr.is-ana td { background: #f0f9ff; border-top: 1px solid #bae6fd; border-bottom: 1px solid #bae6fd; }
+    table.s09-table tbody tr.is-ana td:first-child { box-shadow: inset 4.5px 0 0 #0284c7; color: #0c4a6e; font-weight: 800; }
+    table.s09-table tbody tr.is-rf td { background: #fffaf5; }
+    table.s09-table tbody tr.is-sen td { background: #faf8ff; }
+    table.s09-table tbody tr.is-sen td:first-child { box-shadow: inset 4.5px 0 0 #6d28d9; color: #4c1d95; }
 
-    .s09-num { font-weight: 800; color: #1f2937; }
-    tr.is-ana .s09-num.hi { color: #0f766e; }
-    tr.is-sen .s09-num.hi { color: #434d7a; }
-    .s09-gap-note { font-size: 0.65rem; color: #78716c; font-weight: 700; margin-left: 3px; }
-    .s09-db-svg { width: 100%; max-width: 225px; height: 22px; display: block; margin: 0 auto; }
+    .s09-num { font-weight: 800; color: #0f2940; }
+    tr.is-ana .s09-num.hi { color: #0369a1; }
+    tr.is-rf .s09-num.rf { color: #c2410c; }
+    tr.is-sen .s09-num.hi { color: #5b21b6; }
+    .s09-gap-note { display: inline-block; font-size: 0.61rem; color: #64748b; font-weight: 700; margin-left: 4px; background: #f1f5f9; border-radius: 4px; padding: 0.5px 4px; }
+    tr.is-ana .s09-gap-note { background: #e0f2fe; color: #0369a1; }
+    tr.is-rf .s09-gap-note { background: #ffedd5; color: #9a3412; }
+    tr.is-sen .s09-gap-note { background: #ede9fe; color: #5b21b6; }
 
-    .s09-skill { display: inline-block; min-width: 50px; padding: 1.5px 7px; border-radius: 999px; font-weight: 800; font-size: 0.73rem; background: #f3f2ee; color: #44403c; border: 1px solid #e2dfd7; }
-    tr.is-ana .s09-skill { background: #0f766e; color: #fff; border-color: #0f766e; }
-    tr.is-rf .s09-skill { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
-    tr.is-sen .s09-skill { background: #e8eaf3; color: #31395c; border-color: #c7cde0; }
+    /* Tam genişlik MAE + Δ (RMSE) yığılmış çubuk */
+    table.s09-table tbody td.s09-bar-cell { padding-inline: 12px; }
+    .s09-bar-track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      height: 22px;
+      border-radius: 5px;
+      background: #f1f5f9;
+      border: 1px solid #dbe4f0;
+      box-sizing: border-box;
+    }
+    .s09-bar-track::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 4px;
+      background: linear-gradient(
+        90deg,
+        transparent calc(19.0% - 0.5px), rgba(100,116,139,0.22) 19.0%, transparent calc(19.0% + 0.5px),
+        transparent calc(38.1% - 0.5px), rgba(100,116,139,0.22) 38.1%, transparent calc(38.1% + 0.5px),
+        transparent calc(57.1% - 0.5px), rgba(100,116,139,0.22) 57.1%, transparent calc(57.1% + 0.5px),
+        transparent calc(76.2% - 0.5px), rgba(100,116,139,0.22) 76.2%, transparent calc(76.2% + 0.5px),
+        transparent calc(95.2% - 0.5px), rgba(100,116,139,0.22) 95.2%, transparent calc(95.2% + 0.5px)
+      );
+      z-index: 1;
+    }
+    /* Ana Model RMSE (6,34 p) dikey kıyas çizgisi */
+    .s09-ref-line {
+      position: absolute;
+      left: 60.4%;
+      top: -4px;
+      bottom: -4px;
+      width: 0;
+      border-left: 1.8px dashed #0284c7;
+      opacity: 0.78;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .s09-seg {
+      position: relative;
+      z-index: 2;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      font-size: 0.63rem;
+      font-weight: 800;
+      white-space: nowrap;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+    .s09-seg.mae { border-radius: 4px 0 0 4px; color: #ffffff; }
+    .s09-seg.gap { border-radius: 0 4px 4px 0; border-left: 1.5px solid #ffffff; }
+    .s09-seg.gap-pill span {
+      background: rgba(255,255,255,0.92);
+      border-radius: 999px;
+      padding: 0 5px;
+      line-height: 14px;
+      font-size: 0.58rem;
+      font-weight: 800;
+    }
+    .s09-ext-tag {
+      position: relative;
+      z-index: 3;
+      margin-left: 6px;
+      font-size: 0.59rem;
+      font-weight: 800;
+      color: #5b21b6;
+      background: #ede9fe;
+      border: 1px solid #c4b5fd;
+      border-radius: 999px;
+      padding: 0.5px 6px;
+      white-space: nowrap;
+    }
 
-    .s09-role { display: inline-block; font-size: 0.59rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--bg, #f3f2ee); color: var(--tc, #57534e); border: 1px solid var(--bd, #d6d3cd); white-space: nowrap; }
+    /* Satır bazlı çubuk renkleri */
+    .s09-seg.mae.base { background: linear-gradient(90deg, #475569, #64748b); }
+    .s09-seg.gap.base { background: repeating-linear-gradient(-45deg, rgba(100,116,139,0.24), rgba(100,116,139,0.24) 4px, #f1f5f9 4px, #f1f5f9 8px); border-top: 1px dashed #94a3b8; border-right: 1px dashed #64748b; border-bottom: 1px dashed #94a3b8; color: #334155; }
 
-    /* 2. KATMAN: İki PNG Grafik Paneli */
-    .s09-figs { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.2vw, 14px); align-items: stretch; }
-    .s09-fig-card { background: #fff; border: 1px solid #d6d3cd; border-top: 3.5px solid var(--c, #0f766e); border-radius: 11px; padding: clamp(6px, 0.8vh, 9px) 11px clamp(5px, 0.65vh, 7px); display: flex; flex-direction: column; gap: 4px; box-shadow: 0 7px 18px -15px rgba(31, 41, 55, 0.18); }
+    .s09-seg.mae.ana { background: linear-gradient(90deg, #0369a1, #0ea5e9); }
+    .s09-seg.gap.ana { background: repeating-linear-gradient(-45deg, rgba(2,132,199,0.24), rgba(2,132,199,0.24) 4px, #e0f2fe 4px, #e0f2fe 8px); border-top: 1px dashed #0284c7; border-right: 1.5px solid #0369a1; border-bottom: 1px dashed #0284c7; color: #0369a1; }
+
+    .s09-seg.mae.rf { background: linear-gradient(90deg, #c2410c, #f97316); }
+    .s09-seg.gap.rf { background: repeating-linear-gradient(-45deg, rgba(234,88,12,0.25), rgba(234,88,12,0.25) 4px, #ffedd5 4px, #ffedd5 8px); border-top: 1px dashed #ea580c; border-right: 1.5px solid #c2410c; border-bottom: 1px dashed #ea580c; color: #9a3412; }
+
+    .s09-seg.mae.sen { background: linear-gradient(90deg, #5b21b6, #8b5cf6); }
+    .s09-seg.gap.sen { background: repeating-linear-gradient(-45deg, rgba(109,40,217,0.24), rgba(109,40,217,0.24) 4px, #ede9fe 4px, #ede9fe 8px); border-top: 1px dashed #7c3aed; border-right: 1.5px solid #5b21b6; border-bottom: 1px dashed #7c3aed; color: #5b21b6; }
+
+    .s09-skill { display: inline-block; min-width: 50px; padding: 1.5px 7.5px; border-radius: 999px; font-weight: 800; font-size: 0.71rem; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    tr.is-ana .s09-skill { background: #0284c7; color: #fff; border-color: #0284c7; }
+    tr.is-rf .s09-skill { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+    tr.is-sen .s09-skill { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+
+    .s09-role { display: inline-block; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 1.5px 8px; border-radius: 999px; background: var(--bg, #f1f5f9); color: var(--tc, #475569); border: 1px solid var(--bd, #cbd5e1); white-space: nowrap; }
+
+    /* 2. KATMAN: İki Gelişmiş SVG Grafik Paneli */
+    .s09-figs { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 1.25vw, 15px); align-items: stretch; }
+    .s09-fig-card { background: #fff; border: 1px solid #c3d3e4; border-top: 4px solid var(--c, #0284c7); border-radius: 12px; padding: clamp(6px, 0.75vh, 9px) 11px clamp(5px, 0.6vh, 7px); display: flex; flex-direction: column; gap: 4px; box-shadow: 0 7px 18px -15px rgba(15, 41, 64, 0.22); min-width: 0; margin: 0; }
+    .s09-fig-card.drought { border-color: #fed7aa; border-top-color: #ea580c; }
     .s09-fig-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .s09-fig-title { font-size: clamp(0.76rem, 0.84vw, 0.86rem); font-weight: 800; color: #1f2937; }
-    .s09-fig-tag { font-size: 0.58rem; font-weight: 800; padding: 1.5px 7px; border-radius: 999px; background: var(--bg); color: var(--c); border: 1px solid var(--bd); white-space: nowrap; }
+    .s09-fig-title { font-size: clamp(0.75rem, 0.83vw, 0.85rem); font-weight: 800; color: #0f2940; }
+    .s09-fig-tag { font-size: 0.58rem; font-weight: 800; padding: 1.5px 7.5px; border-radius: 999px; background: var(--bg); color: var(--c); border: 1px solid var(--bd); white-space: nowrap; }
 
-    .s09-fig-frame { position: relative; width: 100%; height: clamp(120px, 19vh, 162px); border-radius: 8px; overflow: hidden; background: #faf9f6; border: 1px solid #e7e5e0; display: flex; align-items: center; justify-content: center; }
-    .s09-fig-img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
-    .s09-fig-empty { display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px; width: 100%; height: 100%; padding: 10px; background: repeating-linear-gradient(-45deg, #faf9f6, #faf9f6 10px, #f3f2ee 10px, #f3f2ee 20px); border: 1.5px dashed #c8c4bc; border-radius: 8px; box-sizing: border-box; }
-    .s09-fig-empty b { font-size: clamp(0.74rem, 0.82vw, 0.84rem); color: #374151; }
-    .s09-fig-empty span { font-size: clamp(0.64rem, 0.7vw, 0.72rem); color: #6b7280; line-height: 1.28; }
-    .s09-fig-empty code { background: #fff; border: 1px solid #d6d3cd; border-radius: 4px; padding: 1px 5px; font-size: 0.92em; color: #1f2937; font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-weight: 700; }
-    .s09-fig-cap { font-size: clamp(0.62rem, 0.68vw, 0.69rem); color: #78716c; line-height: 1.22; text-align: center; margin: 0; }
+    .s09-fig-frame { position: relative; width: 100%; border-radius: 9px; overflow: hidden; background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%); border: 1px solid #dbe4f0; display: flex; align-items: center; justify-content: center; padding: 3px 6px; box-sizing: border-box; }
+    .s09-fig-card.drought .s09-fig-frame { background: linear-gradient(180deg, #fffdf9 0%, #ffffff 100%); border-color: #ffedd5; }
+    .s09-fig-svg { width: 100%; height: auto; max-height: clamp(122px, 18.5vh, 195px); display: block; }
+    .s09-fig-svg text { font-family: inherit; }
+    .s09-fig-img { width: 100%; height: clamp(122px, 18.5vh, 195px); object-fit: contain; display: block; background: #fff; }
+    .s09-fig-cap { font-size: clamp(0.61rem, 0.66vw, 0.68rem); color: #475569; line-height: 1.22; text-align: center; margin: 0; }
+
+    /* 2.5 KATMAN: Sade Türkçe Kuraklık Zinciri Şeridi */
+    .s09-story { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 7px; align-items: stretch; background: linear-gradient(90deg, #fffaf5 0%, #f8fbff 55%, #f7f5ff 100%); border: 1px solid #dbe4f0; border-left: 4.5px solid #ea580c; border-radius: 10px; padding: clamp(5px, 0.7vh, 7px) 10px; box-shadow: 0 7px 18px -16px rgba(15, 41, 64, 0.22); }
+    .s09-step { display: flex; flex-direction: column; justify-content: center; gap: 1.5px; min-width: 0; padding: 1px 4px; }
+    .s09-step-head { display: flex; align-items: center; gap: 5px; font-size: clamp(0.64rem, 0.71vw, 0.73rem); font-weight: 800; color: var(--c, #0f2940); letter-spacing: 0.01em; line-height: 1.15; }
+    .s09-step-num { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 999px; background: var(--c, #0f2940); color: #fff; font-size: 0.6rem; font-weight: 800; flex: 0 0 16px; }
+    .s09-step p { margin: 0; font-size: clamp(0.61rem, 0.66vw, 0.68rem); color: #334155; line-height: 1.24; }
+    .s09-step-arrow { display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 1.15rem; font-weight: 800; user-select: none; }
 
     /* 3. KATMAN: Alt 3'lü Bulgu Kartları ("Ne Demek?" düz Türkçe şeritli) */
-    .s09-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.2vw, 14px); font-variant-numeric: tabular-nums; }
-    .s09-kpi { background: #fff; border: 1px solid #d6d3cd; border-left: 4.5px solid var(--c); border-radius: 10px; padding: clamp(7px, 0.95vh, 10px) 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 3px; box-shadow: 0 7px 18px -15px rgba(31, 41, 55, 0.18); }
-    .s09-kpi-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-    .s09-kpi-lbl { font-size: 0.59rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--c); }
-    .s09-kpi-val { font-size: clamp(1.16rem, 1.46vw, 1.54rem); font-weight: 800; color: var(--vc, #1f2937); line-height: 1.06; margin-top: 1px; }
-    .s09-kpi-desc { font-size: clamp(0.64rem, 0.7vw, 0.71rem); color: #4b5563; line-height: 1.24; margin: 0; }
-    .s09-plain { background: var(--bg, #f5f4f0); border: 1px solid var(--bd, #e2dfd7); border-radius: 6px; padding: 3.5px 7px; font-size: clamp(0.63rem, 0.69vw, 0.7rem); color: var(--vc, #1f2937); line-height: 1.24; margin-top: 2px; }
+    .s09-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.25vw, 15px); font-variant-numeric: tabular-nums; }
+    .s09-kpi { background: #fff; border: 1px solid #c3d3e4; border-left: 4.5px solid var(--c); border-radius: 11px; padding: clamp(6px, 0.78vh, 9px) 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 3px; box-shadow: 0 7px 18px -15px rgba(15, 41, 64, 0.22); }
+    .s09-kpi-lbl { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--c); }
+    .s09-kpi-val { font-size: clamp(1.12rem, 1.4vw, 1.46rem); font-weight: 800; color: var(--vc, #0f2940); line-height: 1.06; margin-top: 1px; }
+    .s09-kpi-desc { font-size: clamp(0.62rem, 0.68vw, 0.69rem); color: #475569; line-height: 1.22; margin: 0; }
+    .s09-plain { background: var(--bg, #f1f5f9); border: 1px solid var(--bd, #cbd5e1); border-radius: 6px; padding: 3px 7px; font-size: clamp(0.61rem, 0.67vw, 0.68rem); color: var(--vc, #0f2940); line-height: 1.22; margin-top: 1.5px; }
     .s09-plain b { font-weight: 800; }
 
-    body.s09-page #s09Foot { margin-top: auto; padding-top: 3px; font-size: 0.64rem; line-height: 1.22; color: #6b7280; border-color: #e2dfd7; }
+    body.s09-page #s09Foot { margin-top: auto; padding-top: 2px; font-size: 0.63rem; line-height: 1.2; }
 
-    @media (max-width: 1020px) { .s09-figs, .s09-kpi-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1020px) {
+      .s09-figs, .s09-kpi-grid { grid-template-columns: 1fr; }
+      .s09-story { grid-template-columns: 1fr; gap: 6px; }
+      .s09-step-arrow { display: none; }
+      .s09-tbl-card { overflow-x: auto; }
+    }
   </style>
 </head>
 <body class="s09-page" data-prev="sayfa-08.html" data-next="sayfa-10.html">
@@ -116,169 +214,299 @@
         <h1 id="s09Title" class="slide-title">Test Sonuçları ve 2023 Kuraklık Sınavı</h1>
         <div class="s09-lead-row">
           <p id="s09Lead" class="slide-lead">
-            Hiç görülmemiş <strong>2022–19.01.2024 (749 gün)</strong> test döneminde Doğrusal Regresyon her iki alt sınırı da geçti;
-            kalan sapmalar özellikle kuraklık ve rekor tüketim döneminde yoğunlaşıyor.
+            Hiç görülmemiş <strong>2022–19.01.2024 (749 gün)</strong> testinde Doğrusal Regresyon her iki alt sınırı da geçti;
+            kalan sapmaların çoğu ise <strong>yağışın sert düşüp su tüketiminin rekor kırdığı</strong> kuraklık döneminde toplandı.
           </p>
           <span class="s09-win-pill">✓ En dengeli model: RMSE 6,34 p</span>
         </div>
 
         <div id="s09Body" class="slide-body">
-          <!-- 1. KATMAN: Karşılaştırma Tablosu + MAE↔RMSE Dambıl Ölçeği -->
+          <!-- 1. KATMAN: Karşılaştırma Tablosu + Tam Genişlik MAE + Δ (RMSE) Çubuk Grafiği -->
           <section class="s09-tbl-card" aria-label="Test dönemi model karşılaştırma tablosu">
             <table class="s09-table">
+              <colgroup>
+                <col style="width:25.5%;" />
+                <col style="width:7.5%;" />
+                <col style="width:36.5%;" />
+                <col style="width:12.5%;" />
+                <col style="width:8.5%;" />
+                <col style="width:9.5%;" />
+              </colgroup>
               <thead>
                 <tr>
-                  <th style="width:27%;">Model (Test: 749 Gün)</th>
-                  <th style="width:10%;">MAE (p)</th>
-                  <th class="axis-th" style="width:26%;">
-                    <svg class="s09-axis-svg" viewBox="0 0 210 24" aria-hidden="true">
-                      <circle cx="48" cy="6" r="3" fill="#5eead4" />
-                      <text x="54" y="8.8" font-size="7.4" font-weight="800" fill="#ccfbf1">MAE</text>
-                      <rect x="89" y="3" width="6" height="6" transform="rotate(45 92 6)" fill="#fdba74" />
-                      <text x="99" y="8.8" font-size="7.4" font-weight="800" fill="#ffedd5">RMSE</text>
-                      <text x="150" y="8.8" font-size="6.8" font-weight="700" fill="#9ca3af">(0–10,5 p)</text>
-                      <text x="12" y="21" text-anchor="middle" font-size="6.8" font-weight="700" fill="#d1d5db">0</text>
-                      <text x="47.4" y="21" text-anchor="middle" font-size="6.8" font-weight="700" fill="#d1d5db">2</text>
-                      <text x="82.9" y="21" text-anchor="middle" font-size="6.8" font-weight="700" fill="#d1d5db">4</text>
-                      <text x="118.3" y="21" text-anchor="middle" font-size="6.8" font-weight="700" fill="#d1d5db">6</text>
-                      <text x="153.7" y="21" text-anchor="middle" font-size="6.8" font-weight="700" fill="#d1d5db">8</text>
-                      <text x="189.1" y="21" text-anchor="middle" font-size="6.8" font-weight="700" fill="#d1d5db">10</text>
-                    </svg>
+                  <th>Model (Test: 749 Gün)</th>
+                  <th>MAE (p)</th>
+                  <th class="axis-th">
+                    <div class="s09-bar-leg">
+                      <span class="s09-bar-leg-i"><i class="s09-sw mae"></i>Ortalama hata (MAE)</span>
+                      <span class="s09-bar-leg-i"><i class="s09-sw gap"></i>Sürpriz fark (Δ) → RMSE</span>
+                      <span class="s09-bar-leg-i"><i class="s09-sw ref"></i>Ana sınır (6,34 p)</span>
+                    </div>
+                    <div class="s09-axis-ticks" aria-hidden="true">
+                      <span style="left:0%;">0</span>
+                      <span style="left:19.0%;">2</span>
+                      <span style="left:38.1%;">4</span>
+                      <span style="left:57.1%;">6</span>
+                      <span style="left:76.2%;">8</span>
+                      <span style="left:95.2%;">10 p</span>
+                    </div>
                   </th>
-                  <th style="width:12%;">RMSE (p)</th>
-                  <th style="width:11%;">Beceri</th>
-                  <th style="width:14%;">Rol</th>
+                  <th>RMSE (p) · Δ</th>
+                  <th>Beceri (↑)</th>
+                  <th>Rol</th>
                 </tr>
               </thead>
               <tbody>
-                <tr style="--c:#a8a29e;">
-                  <td>Persistence <span class="s09-mono">(Δ = 0)</span></td>
+                <tr style="--c:#94a3b8;">
+                  <td>Persistence <span class="s09-hint">(Değişmez ·</span> <span class="s09-mono">Δ = 0</span><span class="s09-hint">)</span></td>
                   <td><span class="s09-num">8,20</span></td>
-                  <td>
-                    <svg class="s09-db-svg" viewBox="0 0 210 22" role="img" aria-label="MAE 8,20, RMSE 10,18">
-                      <g stroke="#e7e5e0" stroke-width="0.8"><line x1="12" y1="2" x2="12" y2="20"/><line x1="47.4" y1="2" x2="47.4" y2="20"/><line x1="82.9" y1="2" x2="82.9" y2="20"/><line x1="118.3" y1="2" x2="118.3" y2="20"/><line x1="153.7" y1="2" x2="153.7" y2="20"/><line x1="189.1" y1="2" x2="189.1" y2="20"/></g>
-                      <line x1="12" y1="11" x2="198" y2="11" stroke="#e7e5e0" stroke-width="2" stroke-linecap="round"/>
-                      <line x1="157.3" y1="11" x2="192.3" y2="11" stroke="#a8a29e" stroke-width="4" stroke-linecap="round"/>
-                      <circle cx="157.3" cy="11" r="4.2" fill="#78716c" stroke="#fff" stroke-width="1"/>
-                      <rect x="188.6" y="7.3" width="7.4" height="7.4" transform="rotate(45 192.3 11)" fill="#57534e" stroke="#fff" stroke-width="1"/>
-                    </svg>
+                  <td class="s09-bar-cell">
+                    <div class="s09-bar-track" role="img" aria-label="MAE 8,20, Δ 1,98, toplam RMSE 10,18 puan">
+                      <div class="s09-seg mae base" style="width:78.1%;">8,20 p</div>
+                      <div class="s09-seg gap gap-pill base" style="width:18.9%;"><span>+1,98</span></div>
+                      <span class="s09-ref-line" aria-hidden="true"></span>
+                    </div>
                   </td>
-                  <td><span class="s09-num">10,18</span></td>
+                  <td><span class="s09-num">10,18</span><span class="s09-gap-note">Δ1,98</span></td>
                   <td><span class="s09-skill">0,000</span></td>
-                  <td><span class="s09-role" style="--bg:#f5f5f4;--tc:#57534e;--bd:#d6d3cd;">Alt Sınır</span></td>
+                  <td><span class="s09-role" style="--bg:#f1f5f9;--tc:#475569;--bd:#cbd5e1;">Alt Sınır</span></td>
                 </tr>
 
-                <tr style="--c:#a8a29e;">
-                  <td>Mevsimsel Ortalama</td>
+                <tr style="--c:#94a3b8;">
+                  <td>Mevsimsel Ortalama <span class="s09-hint">(Takvim bazlı)</span></td>
                   <td><span class="s09-num">5,17</span></td>
-                  <td>
-                    <svg class="s09-db-svg" viewBox="0 0 210 22" role="img" aria-label="MAE 5,17, RMSE 7,71">
-                      <g stroke="#e7e5e0" stroke-width="0.8"><line x1="12" y1="2" x2="12" y2="20"/><line x1="47.4" y1="2" x2="47.4" y2="20"/><line x1="82.9" y1="2" x2="82.9" y2="20"/><line x1="118.3" y1="2" x2="118.3" y2="20"/><line x1="153.7" y1="2" x2="153.7" y2="20"/><line x1="189.1" y1="2" x2="189.1" y2="20"/></g>
-                      <line x1="12" y1="11" x2="198" y2="11" stroke="#e7e5e0" stroke-width="2" stroke-linecap="round"/>
-                      <line x1="103.6" y1="11" x2="148.6" y2="11" stroke="#a8a29e" stroke-width="4" stroke-linecap="round"/>
-                      <circle cx="103.6" cy="11" r="4.2" fill="#78716c" stroke="#fff" stroke-width="1"/>
-                      <rect x="144.9" y="7.3" width="7.4" height="7.4" transform="rotate(45 148.6 11)" fill="#57534e" stroke="#fff" stroke-width="1"/>
-                    </svg>
+                  <td class="s09-bar-cell">
+                    <div class="s09-bar-track" role="img" aria-label="MAE 5,17, Δ 2,54, toplam RMSE 7,71 puan">
+                      <div class="s09-seg mae base" style="width:49.2%;">5,17 p</div>
+                      <div class="s09-seg gap gap-pill base" style="width:24.2%;"><span>+2,54</span></div>
+                      <span class="s09-ref-line" aria-hidden="true"></span>
+                    </div>
                   </td>
-                  <td><span class="s09-num">7,71</span></td>
+                  <td><span class="s09-num">7,71</span><span class="s09-gap-note">Δ2,54</span></td>
                   <td><span class="s09-skill">0,369</span></td>
-                  <td><span class="s09-role" style="--bg:#f5f5f4;--tc:#57534e;--bd:#d6d3cd;">Takvim Bazı</span></td>
+                  <td><span class="s09-role" style="--bg:#f1f5f9;--tc:#475569;--bd:#cbd5e1;">Takvim Bazı</span></td>
                 </tr>
 
                 <tr class="is-ana">
                   <td>Doğrusal Regresyon (Ana) ✓</td>
                   <td><span class="s09-num hi">4,74</span></td>
-                  <td>
-                    <svg class="s09-db-svg" viewBox="0 0 210 22" role="img" aria-label="MAE 4,74, RMSE 6,34 — en dar aralık">
-                      <g stroke="#ccfbf1" stroke-width="0.9"><line x1="12" y1="2" x2="12" y2="20"/><line x1="47.4" y1="2" x2="47.4" y2="20"/><line x1="82.9" y1="2" x2="82.9" y2="20"/><line x1="118.3" y1="2" x2="118.3" y2="20"/><line x1="153.7" y1="2" x2="153.7" y2="20"/><line x1="189.1" y1="2" x2="189.1" y2="20"/></g>
-                      <line x1="12" y1="11" x2="198" y2="11" stroke="#ccfbf1" stroke-width="2" stroke-linecap="round"/>
-                      <line x1="96.0" y1="11" x2="124.3" y2="11" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
-                      <circle cx="96.0" cy="11" r="4.8" fill="#14b8a6" stroke="#fff" stroke-width="1.2"/>
-                      <rect x="120.3" y="7.0" width="8.0" height="8.0" transform="rotate(45 124.3 11)" fill="#0f766e" stroke="#fff" stroke-width="1.2"/>
-                    </svg>
+                  <td class="s09-bar-cell">
+                    <div class="s09-bar-track" role="img" aria-label="MAE 4,74, Δ 1,60, toplam RMSE 6,34 puan — en dengeli model">
+                      <div class="s09-seg mae ana" style="width:45.1%;">4,74 p</div>
+                      <div class="s09-seg gap gap-pill ana" style="width:15.3%;"><span>+1,60</span></div>
+                      <span class="s09-ref-line" aria-hidden="true"></span>
+                    </div>
                   </td>
                   <td><span class="s09-num hi">6,34</span><span class="s09-gap-note">Δ1,60</span></td>
                   <td><span class="s09-skill">0,422</span></td>
-                  <td><span class="s09-role" style="--bg:#ccfbf1;--tc:#115e59;--bd:#5eead4;">Seçilen</span></td>
+                  <td><span class="s09-role" style="--bg:#e0f2fe;--tc:#0369a1;--bd:#7dd3fc;">Seçilen</span></td>
                 </tr>
 
-                <tr class="is-rf" style="--c:#c2410c;">
+                <tr class="is-rf" style="--c:#ea580c;">
                   <td>Random Forest <span class="s09-mono">(d=4, leaf=5)</span></td>
-                  <td><span class="s09-num">4,58</span></td>
-                  <td>
-                    <svg class="s09-db-svg" viewBox="0 0 210 22" role="img" aria-label="MAE 4,58, RMSE 6,89 — daha geniş sapma">
-                      <g stroke="#e7e5e0" stroke-width="0.8"><line x1="12" y1="2" x2="12" y2="20"/><line x1="47.4" y1="2" x2="47.4" y2="20"/><line x1="82.9" y1="2" x2="82.9" y2="20"/><line x1="118.3" y1="2" x2="118.3" y2="20"/><line x1="153.7" y1="2" x2="153.7" y2="20"/><line x1="189.1" y1="2" x2="189.1" y2="20"/></g>
-                      <line x1="12" y1="11" x2="198" y2="11" stroke="#e7e5e0" stroke-width="2" stroke-linecap="round"/>
-                      <line x1="93.1" y1="11" x2="134.1" y2="11" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round"/>
-                      <circle cx="93.1" cy="11" r="4.3" fill="#ea580c" stroke="#fff" stroke-width="1"/>
-                      <rect x="130.4" y="7.3" width="7.4" height="7.4" transform="rotate(45 134.1 11)" fill="#9a3412" stroke="#fff" stroke-width="1"/>
-                    </svg>
+                  <td><span class="s09-num rf">4,58</span></td>
+                  <td class="s09-bar-cell">
+                    <div class="s09-bar-track" role="img" aria-label="MAE 4,58, Δ 2,31, toplam RMSE 6,89 puan — Ana modelin 6,34 sınırını aşıyor">
+                      <div class="s09-seg mae rf" style="width:43.6%;">4,58 p</div>
+                      <div class="s09-seg gap gap-pill rf" style="width:22.0%;"><span>+2,31</span></div>
+                      <span class="s09-ref-line" aria-hidden="true"></span>
+                    </div>
                   </td>
-                  <td><span class="s09-num">6,89</span><span class="s09-gap-note">Δ2,31</span></td>
+                  <td><span class="s09-num rf">6,89</span><span class="s09-gap-note">Δ2,31</span></td>
                   <td><span class="s09-skill">0,442</span></td>
-                  <td><span class="s09-role" style="--bg:#fff7ed;--tc:#9a3412;--bd:#fed7aa;">Kıyas</span></td>
+                  <td><span class="s09-role" style="--bg:#fff7ed;--tc:#c2410c;--bd:#fdba74;">Kıyas</span></td>
                 </tr>
 
                 <tr class="is-sen">
                   <td>Doğrusal Regresyon (Senaryo)*</td>
                   <td><span class="s09-num hi">3,03</span></td>
-                  <td>
-                    <svg class="s09-db-svg" viewBox="0 0 210 22" role="img" aria-label="MAE 3,03, RMSE 4,07">
-                      <g stroke="#e0e4ee" stroke-width="0.9"><line x1="12" y1="2" x2="12" y2="20"/><line x1="47.4" y1="2" x2="47.4" y2="20"/><line x1="82.9" y1="2" x2="82.9" y2="20"/><line x1="118.3" y1="2" x2="118.3" y2="20"/><line x1="153.7" y1="2" x2="153.7" y2="20"/><line x1="189.1" y1="2" x2="189.1" y2="20"/></g>
-                      <line x1="12" y1="11" x2="198" y2="11" stroke="#e0e4ee" stroke-width="2" stroke-linecap="round"/>
-                      <line x1="65.7" y1="11" x2="84.1" y2="11" stroke="#5b6794" stroke-width="4.5" stroke-linecap="round"/>
-                      <circle cx="65.7" cy="11" r="4.3" fill="#5b6794" stroke="#fff" stroke-width="1"/>
-                      <rect x="80.4" y="7.3" width="7.4" height="7.4" transform="rotate(45 84.1 11)" fill="#31395c" stroke="#fff" stroke-width="1"/>
-                    </svg>
+                  <td class="s09-bar-cell">
+                    <div class="s09-bar-track" role="img" aria-label="MAE 3,03, Δ 1,04, toplam RMSE 4,07 puan">
+                      <div class="s09-seg mae sen" style="width:28.9%;">3,03 p</div>
+                      <div class="s09-seg gap sen" style="width:9.9%;"></div>
+                      <span class="s09-ext-tag">+1,04 → 4,07 p</span>
+                      <span class="s09-ref-line" aria-hidden="true"></span>
+                    </div>
                   </td>
                   <td><span class="s09-num hi">4,07</span><span class="s09-gap-note">Δ1,04</span></td>
                   <td><span class="s09-skill">0,631</span></td>
-                  <td><span class="s09-role" style="--bg:#e8eaf3;--tc:#31395c;--bd:#c7cde0;">Üst Sınır*</span></td>
+                  <td><span class="s09-role" style="--bg:#ede9fe;--tc:#5b21b6;--bd:#c4b5fd;">Üst Sınır*</span></td>
                 </tr>
               </tbody>
             </table>
           </section>
 
-          <!-- 2. KATMAN: Grafik 1 & Grafik 2 (PNG dosya adını src="" içine yazın) -->
-          <section class="s09-figs" aria-label="Test dönemi ve 2023 kuraklık grafikleri">
-            <figure class="s09-fig-card" style="--c:#0f766e; --bg:#f0fdfa; --bd:#99f6e4; margin:0;">
+          <!-- 2. KATMAN: İki Veri Grafiği (SVG; dilersen yorum satırındaki PNG ile değiştirebilirsin) -->
+          <section class="s09-figs" aria-label="Model beceri-makas karşılaştırması ve 2022–2023 kuraklık etkisi">
+            <!-- GRAFİK 1 -->
+            <figure class="s09-fig-card" style="--c:#0284c7; --bg:#e0f2fe; --bd:#bae6fd;">
               <div class="s09-fig-head">
-                <span class="s09-fig-title">Grafik 1 · Test Tahmin vs. Gerçek (2022–2024)</span>
-                <span class="s09-fig-tag">749 Gün</span>
+                <span class="s09-fig-title">Grafik 1 · Beceri Skoru &amp; Sürpriz Gün Makası (Δ)</span>
+                <span class="s09-fig-tag">Neden Ana Model?</span>
               </div>
               <div class="s09-fig-frame">
-                <!-- BURAYA report/fig/ içindeki 1. PNG dosya adını yazın -->
-                <img class="s09-fig-img" src="report/fig/GRAFIK_1_DOSYA_ADI.png" alt="2022-2024 test dönemi gerçekleşen ve tahmin grafiği"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="s09-fig-empty">
-                  <b>Grafik 1 PNG Bağlantısı Bekleniyor</b>
-                  <span><code>report/fig/</code> içindeki dosya adını <code>src="..."</code> satırına yazın.</span>
-                </div>
+                <!-- Gerçek matplotlib PNG'ni bağlamak istersen SVG'yi gizleyip alttaki satırı aç: -->
+                <!-- <img class="s09-fig-img" src="report/fig/GRAFIK_1_DOSYA_ADI.png" alt="2022–2024 test dönemi gerçekleşen ve tahmin grafiği" /> -->
+                <svg class="s09-fig-svg" viewBox="0 0 460 146" role="img" aria-label="Beceri skoru ve RMSE-MAE makası karşılaştırması. Ana Model yüzde 42,2 beceri ve 1,60 puan dar makasla Random Forest'ın 2,31 puanlık makasından daha dengeli.">
+                  <defs>
+                    <linearGradient id="s09SkAna" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0369a1"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+                    <linearGradient id="s09SkRf"  x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#c2410c"/><stop offset="100%" stop-color="#fb923c"/></linearGradient>
+                    <linearGradient id="s09SkSen" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5b21b6"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient>
+                  </defs>
+
+                  <rect x="4" y="70" width="452" height="24" rx="5" fill="#e0f2fe" fill-opacity="0.65" stroke="#bae6fd" stroke-width="0.9" />
+
+                  <text x="160" y="13" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f2940">BECERİ SKORU (yüksek = iyi)</text>
+                  <text x="350" y="13" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f2940">HATA MAKASI Δ (dar = tutarlı)</text>
+
+                  <line x1="270" y1="6" x2="270" y2="140" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3,2.5" />
+
+                  <g stroke="#e2e8f0" stroke-width="0.8">
+                    <line x1="90" y1="22" x2="90" y2="139" stroke="#94a3b8" stroke-width="1.1"/>
+                    <line x1="130" y1="22" x2="130" y2="139" stroke-dasharray="2,2"/>
+                    <line x1="170" y1="22" x2="170" y2="139" stroke-dasharray="2,2"/>
+                    <line x1="210" y1="22" x2="210" y2="139" stroke-dasharray="2,2"/>
+                  </g>
+
+                  <g stroke="#e2e8f0" stroke-width="0.8">
+                    <line x1="286" y1="22" x2="286" y2="139" stroke="#94a3b8" stroke-width="1.1"/>
+                    <line x1="328.7" y1="22" x2="328.7" y2="139" stroke-dasharray="2,2"/>
+                    <line x1="371.3" y1="22" x2="371.3" y2="139" stroke-dasharray="2,2"/>
+                    <line x1="414" y1="22" x2="414" y2="139" stroke-dasharray="2,2"/>
+                  </g>
+
+                  <g text-anchor="end" font-size="9.1" font-weight="700" fill="#334155">
+                    <text x="83" y="37.2">Persistence</text>
+                    <text x="83" y="61.2">Mevsimsel Ort.</text>
+                    <text x="83" y="85.2" font-weight="800" fill="#0369a1">LinReg (Ana) ✓</text>
+                    <text x="83" y="109.2" fill="#9a3412">Random Forest</text>
+                    <text x="83" y="133.2" fill="#5b21b6">Senaryo*</text>
+                  </g>
+
+                  <circle cx="90" cy="34" r="3" fill="#94a3b8"/>
+                  <text x="97" y="37.2" font-size="8.6" font-weight="800" fill="#64748b">%0,0</text>
+                  <rect x="286" y="27" width="84.5" height="14" rx="3" fill="#94a3b8"/>
+                  <text x="375.5" y="37.2" font-size="8.6" font-weight="800" fill="#475569">1,98 p</text>
+
+                  <rect x="90" y="51" width="73.8" height="14" rx="3" fill="#94a3b8"/>
+                  <text x="168.8" y="61.2" font-size="8.6" font-weight="800" fill="#475569">%36,9</text>
+                  <rect x="286" y="51" width="108.4" height="14" rx="3" fill="#64748b"/>
+                  <text x="399.4" y="61.2" font-size="8.6" font-weight="800" fill="#475569">2,54 p</text>
+
+                  <rect x="90" y="75" width="84.4" height="14" rx="3" fill="url(#s09SkAna)"/>
+                  <text x="179.4" y="85.2" font-size="8.9" font-weight="800" fill="#0369a1">%42,2</text>
+                  <rect x="286" y="75" width="68.3" height="14" rx="3" fill="url(#s09SkAna)"/>
+                  <text x="359.3" y="85.2" font-size="8.9" font-weight="800" fill="#0369a1">1,60 p ★</text>
+
+                  <rect x="90" y="99" width="88.4" height="14" rx="3" fill="url(#s09SkRf)"/>
+                  <text x="183.4" y="109.2" font-size="8.6" font-weight="800" fill="#c2410c">%44,2</text>
+                  <rect x="286" y="99" width="98.6" height="14" rx="3" fill="url(#s09SkRf)"/>
+                  <text x="389.6" y="109.2" font-size="8.6" font-weight="800" fill="#c2410c">2,31 p</text>
+
+                  <rect x="90" y="123" width="126.2" height="14" rx="3" fill="url(#s09SkSen)"/>
+                  <text x="221.2" y="133.2" font-size="8.6" font-weight="800" fill="#5b21b6">%63,1</text>
+                  <rect x="286" y="123" width="44.4" height="14" rx="3" fill="url(#s09SkSen)"/>
+                  <text x="335.4" y="133.2" font-size="8.6" font-weight="800" fill="#5b21b6">1,04 p*</text>
+                </svg>
               </div>
-              <figcaption class="s09-fig-cap">2022–2024 test dönemi: gerçekleşen seri ile Ana ve Senaryo tahminleri.</figcaption>
+              <figcaption class="s09-fig-cap">RF sıradan günde %2,0 önde; ama <strong>sürpriz ve sert günlerde</strong> Ana Model daha az şaşıyor (Δ 1,60 vs 2,31 p).</figcaption>
             </figure>
 
-            <figure class="s09-fig-card" style="--c:#c2410c; --bg:#fff7ed; --bd:#fed7aa; margin:0;">
+            <!-- GRAFİK 2 -->
+            <figure class="s09-fig-card drought" style="--c:#c2410c; --bg:#fff7ed; --bd:#fed7aa;">
               <div class="s09-fig-head">
-                <span class="s09-fig-title">Grafik 2 · 2023 Kuraklık Yakınlaştırması</span>
-                <span class="s09-fig-tag">Kritik Yıl</span>
+                <span class="s09-fig-title">Grafik 2 · Ömerli Yağış Düşüşü &amp; 2023 Tüketim</span>
+                <span class="s09-fig-tag">Kuraklık Şoku</span>
               </div>
               <div class="s09-fig-frame">
-                <!-- BURAYA report/fig/ içindeki 2. PNG dosya adını yazın -->
-                <img class="s09-fig-img" src="report/fig/GRAFIK_2_DOSYA_ADI.png" alt="2023 kuraklık dönemi yakınlaştırma grafiği"
-                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                <div class="s09-fig-empty">
-                  <b>Grafik 2 PNG Bağlantısı Bekleniyor</b>
-                  <span><code>report/fig/</code> içindeki dosya adını <code>src="..."</code> satırına yazın.</span>
-                </div>
+                <!-- Gerçek matplotlib PNG'ni bağlamak istersen SVG'yi gizleyip alttaki satırı aç: -->
+                <!-- <img class="s09-fig-img" src="report/fig/GRAFIK_2_DOSYA_ADI.png" alt="2023 kuraklık dönemi yakınlaştırma grafiği" /> -->
+                <svg class="s09-fig-svg" viewBox="0 0 460 146" role="img" aria-label="Ömerli yıllık yağışı 2021'de 1.138,9 mm iken 2022'de yüzde 39,7 düşerek 687,1 mm'ye indi; 2023'te günlük tüketim 3,06 milyon m³ ile rekor kırdı.">
+                  <defs>
+                    <linearGradient id="s09Rain21" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
+                    <linearGradient id="s09Rain22" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+                    <pattern id="s09MissRain" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      <rect width="7" height="7" fill="#fff7ed"/>
+                      <line x1="0" y1="0" x2="0" y2="7" stroke="#ea580c" stroke-width="2" stroke-opacity="0.28"/>
+                    </pattern>
+                  </defs>
+
+                  <text x="152" y="13" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f2940">ÖMERLİ YILLIK YAĞIŞI (mm)</text>
+
+                  <g stroke="#e2e8f0" stroke-width="0.9" stroke-dasharray="2.5,2.5">
+                    <line x1="42" y1="29.5" x2="264" y2="29.5" />
+                    <line x1="42" y1="59.7" x2="264" y2="59.7" />
+                    <line x1="42" y1="89.8" x2="264" y2="89.8" />
+                  </g>
+
+                  <g text-anchor="end" font-size="7.8" font-weight="700" fill="#64748b">
+                    <text x="37" y="32.5">1.200</text>
+                    <text x="37" y="62.7">800</text>
+                    <text x="37" y="92.8">400</text>
+                    <text x="37" y="123">0</text>
+                  </g>
+
+                  <line x1="130" y1="34.1" x2="170" y2="34.1" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,2.5"/>
+
+                  <rect x="64" y="34.1" width="66" height="85.9" rx="4" fill="url(#s09Rain21)"/>
+                  <text x="97" y="26.5" text-anchor="middle" font-size="9.4" font-weight="800" fill="#0369a1">1.138,9 mm</text>
+                  <text x="97" y="80" text-anchor="middle" font-size="8.6" font-weight="800" fill="#e0f2fe">%100</text>
+
+                  <rect x="170" y="34.1" width="66" height="34.1" rx="3" fill="url(#s09MissRain)" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="3.5,2.2"/>
+                  <rect x="175" y="42.5" width="56" height="17" rx="8.5" fill="#fff" fill-opacity="0.96" stroke="#fdba74" stroke-width="0.9"/>
+                  <text x="203" y="54.1" text-anchor="middle" font-size="8.1" font-weight="800" fill="#c2410c">−451,8 mm</text>
+                  <text x="203" y="26.5" text-anchor="middle" font-size="9.6" font-weight="800" fill="#c2410c">▼ −%39,7</text>
+
+                  <rect x="170" y="68.2" width="66" height="51.8" rx="4" fill="url(#s09Rain22)"/>
+                  <text x="203" y="97.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#ffffff">687,1 mm</text>
+
+                  <line x1="42" y1="120" x2="264" y2="120" stroke="#334155" stroke-width="1.3"/>
+                  <text x="97" y="132.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f2940">2021</text>
+                  <text x="97" y="142.5" text-anchor="middle" font-size="7.4" font-weight="600" fill="#64748b">Önceki yıl</text>
+                  <text x="203" y="132.5" text-anchor="middle" font-size="9.2" font-weight="800" fill="#c2410c">2022</text>
+                  <text x="203" y="142.5" text-anchor="middle" font-size="7.4" font-weight="600" fill="#9a3412">Kurak yıl</text>
+
+                  <line x1="280" y1="10" x2="280" y2="138" stroke="#fed7aa" stroke-width="1.2" stroke-dasharray="3,2.5"/>
+
+                  <rect x="294" y="14" width="156" height="122" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.2"/>
+                  <rect x="294" y="14" width="156" height="5" rx="2.5" fill="#ea580c"/>
+
+                  <text x="372" y="34" text-anchor="middle" font-size="7.9" font-weight="800" fill="#c2410c" letter-spacing="0.04em">2023 REKOR TÜKETİM</text>
+                  <path d="M372 44 C372 44 363 54.5 363 60.5 C363 65.5 367 69.5 372 69.5 C377 69.5 381 65.5 381 60.5 C381 54.5 372 44 372 44 Z" fill="#0284c7"/>
+                  <path d="M368.5 60 C368.5 57.5 370 55 371 53.5" fill="none" stroke="#bae6fd" stroke-width="1.6" stroke-linecap="round"/>
+
+                  <text x="372" y="92" text-anchor="middle" font-size="21" font-weight="800" fill="#0f2940">3,06 M m³</text>
+                  <text x="372" y="105" text-anchor="middle" font-size="8.4" font-weight="700" fill="#64748b">günlük ortalama kullanım</text>
+
+                  <rect x="304" y="113" width="136" height="16" rx="8" fill="#ffffff" stroke="#fed7aa" stroke-width="0.9"/>
+                  <text x="372" y="124" text-anchor="middle" font-size="7.3" font-weight="800" fill="#9a3412">Az yağmur + rekor kullanım</text>
+                </svg>
               </div>
-              <figcaption class="s09-fig-cap">2023 dönemi: gelecek yağış bilgisi eklendiğinde sapmalar nasıl kapanıyor?</figcaption>
+              <figcaption class="s09-fig-cap">2022’de <strong>10 yağmurun yaklaşık 4’ü düşmedi</strong>; hemen ardından 2023’te günlük su tüketimi rekor kırdı.</figcaption>
             </figure>
+          </section>
+
+          <!-- 2.5 KATMAN: Sade Türkçe Kuraklık Hikayesi ("Ne Oldu, Ne Doğurdu?") -->
+          <section class="s09-story" aria-label="2022-2023 kuraklığının sonuçları ve modele etkisi">
+            <div class="s09-step" style="--c:#c2410c;">
+              <div class="s09-step-head"><span class="s09-step-num">1</span>Yağış Sert Düştü (2022)</div>
+              <p>Ömerli’de yağış <strong>%39,7 azaldı</strong> (1.138,9 → 687,1 mm). Kabaca <strong>10 yağmurun 4’ü yağmayınca</strong> barajlara giren doğal su azaldı.</p>
+            </div>
+            <div class="s09-step-arrow" aria-hidden="true">›</div>
+            <div class="s09-step" style="--c:#0369a1;">
+              <div class="s09-step-head"><span class="s09-step-num">2</span>Çifte Baskı Oluştu (2023)</div>
+              <p>Şehrin günlük su tüketimi <strong>3,06 M m³</strong> ile rekor kırdı. Az dolan barajlardan yüksek su çekilince <strong>dış transfer ve baraj yönetimi</strong> kritikleşti.</p>
+            </div>
+            <div class="s09-step-arrow" aria-hidden="true">›</div>
+            <div class="s09-step" style="--c:#5b21b6;">
+              <div class="s09-step-head"><span class="s09-step-num">3</span>Modele Etkisi: Neden Zor?</div>
+              <p>Kuraklık geçmişten sert olduğu için <strong>alışılmış takvim düzeni bozuldu</strong>. Gelecek yağış, buharlaşma ve transfer kararları görünmediğinden sapmalar burada toplandı.</p>
+            </div>
           </section>
 
           <!-- 3. KATMAN: Sade Türkçe "Ne Demek?" Açıklamalı 3 Bulgu Kartı -->
           <section class="s09-kpi-grid" aria-label="Öne çıkan test bulguları ve sade açıklamaları">
-            <article class="s09-kpi" style="--c:#0f766e;--vc:#115e59;--bg:#f0fdfa;--bd:#99f6e4;">
+            <article class="s09-kpi" style="--c:#0284c7;--vc:#0369a1;--bg:#f0f9ff;--bd:#bae6fd;">
               <div>
                 <span class="s09-kpi-lbl">Mevsimsele Göre Büyük Fark</span>
                 <div class="s09-kpi-val">−1,38 puan</div>
@@ -287,33 +515,33 @@
                 </p>
               </div>
               <div class="s09-plain">
-                <b>Ne demek?</b> Normal günde yarım puana yakın önde; asıl <strong>sürpriz günlerde</strong> büyük çuvallamayı ciddi azaltıyor.
+                <b>Ne demek?</b> Eski takvim ortalaması kuraklıkta yanılıyor; Ana Model özellikle <strong>beklenmedik düşüşlerde</strong> büyük hatayı azaltıyor.
               </div>
             </article>
 
-            <article class="s09-kpi" style="--c:#c2410c;--vc:#9a3412;--bg:#fff7ed;--bd:#fed7aa;">
+            <article class="s09-kpi" style="--c:#ea580c;--vc:#9a3412;--bg:#fff7ed;--bd:#fed7aa;">
               <div>
-                <span class="s09-kpi-lbl">2023 Rekor Tüketim</span>
+                <span class="s09-kpi-lbl">Kuraklık + Rekor Talep</span>
                 <div class="s09-kpi-val">3,06 M m³/g</div>
                 <p class="s09-kpi-desc">
                   Günde 3 milyon 60 bin m³ su. Ömerli yağışı 2021’de <strong>1.138,9</strong> → 2022’de <strong>687,1 mm</strong> (−%39,7).
                 </p>
               </div>
               <div class="s09-plain">
-                <b>Ne demek?</b> 2022’de <strong>10 yağmurun 4’ü düşmedi</strong>, 2023’te kullanım rekor kırdı — testin en zor yılı buydu.
+                <b>Ne demek?</b> Bir yandan <strong>yağmur kesildi</strong>, bir yandan <strong>rekor su tüketildi</strong>; barajlar hem az dolup hem hızlı boşaldı.
               </div>
             </article>
 
-            <article class="s09-kpi" style="--c:#434d7a;--vc:#31395c;--bg:#f3f4f8;--bd:#c7cde0;">
+            <article class="s09-kpi" style="--c:#6d28d9;--vc:#5b21b6;--bg:#f5f3ff;--bd:#ddd6fe;">
               <div>
-                <span class="s09-kpi-lbl">Random Forest ile Fark</span>
+                <span class="s09-kpi-lbl">Neden Random Forest Değil?</span>
                 <div class="s09-kpi-val">−0,55 RMSE</div>
                 <p class="s09-kpi-desc">
                   RF ortalama hatada <strong>0,17 p</strong> önde (4,58 vs 4,74); ama büyük hatada Ana model iyi (<strong>6,34 vs 6,89</strong>).
                 </p>
               </div>
               <div class="s09-plain">
-                <b>Ne demek?</b> Sıradan günde RF ufacık önde, ama <strong>kritik günde az şaşmak</strong> için Ana model daha güvenli.
+                <b>Ne demek?</b> Sıradan günde RF ufacık önde, ama <strong>kurak ve kritik günlerde</strong> az şaşmak için Ana Model daha güvenli.
               </div>
             </article>
           </section>
@@ -321,7 +549,7 @@
 
         <div id="s09Foot" class="footnote">
           <strong>*</strong> Senaryo modeli gelecek 30 gün yağışını bildiği için gerçek tahmin değil teşhis referansıdır.
-          <span class="s09-mono">Δ</span> = RMSE − MAE makası (dar = daha tutarlı model) · Scriptler: <span class="s09-mono">08_model.py</span>, <span class="s09-mono">09_degerlendirme.py</span>.
+          <span class="s09-mono">Δ</span> = RMSE − MAE makası (daraldıkça sürpriz günlerde daha tutarlı model) · Scriptler: <span class="s09-mono">08_model.py</span>, <span class="s09-mono">09_degerlendirme.py</span>.
         </div>
       </div>
     </main>
@@ -338,13 +566,19 @@
     <section id="notePanel" class="note-panel">
       <div class="note-title">Konuşmacı Notu</div>
       2022–19.01.2024 arasındaki hiç görülmemiş test döneminde Doğrusal Regresyon (Ana) her iki
-      alt sınırı da geçti. Sade söylemek gerekirse: sadece takvime bakan mevsimsel ortalamaya göre
-      sıradan günlerde 0,43 puan önde; ama asıl sürpriz günlerde büyük yanılmaları ölçen RMSE’de
-      1,38 puan daha iyi. Random Forest ortalama hatada 0,17 puan önde görünse de (yüz puanlık
-      ölçekte çok küçük bir fark), büyük sapmalarda Ana model 0,55 puan daha dengeli olduğu ve
-      RMSE–MAE makası daha dar kaldığı için (1,60 vs 2,31) Ana modeli seçtik. Sağdaki 2023 grafiğinde
-      ise hem yağışın Ömerli’de yüzde 39,7 düştüğü hem günlük su tüketiminin 3,06 milyon m³ ile rekor
-      kırdığı en zor dönemi görüyorsunuz.
+      alt sınırı da geçti. Peki bu dönemde aslında ne oldu ve kuraklık nasıl sonuçlar doğurdu?
+      Önce 2022’de yağış sert düştü: Ömerli’de yıllık yağış 1.138,9 mm’den 687,1 mm’ye indi;
+      yani kabaca 10 yağmurun 4’ü düşmedi ve barajları besleyen doğal akış zayıfladı. Hemen
+      ardından 2023’te İstanbul’da günlük ortalama su tüketimi 3,06 milyon m³ ile rekor kırdı.
+      Bir yandan yağmur azalırken diğer yandan kullanım zirveye çıkınca barajlar çifte baskı
+      altında kaldı; bu da dış su transferi ve baraj işletim kararlarını her zamankinden daha
+      kritik hâle getirdi. Tahmin açısından baktığımızda, bu dönem geçmiş yılların alışılmış
+      mevsim düzeninden çok daha sert olduğu için sadece takvime bakan mevsimsel ortalama ciddi
+      biçimde yanıldı. Ana modelimiz bu zor günlerde mevsimsel ortalamaya göre büyük hatayı
+      (RMSE) 1,38 puan azalttı. Random Forest ortalama hatada 0,17 puan önde görünse de kurak
+      ve sürpriz günlerde daha geniş saptığı için (Δ 2,31’e karşı 1,60) daha dengeli olan Ana
+      modeli seçtik. Kalan hataların önemli kısmı ise modelin önceden bilemeyeceği gelecek
+      yağış, buharlaşma ve su transferi kararlarından kaynaklanıyor.
     </section>
   </div>
 </body>
